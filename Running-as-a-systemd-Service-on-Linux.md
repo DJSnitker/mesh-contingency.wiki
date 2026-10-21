@@ -30,6 +30,7 @@ zsh and fish.
 - [Reading the log](#reading-the-log)
 - [Changing settings](#changing-settings)
 - [Updating the bot](#updating-the-bot)
+- [Moving or renaming the project folder](#moving-or-renaming-the-project-folder)
 - [Running it by hand for testing](#running-it-by-hand-for-testing)
 - [What happens when something goes wrong](#what-happens-when-something-goes-wrong)
 - [Troubleshooting](#troubleshooting)
@@ -57,6 +58,20 @@ You need:
 - **Email working**, if you use `quickim`, `emailall` or `email`: the README's
   [Email](https://github.com/DJSnitker/mesh-contingency#email) section, tested
   with `echo test | mail -s test you@example.com`.
+- **The project folder where it will stay.** The `.venv` and the service both
+  record the folder's full path, so moving or renaming it later takes a few
+  extra steps (see
+  [Moving or renaming the project folder](#moving-or-renaming-the-project-folder)).
+  Settle on the name and place now.
+- **Your settings files private.** `config.toml` and `users.toml` hold email
+  addresses and radio keys, and `~/.mailrc` usually holds your SMTP password.
+  Make them readable only by you:
+  ```sh
+  chmod 600 config.toml users.toml ~/.mailrc
+  stat -c '%a %n' config.toml users.toml ~/.mailrc
+  ```
+  Each line should start with `600`. The bot warns at every start if one
+  isn't.
 
 Throughout this page, the **project folder** is the folder you cloned, the one
 holding `config.toml`, `users.toml` and `.venv`, e.g.
@@ -194,7 +209,17 @@ It prints a line like
    You should see the usual startup lines, ending with
    `Listening for direct messages`. Press **Ctrl+C** to stop watching (the bot
    keeps running).
-3. With the log still open, send `help` to the node from another radio. The
+3. Look through the startup lines for any starting with `Warning:`, and deal
+   with them now:
+
+   | Warning | What to do |
+   |---|---|
+   | `... can be read or changed by other accounts (mode 644); fix with: chmod 600 ...` | Run the `chmod 600` command it shows. The warning goes at the next restart. |
+   | `<command> has no [commands.<command>] section; disabled.` | A command your `config.toml` doesn't list yet (often one added by an update). To use it, copy its line from `config.example.toml` into the `[commands]` section of `config.toml` and restart. |
+   | `no user has quickim/emailall addresses in users.toml` | Harmless: nobody has set one up yet. |
+   | `<file> not found; no users or admins until it is created` | `users.toml` is missing or the path is wrong; see the README's Setup. |
+
+4. With the log still open, send `help` to the node from another radio. The
    message and the reply appear in the log, and the radio gets the answer.
 
 ## Step 7: Test a reboot
@@ -286,14 +311,73 @@ From the project folder:
 
 ```sh
 git pull
-.venv/bin/pip install -e .
+.venv/bin/python -m pip install -e .
 systemctl --user restart mesh-contingency
-journalctl --user -u mesh-contingency -n 30
+journalctl --user -u mesh-contingency -n 40
 ```
 
-The `pip install` step is needed when an update adds commands or modules, and
-harmless otherwise. If an update changes `deploy/mesh-contingency.service`,
-repeat [step 4](#step-4-install-the-unit-file) as well.
+- **The `pip install` step** registers any commands an update adds, and is
+  harmless otherwise. `.venv/bin/python -m pip` works even if the `pip` script
+  itself is broken (see
+  [Moving or renaming the project folder](#moving-or-renaming-the-project-folder)).
+- **New commands start turned off.** After an update, look in the log for
+  `Warning: <command> has no [commands.<command>] section; disabled.`. To turn
+  one on, copy its line from `config.example.toml` into `[commands]` in your
+  `config.toml` (e.g. `health = { permission = "admin" }`) and restart. To see
+  everything the update changed in the example config:
+  ```sh
+  git diff HEAD@{1} -- config.example.toml
+  ```
+- **If the update changed `deploy/mesh-contingency.service`**, repeat
+  [step 4](#step-4-install-the-unit-file) as well.
+
+## Moving or renaming the project folder
+
+The `.venv` folder records the project folder's full path inside its scripts,
+and the installed unit file names it in `WorkingDirectory` and `ExecStart`.
+After a move or rename, both still point at the old place. You'll see errors
+like these:
+
+- `bad interpreter: /home/sam/old-name/.venv/bin/python3: no such file or directory`
+  when running `.venv/bin/pip`;
+- `status=203/EXEC` or `status=200/CHDIR` in `systemctl --user status
+  mesh-contingency`.
+
+To fix it, from the project folder in its new place:
+
+1. Stop the service:
+   ```sh
+   systemctl --user stop mesh-contingency
+   ```
+2. Rebuild the `.venv`, keeping the old one until the new one works:
+   ```sh
+   mv .venv .venv-old
+   python3 -m venv .venv
+   .venv/bin/pip install --upgrade pip
+   .venv/bin/pip install -e .
+   ```
+3. Check the bot runs by hand, then stop it with **Ctrl+C**:
+   ```sh
+   .venv/bin/mesh-contingency
+   ```
+4. Reinstall the unit file with the new path, as in
+   [step 4](#step-4-install-the-unit-file):
+   ```sh
+   sed "s|/path/to/mesh-contingency|$PWD|g" deploy/mesh-contingency.service > ~/.config/systemd/user/mesh-contingency.service
+   systemctl --user daemon-reload
+   ```
+5. Start the service and check the log:
+   ```sh
+   systemctl --user start mesh-contingency
+   journalctl --user -u mesh-contingency -n 40
+   ```
+6. Once it's listening, delete the old environment:
+   ```sh
+   rm -rf .venv-old
+   ```
+
+Your settings, users, saved messages and history are in the project folder
+itself, so they move with it.
 
 ## Running it by hand for testing
 
@@ -331,7 +415,9 @@ Start with `systemctl --user status mesh-contingency` and
 |---|---|
 | `Unit mesh-contingency.service not found` | The file isn't in `~/.config/systemd/user/`, or systemd hasn't read it: redo [step 4](#step-4-install-the-unit-file), including `daemon-reload`. |
 | `Failed to connect to bus` or `$DBUS_SESSION_BUS_ADDRESS` errors | You're in a shell without a user session (e.g. after `su`). Log in as that user directly, over SSH or at the console. |
-| `status=203/EXEC` | `ExecStart` points at something that isn't there. Check the paths (step 4.4) and that `.venv/bin/mesh-contingency` exists; if not, redo the README's Setup. |
+| `status=203/EXEC` | `ExecStart` points at something that isn't there. Check the paths (step 4.4) and that `.venv/bin/mesh-contingency` exists; if not, redo the README's Setup. If you moved or renamed the project folder, see [Moving or renaming the project folder](#moving-or-renaming-the-project-folder). |
+| `bad interpreter: ... no such file or directory` from `.venv/bin/pip` | The project folder was moved or renamed after the `.venv` was made: see [Moving or renaming the project folder](#moving-or-renaming-the-project-folder). Until then, `.venv/bin/python -m pip` works. |
+| `<command> has no [commands.<command>] section; disabled` | The command is new to your `config.toml`. Copy its line from `config.example.toml` into `[commands]` and restart. |
 | `status=200/CHDIR` | `WorkingDirectory` is wrong. Check the paths (step 4.4). |
 | `No serial device found` over and over | The radio isn't plugged in or isn't detected. Run `ls /dev/serial/by-id/`. If it's there but has an unusual name, add `-p /dev/ttyUSB0` (your device) to `ExecStart`. |
 | `Permission denied` on `/dev/ttyUSB0` | Your account isn't in the radio's group: see [step 2](#step-2-check-your-account-can-use-the-radio). |
