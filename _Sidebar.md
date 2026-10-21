@@ -1,3 +1,5 @@
+<p align="center"><a href="Home"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/mesh-contingency-mark-512.png" alt="Mesh Contingency" width="96"></a></p>
+
 **[Home](Home)**
 
 **[User Guide](User-Guide)**

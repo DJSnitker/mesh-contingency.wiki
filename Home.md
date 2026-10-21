@@ -1,20 +1,42 @@
-# mesh-contingency
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/mesh-contingency-lockup-dark-2x.png" alt="Mesh Contingency" width="560">
+</p>
 
-A bot for a [MeshCore](https://github.com/meshcore-dev/MeshCore) companion
-radio. Send it a **direct message** and it replies over the mesh. It's meant as
-a contingency link: with only a mesh radio, you can check the weather, read a
-Bible verse, check in so others know you're ok, leave messages for other users
-(sealed with a passphrase if you like), or get a message out by email.
+<p align="center">
+  <strong>A contingency link over MeshCore.</strong><br>
+  Weather, check-ins, private messages and email, from nothing but a mesh radio.
+</p>
 
-- **[User Guide](User-Guide)**: getting connected, joining, and how to check
-  in, leave messages, keep them private and send email.
-- **[Admin Guide](Admin-Guide)**: adding and managing users, keeping the node
-  reachable, weather alerts, and fixing problems.
-- **[Commands (A–Z)](Commands)**: every command with its usage, who can use it
-  and examples.
-- **[Running as a systemd Service on Linux](Running-as-a-systemd-Service-on-Linux)**:
-  step-by-step setup so the bot starts at boot, restarts itself and keeps a
-  log.
+---
+
+Send the node a **direct message** from any [MeshCore](https://github.com/meshcore-dev/MeshCore)
+radio and it replies over the mesh. With only a mesh radio you can check the
+weather, read a Bible verse, check in so others know you're ok, leave messages
+for other users (sealed with a passphrase if you like), or get a message out
+by email.
+
+## Start here
+
+| | Guide | What's in it |
+|---|---|---|
+| 📻 | **[User Guide](User-Guide)** | Getting connected, joining, checking in, leaving messages, keeping them private, sending email |
+| 🛡️ | **[Admin Guide](Admin-Guide)** | Adding and managing users, checking the node's health, history and backups, adverts, weather alerts, fixing problems |
+| 📖 | **[Commands (A–Z)](Commands)** | Every command with its usage, who can use it and examples |
+| 🐧 | **[Running as a systemd Service on Linux](Running-as-a-systemd-Service-on-Linux)** | Step-by-step setup so the bot starts at boot, restarts itself and keeps a log |
+
+## Try it
+
+From your MeshCore app, send the node a direct message:
+
+```
+help
+→ commands: help, wx, verse, ok, status, join. Send help <command> for usage
+```
+
+No answer? Your radio and the node need to have heard each other's advert
+first; see [Get connected](User-Guide#get-connected).
+
+---
 
 Setting up your own node is covered in the project's
 [README](https://github.com/DJSnitker/mesh-contingency#readme).
