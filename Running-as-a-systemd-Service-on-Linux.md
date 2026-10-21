@@ -338,6 +338,7 @@ Start with `systemctl --user status mesh-contingency` and
 | `Could not connect to MeshCore device`, or replies missing and odd errors | Something else may have the radio open, such as the MeshCore app or a copy of the bot started by hand; two programs on one radio interfere with each other. Close the other one and `systemctl --user restart mesh-contingency`. Check for a stray copy with `pgrep -af mesh-contingency` (only one line should be the service's). |
 | It works until you log out | Lingering is off: redo [step 3](#step-3-let-your-services-run-without-you-logged-in). |
 | It doesn't start after a reboot | Check `systemctl --user is-enabled mesh-contingency` says `enabled` (if not, `systemctl --user enable mesh-contingency`) and that lingering is on. |
+| `Warning: ... can be read or changed by other accounts` in the log | Run the `chmod 600 ...` command it shows, then `systemctl --user restart mesh-contingency`. |
 | Emails fail but worked by hand | Check `~/.mailrc` is in the home folder of the account the service runs as. Test: `echo test \| mail -s test you@example.com`. |
 | `systemctl --user kill ... -s USR1` does nothing | Look in the log for `Sent flood advert (SIGUSR1)`; if the radio refused it, the log says so. |
 | Replies are slow to show in the log | Check the unit has `Environment=PYTHONUNBUFFERED=1`. |

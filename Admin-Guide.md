@@ -311,4 +311,5 @@ to the journal. Use these instead (full details in
 | `<command>: limit reached, try again in 23 min` | That person used the command too often. Limits are set in `[limits]` in `config.toml`. |
 | `... daily email limit ...` | The sender or the whole node reached the daily email cap. |
 | `... can't be changed automatically; edit ... section by hand` | That user's section of `users.toml` has a layout the bot won't rewrite. Edit it by hand. |
+| `Warning: ... can be read or changed by other accounts (mode 644); fix with: chmod 600 ...` | A file holding email addresses, keys or your SMTP password is readable by other accounts on the node's computer. Run the `chmod 600` command shown (on the node's computer, not over the mesh). |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |
