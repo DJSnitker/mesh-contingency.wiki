@@ -76,13 +76,13 @@ only the commands **you** can use.
 | [leave](#leave) | `leave` | Users | Stop being a user |
 | [msg](#msg) | `msg <name> <message>` | Users | Leave a message for another user |
 | [ok](#ok) | `ok [status]` | Anyone | Check in: tell others you're ok |
-| [quickim](#quickim) | `quickim <message>` | Users | Email your preset contact |
+| [qm](#qm) | `qm <message>` | Users | Quick message: email your preset contact |
 | [reload](#reload) | `reload` | Admins | Re-read the users file now |
 | [remove](#remove) | `remove <name or key>` | Admins | Remove a user and their messages |
 | [resetpass](#resetpass) | `resetpass <name or key>` | Admins | Clear a user's forgotten passphrase |
 | [roster](#roster) | `roster` | Admins | Who has messaged the node since it started |
 | [setpass](#setpass) | `setpass <passphrase>` | Users | Seal your messages with a passphrase |
-| [setquickim](#setquickim) | `setquickim <address>` | Users | Set your quickim address; alone, show it |
+| [setqm](#setqm) | `setqm <address>` | Users | Set your qm address; alone, show it |
 | [status](#status) | `status <name or key>` | Anyone | See someone's last check-in |
 | [users](#users) | `users [page]` | Admins | List the users and what each has set |
 | [verse](#verse) | `verse [book chapter:verse[-verse]]` | Anyone | A Bible verse, or the verse of the day |
@@ -275,9 +275,9 @@ How the node is doing, in a few messages:
 
 ```
 health
-→ health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350
-→ users 2 (1 admin); join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1
-→ since start 14 message(s) in, 17 out (1 undelivered); errors none; emails 24h 2/200 address(es); last flood advert 2h ago
+→ health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350; users 2 (1 admin)
+→ join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1; since start 14 message(s) in, 17 out (1 undelivered); errors none
+→ emails 24h 2/200 address(es); last flood advert 2h ago; users.toml loaded 5h ago
 → users.toml loaded 1h ago
 ```
 
@@ -429,15 +429,16 @@ ok at the shelter on 5th st
 
 **Anyone** can read check-ins with `status`, so don't include anything private.
 
-### quickim
+### qm
 
-`quickim <message>` · **Users**
+`qm <message>` · **Users**
 
-Emails your message to your preset contact (set it with `setquickim`).
+A **quick message**: emails your message to your preset contact (set it with
+`setqm`). It used to be called `quickim`.
 
 ```
-quickim made it home safe, phone is dead
-→ quickim: sent
+qm made it home safe, phone is dead
+→ qm: sent
 ```
 
 ### reload
@@ -515,18 +516,18 @@ setpass blue-canoe-42x
 Changing it while sealed messages are waiting warns that they'll be deleted and
 asks you to send the same `setpass` again within 5 minutes.
 
-### setquickim
+### setqm
 
-`setquickim <address>` · **Users**
+`setqm <address>` · **Users**
 
-Sets the one address `quickim` sends to. On its own, shows it.
+Sets the one address `qm` sends to. On its own, shows it.
 
 ```
-setquickim partner@example.com
-→ quickim now sends to partner@example.com
+setqm partner@example.com
+→ qm now sends to partner@example.com
 
-setquickim
-→ quickim: partner@example.com
+setqm
+→ qm: partner@example.com
 ```
 
 ### status
@@ -547,11 +548,11 @@ status sam
 `users [page]` · **Admins**
 
 Every user with the start of their key and what they have set: `admin`, `pass`
-(a passphrase), `quickim`, `emailall`.
+(a passphrase), `qm`, `emailall`.
 
 ```
 users
-→ users (2): Alex Base a1e2c3d4b5f6 (quickim) Sam T-Deck 5a3e1c7b9d20 (admin, pass, quickim, emailall)
+→ users (2): Alex Base a1e2c3d4b5f6 (admin, qm) Sam T-Deck 5a3e1c7b9d20 (pass, qm, emailall)
 ```
 
 ### verse
@@ -578,7 +579,7 @@ messages waiting.
 
 ```
 whoami
-→ Sam T-Deck (5a3e1c7b9d20); no passphrase; quickim partner@example.com; emailall 3 address(es); 1 message(s), 1 unread
+→ Sam T-Deck (5a3e1c7b9d20); passphrase set; qm partner@example.com; emailall 3 address(es); 1 message(s), 1 unread
 ```
 
 ### whois
@@ -590,7 +591,7 @@ the key): `whois alex` doesn't find `Alex Base`.
 
 ```
 whois alex base
-→ Alex Base (a1e2c3d4b5f6); passphrase set; no messages
+→ Alex Base (a1e2c3d4b5f6); admin; no passphrase; qm alex@example.com; no messages
 ```
 
 ### wx
@@ -617,7 +618,7 @@ wx 33101
   for admins). Past that, one reply says when to try again, e.g.
   `wx: limit reached, try again in 23 min`, and later tries get no reply.
 - **Email:** each person may send a limited number of emails a day across
-  `quickim`, `emailall` and `email`, e.g.
+  `qm`, `emailall` and `email`, e.g.
   `email: you've reached your daily email limit (10); try again later`.
 - A command that takes more than 60 seconds gets `<command>: timed out`; an
   error gets a short reply such as `wx: failed` or `usage: wx <zipcode>`.

@@ -55,7 +55,7 @@ You need:
   [README's Setup](https://github.com/DJSnitker/mesh-contingency#setup)**: the
   project folder with its `.venv`, `config.toml` and `users.toml`.
 - **The radio plugged in by USB.**
-- **Email working**, if you use `quickim`, `emailall` or `email`: the README's
+- **Email working**, if you use `qm`, `emailall` or `email`: the README's
   [Email](https://github.com/DJSnitker/mesh-contingency#email) section, tested
   with `echo test | mail -s test you@example.com`.
 - **The project folder where it will stay.** The `.venv` and the service both
@@ -216,7 +216,7 @@ It prints a line like
    |---|---|
    | `... can be read or changed by other accounts (mode 644); fix with: chmod 600 ...` | Run the `chmod 600` command it shows. The warning goes at the next restart. |
    | `<command> has no [commands.<command>] section; disabled.` | A command your `config.toml` doesn't list yet (often one added by an update). To use it, copy its line from `config.example.toml` into the `[commands]` section of `config.toml` and restart. |
-   | `no user has quickim/emailall addresses in users.toml` | Harmless: nobody has set one up yet. |
+   | `no user has qm/emailall addresses in users.toml` | Harmless: nobody has set one up yet. |
    | `<file> not found; no users or admins until it is created` | `users.toml` is missing or the path is wrong; see the README's Setup. |
 
 4. With the log still open, send `help` to the node from another radio. The

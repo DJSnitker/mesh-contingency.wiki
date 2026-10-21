@@ -157,11 +157,11 @@ the mesh.
 **One regular contact** (a partner, a family member):
 
 ```
-setquickim partner@example.com
-→ quickim now sends to partner@example.com
+setqm partner@example.com
+→ qm now sends to partner@example.com
 
-quickim made it home safe, phone is dead
-→ quickim: sent
+qm made it home safe, phone is dead
+→ qm: sent
 ```
 
 **A group** (up to 10 addresses, sent as one email):
@@ -209,7 +209,7 @@ add the hashtag channel `#contingency-wx` in your app.
 
 ```
 whoami
-→ Sam T-Deck (5a3e1c7b9d20); passphrase set; quickim partner@example.com; emailall 2 address(es); 1 message(s), 1 unread
+→ Sam T-Deck (5a3e1c7b9d20); passphrase set; qm partner@example.com; emailall 2 address(es); 1 message(s), 1 unread
 ```
 
 To stop being a user (this deletes your messages):

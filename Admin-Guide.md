@@ -73,9 +73,9 @@ doing:
 
 ```
 health
-→ health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350
-→ users 2 (1 admin); join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1
-→ since start 14 message(s) in, 17 out (1 undelivered); errors none; emails 24h 2/200 address(es); last flood advert 2h ago
+→ health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350; users 2 (1 admin)
+→ join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1; since start 14 message(s) in, 17 out (1 undelivered); errors none
+→ emails 24h 2/200 address(es); last flood advert 2h ago; users.toml loaded 5h ago
 → users.toml loaded 1h ago
 ```
 
@@ -116,10 +116,10 @@ node, turn the command on by adding `health = { permission = "admin" }` under
 
 ```
 users
-→ users (2): Alex Base a1e2c3d4b5f6 (quickim) Sam T-Deck 5a3e1c7b9d20 (admin, pass, quickim, emailall)
+→ users (2): Alex Base a1e2c3d4b5f6 (admin, qm) Sam T-Deck 5a3e1c7b9d20 (pass, qm, emailall)
 
 whois alex base
-→ Alex Base (a1e2c3d4b5f6); no passphrase; quickim alex@example.com; 1 message(s), 1 unread
+→ Alex Base (a1e2c3d4b5f6); admin; no passphrase; qm alex@example.com; 1 message(s), 1 unread
 ```
 
 In `users`, `pass` means they've set a passphrase. In `contacts`, `(user)` and
@@ -259,7 +259,7 @@ user's radio name the next time the bot sees their radio.
 ## Undo a change to the users file
 
 Every time the bot changes `users.toml` (`approve`, `remove`, `resetpass`,
-`leave`, a radio's new name, and users' own `setpass`, `setquickim`, `addgroup`,
+`leave`, a radio's new name, and users' own `setpass`, `setqm`, `addgroup`,
 `cleargroup`), it first saves the file as it was in a `backups` folder next to
 it, named by date and time. The newest 5 are kept.
 
@@ -327,4 +327,5 @@ to the journal. Use these instead (full details in
 | `msg: no user ...` or the wrong person picked | Use the whole radio name, or put it in `« »`: `msg «Sam T-Deck» hi`. The start of their key always works (`msg 5a3e hi`). |
 | `... 2 users are called ...; use the key prefix: ...` | Two users' radios have the same name. Use one of the key prefixes it lists, and ask one of them to rename their radio. |
 | `Warning: ...'s radio is now called '...', which can't be used; keeping ...` | A user renamed their radio to a name `join` would refuse. Ask them to pick another. |
+| `quickim is now called qm; rename [commands.quickim] to [commands.qm] in the config. Using it for qm meanwhile.` (or the same for `setquickim`) | The commands were renamed `qm` and `setqm`. In `config.toml`, change `quickim =` to `qm =` and `setquickim =` to `setqm =` under `[commands]`, and restart. Users' `quickim` addresses in `users.toml` are renamed `qm` by the bot itself (`users.toml: quickim is now qm for 2 user(s)`). |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |
