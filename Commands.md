@@ -44,14 +44,14 @@ only the commands **you** can use.
 | [emailall](#emailall) | `emailall <message>` | Users | Email your group |
 | [help](#help) | `help [command]` | Anyone | List your commands, or how to use one |
 | [inbox](#inbox) | `inbox [passphrase] [page]` | Users | Read your messages |
-| [join](#join) | `join [name]` | Anyone | Ask to become a user |
+| [join](#join) | `join [name]` | Anyone | Ask to become a user, under a one-word name |
 | [leave](#leave) | `leave` | Users | Stop being a user |
 | [msg](#msg) | `msg <name> <message>` | Users | Leave a message for another user |
 | [ok](#ok) | `ok [status]` | Anyone | Check in: tell others you're ok |
 | [quickim](#quickim) | `quickim <message>` | Users | Email your preset contact |
 | [reload](#reload) | `reload` | Admins | Re-read the users file now |
 | [remove](#remove) | `remove <name or key>` | Admins | Remove a user and their messages |
-| [rename](#rename) | `rename <name or key> <new name>` | Admins | Change a user's name |
+| [rename](#rename) | `rename <name or key> <new name>` | Admins | Change a user's name (one word, letters and numbers) |
 | [resetpass](#resetpass) | `resetpass <name or key>` | Admins | Clear a user's forgotten passphrase |
 | [roster](#roster) | `roster` | Admins | Who has messaged the node since it started |
 | [setpass](#setpass) | `setpass <passphrase>` | Users | Seal your messages with a passphrase |
@@ -132,10 +132,10 @@ adds that person to the users file and sends them a welcome message.
 
 ```
 approve
-→ requests: Sam Jones (ffeeddccbbaa) 5m ago
+→ requests: SamJones (ffeeddccbbaa) 5m ago
 
-approve sam jones
-→ approve: Sam Jones added to users.toml
+approve samjones
+→ approve: SamJones added to users.toml
 ```
 
 Admins get a direct message for each new request. Up to 20 can wait at once.
@@ -210,7 +210,7 @@ Removes a join request. The person isn't told.
 
 ```
 deny ffeeddccbbaa
-→ deny: request from Sam Jones removed
+→ deny: request from SamJones removed
 ```
 
 ### email
@@ -289,12 +289,30 @@ Asks the node's admins to make you a user, under the name you give or your
 node's own name.
 
 ```
-join Sam Jones
+join SamJones
 → join: request sent to the admins
 ```
 
 An approval brings a welcome message; you aren't told about a refusal. Sending
 `join` again before then just updates your name.
+
+Names are **one word of letters and numbers** (A–Z, 0–9, up to 32), so
+commands can always tell the name from what follows it and every radio can show
+it. If desired, nicknames are acceptable (`Sparky`); for a first and last name,
+run them together in CamelCase (`SamJones`). Spaces, punctuation, accents and
+emoji are refused, and so are profane names.
+
+```
+join Sam Jones
+→ join: name must be one word of letters and numbers, up to 32, e.g. SamJones
+```
+
+If your radio's name has spaces or symbols, give a name:
+
+```
+join
+→ join: your radio's name can't be used; send join <name>, e.g. join SamT1000
+```
 
 ### leave
 
@@ -360,7 +378,7 @@ it by itself every few seconds.
 
 ```
 reload
-→ reload: added Sam Jones; changed Alex
+→ reload: added SamJones; changed Alex
 ```
 
 ### remove
@@ -383,11 +401,13 @@ remove sam
 
 `rename <name or key> <new name>` · **Admins**
 
-Changes a user's name: up to 32 characters, not already another user's.
+Changes a user's name: one word of letters and numbers (up to 32), not profane
+and not already another user's. If desired, nicknames are acceptable
+(`Sparky`); for a first and last name, use CamelCase (`SamJones`).
 
 ```
-rename sam Sam Jones
-→ rename: Sam is now Sam Jones
+rename sam SamJones
+→ rename: Sam is now SamJones
 ```
 
 ### resetpass

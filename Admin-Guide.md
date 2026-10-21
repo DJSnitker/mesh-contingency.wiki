@@ -44,16 +44,16 @@ Two radios can only message each other once each has heard the other's
    ```
 4. **They ask to join**, and you get a notice:
    ```
-   (they send)  join Sam Jones
-   → Join request: Sam Jones (5a3e1c7b9d20). Reply approve 5a3e1c7b9d20 or deny 5a3e1c7b9d20
+   (they send)  join SamJones
+   → Join request: SamJones (5a3e1c7b9d20). Reply approve 5a3e1c7b9d20 or deny 5a3e1c7b9d20
    ```
 5. **Approve them** (or `deny`; they aren't told):
    ```
    approve
-   → requests: Sam Jones (5a3e1c7b9d20) 5m ago
+   → requests: SamJones (5a3e1c7b9d20) 5m ago
 
    approve sam jones
-   → approve: Sam Jones added to users.toml
+   → approve: SamJones added to users.toml
    ```
    They get a welcome message and can use every user command straight away.
    Point them at the **[User Guide](User-Guide)**.
@@ -83,20 +83,26 @@ labelled.
 
 ## Change or remove a user
 
+Names are one word of letters and numbers (A–Z, 0–9, up to 32); spaces,
+punctuation and profane names are refused, by `join` and `rename` alike. If
+desired, nicknames are acceptable (`Sparky`); for a first and last name, use
+CamelCase (`SamJones`). The profanity list catches the obvious; you still
+approve every join, so turn down anything it misses with `deny`.
+
 ```
-rename sam Sam Jones
-→ rename: Sam is now Sam Jones
+rename sam SamJones
+→ rename: Sam is now SamJones
 ```
 
 Removing someone deletes their section of the users file and their messages.
 It asks first:
 
 ```
-remove sam jones
-→ remove: this removes Sam Jones (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
+remove samjones
+→ remove: this removes SamJones (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
 
-remove sam jones
-→ remove: Sam Jones removed, 1 message(s) deleted
+remove samjones
+→ remove: SamJones removed, 1 message(s) deleted
 ```
 
 Users can also take themselves out with `leave`. Removing someone doesn't take
@@ -171,7 +177,7 @@ an edit at once:
 
 ```
 reload
-→ reload: added Sam Jones; changed Alex
+→ reload: added SamJones; changed Alex
 ```
 
 If the edit has a mistake, the bot keeps the previous version and tells every

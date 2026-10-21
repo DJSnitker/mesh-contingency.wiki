@@ -38,15 +38,23 @@ Anyone can use `help`, `wx`, `verse`, `ok`, `status` and `join`. Everything else
 needs you to be a user.
 
 ```
-join Sam Jones
+join SamJones
 → join: request sent to the admins
 ```
 
 Give the name you'd like people to use when messaging you; without one, your
-radio's name is used. When an admin approves you:
+radio's name is used.
+
+Names are **one word of letters and numbers** (A–Z, 0–9, up to 32), so
+commands can always tell the name from what follows it and every radio can show
+it. If desired, nicknames are acceptable (`Sparky`); for a first and last name,
+run them together in CamelCase (`SamJones`). Spaces, punctuation, accents and
+emoji are refused, and so are profane names.
+
+When an admin approves you:
 
 ```
-→ Welcome, Sam Jones: you're now a user. Send help for your commands.
+→ Welcome, SamJones: you're now a user. Send help for your commands.
 ```
 
 You aren't told if a request is turned down.
