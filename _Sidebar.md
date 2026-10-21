@@ -11,6 +11,8 @@
 - [Add a new user](Admin-Guide#add-a-new-user)
 - [Check the node's health](Admin-Guide#check-the-nodes-health)
 - [See who's on the node](Admin-Guide#see-whos-on-the-node)
+- [See what admins have done](Admin-Guide#see-what-admins-have-done)
+- [Undo a users-file change](Admin-Guide#undo-a-change-to-the-users-file)
 - [Forgotten passphrase](Admin-Guide#help-someone-who-forgot-their-passphrase)
 - [Keep the node reachable](Admin-Guide#keep-the-node-reachable)
 - [From the node's computer](Admin-Guide#from-the-nodes-computer)

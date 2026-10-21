@@ -44,6 +44,7 @@ only the commands **you** can use.
 | [emailall](#emailall) | `emailall <message>` | Users | Email your group |
 | [health](#health) | `health` | Admins | How the node is doing: radio, battery, users, messages, errors |
 | [help](#help) | `help [command]` | Anyone | List your commands, or how to use one |
+| [history](#history) | `history [page]` | Admins | What admins have done, newest first |
 | [inbox](#inbox) | `inbox [passphrase] [page]` | Users | Read your messages |
 | [join](#join) | `join [name]` | Anyone | Ask to become a user, under a one-word name |
 | [leave](#leave) | `leave` | Users | Stop being a user |
@@ -285,6 +286,22 @@ help
 help wx
 → wx <zipcode> - Weather, precipitation and alerts for a US zipcode
 ```
+
+
+### history
+
+`history [page]` · **Admins**
+
+What admins have done, newest first, with who did it and when:
+`approve`, `deny`, `remove`, `rename`, `resetpass`, `clearstatus` and `alert`,
+and users who `leave`. The newest 200 are kept, across restarts.
+
+```
+history
+→ history (3): 5m ago Doug: approved SamJones (5a3e1c7b9d20); 2h ago Doug: renamed Al to Alex (a1e2c3d4b5f6); 1d ago Alex: left the users (a1e2c3d4b5f6)
+```
+
+Long histories come in pages: `history 2`, `history 3` and so on.
 
 ### inbox
 

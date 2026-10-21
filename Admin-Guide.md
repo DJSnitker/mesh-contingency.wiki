@@ -17,7 +17,9 @@ have no rate limit.
 - [Keep the node reachable](#keep-the-node-reachable)
 - [Warn people about the weather](#warn-people-about-the-weather)
 - [Check on people](#check-on-people)
+- [See what admins have done](#see-what-admins-have-done)
 - [Edit the users file by hand](#edit-the-users-file-by-hand)
+- [Undo a change to the users file](#undo-a-change-to-the-users-file)
 - [From the node's computer](#from-the-nodes-computer)
 - [Running as a service](Running-as-a-systemd-Service-on-Linux)
 - [When something doesn't work](#when-something-doesnt-work)
@@ -208,6 +210,25 @@ clearstatus
 
 Use `clearstatus` after an event, so old check-ins don't mislead anyone.
 
+## See what admins have done
+
+With more than one admin, or after a busy day, `history` shows who approved,
+turned down, removed, renamed or reset whom, who cleared the check-ins or
+posted alerts, and who left, newest first:
+
+```
+history
+→ history (3): 5m ago Doug: approved SamJones (5a3e1c7b9d20); 2h ago Doug: renamed Al to Alex (a1e2c3d4b5f6); 1d ago Alex: left the users (a1e2c3d4b5f6)
+```
+
+The newest 200 are kept, across restarts. Send `history 2` and so on for older
+ones. Edits made by hand to `users.toml` aren't in it; the bot's console or
+journal shows those as `users.toml reloaded: ...`.
+
+On an existing node, turn the command on by adding
+`history = { permission = "admin" }` under `[commands]` in `config.toml` and
+restarting the bot.
+
 ## Edit the users file by hand
 
 `users.toml` sits next to `config.toml` on the node's computer. The bot checks
@@ -222,6 +243,36 @@ reload
 If the edit has a mistake, the bot keeps the previous version and tells every
 admin why (`users.toml not reloaded: ...`). Edit by hand to add or remove admins,
 or to fix a section the bot can't rewrite.
+
+
+## Undo a change to the users file
+
+Every time the bot changes `users.toml` (`approve`, `rename`, `remove`,
+`resetpass`, `leave`, and users' own `setpass`, `setquickim`, `addgroup`,
+`cleargroup`), it first saves the file as it was in a `backups` folder next to
+it, named by date and time. The newest 5 are kept.
+
+```
+backups/users-20261020-214502.toml
+backups/users-20261020-221500.toml
+```
+
+To go back to one, on the node's computer, in the folder with `users.toml`:
+
+1. Find the version you want; `diff` shows what changed since:
+   ```sh
+   ls -l backups/
+   diff backups/users-20261020-221500.toml users.toml
+   ```
+2. Copy it back:
+   ```sh
+   cp backups/users-20261020-221500.toml users.toml
+   ```
+3. The bot picks it up within a few seconds (or send `reload`). Check the
+   console or journal for `users.toml reloaded: ...`.
+
+Backups hold the same email addresses and keys as `users.toml`, and are just
+as private (readable only by you).
 
 ## From the node's computer
 
