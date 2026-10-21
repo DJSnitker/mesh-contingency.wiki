@@ -286,7 +286,7 @@ inbox blue-canoe-42x 2
 `join [name]` · **Anyone**
 
 Asks the node's admins to make you a user, under the name you give or your
-node's own name.
+radio's own name.
 
 ```
 join SamJones
@@ -307,12 +307,16 @@ join Sam Jones
 → join: name must be one word of letters and numbers, up to 32, e.g. SamJones
 ```
 
-If your radio's name has spaces or symbols, give a name:
+Without a name, your radio's name is used with the spaces and symbols taken
+out, so it's always one word, and the reply says so:
 
 ```
-join
-→ join: your radio's name can't be used; send join <name>, e.g. join SamT1000
+join                  (from a radio named "Sam T-1000")
+→ join: request sent to the admins as SamT1000; send join <name> to choose another
 ```
+
+If nothing usable is left (a radio name of only emoji, say, or a profane one),
+it asks for a name: `join: your radio's name can't be used; send join <name>`.
 
 ### leave
 

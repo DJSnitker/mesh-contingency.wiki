@@ -43,7 +43,8 @@ join SamJones
 ```
 
 Give the name you'd like people to use when messaging you; without one, your
-radio's name is used.
+radio's name is used with spaces and symbols taken out (`Sam T-1000` becomes
+`SamT1000`).
 
 Names are **one word of letters and numbers** (A–Z, 0–9, up to 32), so
 commands can always tell the name from what follows it and every radio can show
