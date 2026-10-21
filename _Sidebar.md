@@ -16,4 +16,10 @@
 
 **[Commands (A–Z)](Commands)**
 
+**[Running as a systemd Service](Running-as-a-systemd-Service-on-Linux)**
+- [Setup steps](Running-as-a-systemd-Service-on-Linux#before-you-start)
+- [Day-to-day commands](Running-as-a-systemd-Service-on-Linux#day-to-day-commands)
+- [Reading the log](Running-as-a-systemd-Service-on-Linux#reading-the-log)
+- [Troubleshooting](Running-as-a-systemd-Service-on-Linux#troubleshooting)
+
 [Project README](https://github.com/DJSnitker/mesh-contingency#readme)

@@ -12,6 +12,9 @@ Bible verse, check in so others know you're ok, leave messages for other users
   reachable, weather alerts, and fixing problems.
 - **[Commands (A–Z)](Commands)**: every command with its usage, who can use it
   and examples.
+- **[Running as a systemd Service on Linux](Running-as-a-systemd-Service-on-Linux)**:
+  step-by-step setup so the bot starts at boot, restarts itself and keeps a
+  log.
 
 Setting up your own node is covered in the project's
 [README](https://github.com/DJSnitker/mesh-contingency#readme).

@@ -18,6 +18,7 @@ have no rate limit.
 - [Check on people](#check-on-people)
 - [Edit the users file by hand](#edit-the-users-file-by-hand)
 - [From the node's computer](#from-the-nodes-computer)
+- [Running as a service](Running-as-a-systemd-Service-on-Linux)
 - [When something doesn't work](#when-something-doesnt-work)
 
 ---
@@ -199,6 +200,18 @@ Without using the mesh, while the bot keeps running:
 
 The console shows each message and reply, except for `msg`, `inbox` and
 `setpass`, where it shows only the command and who sent it.
+
+**Running as a service?** There's no terminal to type in, and the output goes
+to the journal. Use these instead (full details in
+[Running as a systemd Service on Linux](Running-as-a-systemd-Service-on-Linux)):
+
+| To | Run |
+|---|---|
+| Advert across the mesh | `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
+| Re-read the users file | `systemctl --user kill --kill-whom=main -s HUP mesh-contingency` |
+| Restart after changing `config.toml` | `systemctl --user restart mesh-contingency` |
+| Watch what it's doing | `journalctl --user -u mesh-contingency -f` |
+| Stop it to use the MeshCore app | `systemctl --user stop mesh-contingency` (then `start`) |
 
 ## When something doesn't work
 
