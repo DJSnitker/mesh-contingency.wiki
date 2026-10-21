@@ -48,7 +48,8 @@ settings), then send an advert and `join`. A short name others will
 recognise, like `Ridge Base 1`, works well. To change it later, just rename the
 radio: the node picks up the new name the next time it hears from you.
 
-A radio with no name, or a profane one, is refused; rename it and try again.
+A radio with no name, one with parentheses in its name, or a profane one is
+refused; rename it and try again.
 
 When an admin approves you:
 
@@ -91,11 +92,10 @@ msg Alex Base water is out on the east side, we're ok
 ```
 
 If the wrong person gets picked, or the name has odd punctuation, put the name
-in French quotation marks, `«` and `»` (on most phone keyboards, hold down the
-`"` key to find them):
+in parentheses:
 
 ```
-msg «Alex Base» water is out on the east side, we're ok
+msg (Alex Base) water is out on the east side, we're ok
 ```
 
 Alex gets a short notice that something is waiting (never the text). Up to 20

@@ -56,13 +56,13 @@ Two radios can only message each other once each has heard the other's
    approve
    → requests: Sam T-Deck (5a3e1c7b9d20) 5m ago
 
-   approve «Sam T-Deck»
+   approve (Sam T-Deck)
    → approve: Sam T-Deck added to users.toml
    ```
    They join under their radio's name, so ask them to set the name they want
    people to see on the radio before they send `join` (a short name others
    will recognise, like `Ridge Base 1`, works well). The name is typed as it is
-   (`approve sam t-deck`) or in `« »`, or use the key (`approve 5a3e`).
+   (`approve sam t-deck`) or in parentheses, or use the key (`approve 5a3e`).
    They get a welcome message and can use every user command straight away.
    Point them at the **[User Guide](User-Guide)**.
 
@@ -138,8 +138,8 @@ history
 → history (1): 3m ago radio: Sam T-Deck (5a3e1c7b9d20) is now Ridge Base 1
 ```
 
-`join` refuses a radio with no name, one with control characters or `« »` in
-it, or a profane one, and the bot won't take such a name when a radio is
+`join` refuses a radio with no name, one with control characters or
+parentheses in it, or a profane one, and the bot won't take such a name when a radio is
 renamed later either (it logs a warning and keeps the old name). The
 profanity list catches the obvious; you still approve every join, so turn
 down anything it misses with `deny`. If two users' radios have the same
@@ -149,10 +149,10 @@ Removing someone deletes their section of the users file and their messages.
 It asks first:
 
 ```
-remove «Sam T-Deck»
+remove (Sam T-Deck)
 → remove: this removes Sam T-Deck (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
 
-remove «Sam T-Deck»
+remove (Sam T-Deck)
 → remove: Sam T-Deck removed, 1 message(s) deleted
 ```
 
@@ -324,7 +324,7 @@ to the journal. Use these instead (full details in
 | `... can't be changed automatically; edit ... section by hand` | That user's section of `users.toml` has a layout the bot won't rewrite. Edit it by hand. |
 | `Warning: ... can be read or changed by other accounts (mode 644); fix with: chmod 600 ...` | A file holding email addresses, keys or your SMTP password is readable by other accounts on the node's computer. Run the `chmod 600` command shown (on the node's computer, not over the mesh). |
 | `rename no longer exists (...); remove [commands.rename] from the config.` | Names now come from the radios, so the command is gone. Delete the `rename = ...` line from `[commands]` in `config.toml`; the bot runs fine meanwhile. |
-| `msg: no user ...` or the wrong person picked | Use the whole radio name, or put it in `« »`: `msg «Sam T-Deck» hi`. The start of their key always works (`msg 5a3e hi`). |
+| `msg: no user ...` or the wrong person picked | Use the whole radio name, or put it in parentheses: `msg (Sam T-Deck) hi`. The start of their key always works (`msg 5a3e hi`). |
 | `... 2 users are called ...; use the key prefix: ...` | Two users' radios have the same name. Use one of the key prefixes it lists, and ask one of them to rename their radio. |
 | `Warning: ...'s radio is now called '...', which can't be used; keeping ...` | A user renamed their radio to a name `join` would refuse. Ask them to pick another. |
 | `quickim is now called qm; rename [commands.quickim] to [commands.qm] in the config. Using it for qm meanwhile.` (or the same for `setquickim`) | The commands were renamed `qm` and `setqm`. In `config.toml`, change `quickim =` to `qm =` and `setquickim =` to `setqm =` under `[commands]`, and restart. Users' `quickim` addresses in `users.toml` are renamed `qm` by the bot itself (`users.toml: quickim is now qm for 2 user(s)`). |

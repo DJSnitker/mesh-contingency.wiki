@@ -25,14 +25,15 @@ msg sam t-deck the road north is open
 ```
 
 If that picks the wrong person (another user's name is the start of a longer
-one), or a name has odd punctuation, put it in **French quotation marks**,
-`«` and `»`. Unlike the other brackets, you type these:
+one), or a name has odd punctuation, put it in **parentheses**, `(` and `)`.
+Unlike the other brackets, you type these:
 
 ```
-msg «Sam T-Deck» the road north is open
+msg (Sam T-Deck) the road north is open
 ```
 
-On most phone keyboards, hold down the `"` key to find `«` and `»`. You can
+Every keyboard has them, including the small ones on mesh devices, which is why
+a radio's name can't contain them. You can
 always use the start of someone's key instead (4 or more characters, as
 `users` and `whois` show it), and you'll be asked to if two people's radios
 have the same name.
@@ -161,7 +162,7 @@ adds that person to the users file and sends them a welcome message.
 approve
 → requests: Sam T-Deck (ffeeddccbbaa) 5m ago
 
-approve «Sam T-Deck»
+approve (Sam T-Deck)
 → approve: Sam T-Deck added to users.toml
 ```
 
@@ -370,7 +371,7 @@ join                  (from a radio named "Sam T-Deck")
 An approval brings a welcome message; you aren't told about a refusal. If you
 rename your radio before then, send `join` again to update the request.
 
-Some radio names can't be used: no name at all, one with `«` or `»` or
+Some radio names can't be used: no name at all, one with parentheses or
 control characters in it, or a profane one. Rename the radio, send an advert,
 and send `join` again:
 
@@ -408,7 +409,7 @@ of their key (4 or more characters; see [Naming people](#naming-people)). Up to
 msg Alex Base water is out on the east side, we're ok
 → msg: saved for Alex Base (1 in their inbox)
 
-msg «Alex Base» water is out on the east side, we're ok
+msg (Alex Base) water is out on the east side, we're ok
 → msg: saved for Alex Base (2 in their inbox)
 ```
 
@@ -478,10 +479,10 @@ messages sealed with it, and tells the user. If sealed messages would be lost,
 it asks first; send it again within 5 minutes to confirm.
 
 ```
-resetpass «Alex Base»
+resetpass (Alex Base)
 → resetpass: this clears Alex Base's passphrase and deletes 2 sealed message(s). Send it again within 5 min to confirm.
 
-resetpass «Alex Base»
+resetpass (Alex Base)
 → resetpass: Alex Base's passphrase cleared, 2 sealed message(s) deleted
 ```
 
@@ -535,7 +536,7 @@ setqm
 `status <name or key>` · **Anyone**
 
 Shows someone's last check-in and how long ago it was. Search by name (whole or
-part, plain or in `« »`) or by the first 4 or more characters of their key. On
+part, plain or in parentheses) or by the first 4 or more characters of their key. On
 its own, shows your own.
 
 ```
