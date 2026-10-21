@@ -42,6 +42,7 @@ only the commands **you** can use.
 | [deny](#deny) | `deny <name or key>` | Admins | Turn down a join request |
 | [email](#email) | `email <address> <message>` | Users | Email any address |
 | [emailall](#emailall) | `emailall <message>` | Users | Email your group |
+| [health](#health) | `health` | Admins | How the node is doing: radio, battery, users, messages, errors |
 | [help](#help) | `help [command]` | Anyone | List your commands, or how to use one |
 | [inbox](#inbox) | `inbox [passphrase] [page]` | Users | Read your messages |
 | [join](#join) | `join [name]` | Anyone | Ask to become a user, under a one-word name |
@@ -239,6 +240,37 @@ one email with every address in the To line.
 emailall roads closed, staying put tonight
 → emailall: sent
 ```
+
+### health
+
+`health` · **Admins**
+
+How the node is doing, in a few messages:
+
+```
+health
+→ health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350
+→ users 2 (1 admin); join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1
+→ since start 14 message(s) in, 17 out (1 undelivered); errors none; emails 24h 2/200 address(es); last flood advert 2h ago
+→ users.toml loaded 1h ago
+```
+
+| Part | Meaning |
+|---|---|
+| `up` | How long the bot has been running |
+| `radio` | The node's name, and the radio's model and firmware |
+| `radio up` | How long the radio has been on |
+| `battery` | The radio's battery voltage (about 4.2 V full, 3.3 V nearly empty) |
+| `contacts` | Contacts on the radio, and how many it can hold |
+| `users`, `join requests`, `inbox`, `check-ins` | People in the users file, requests waiting, messages waiting and for how many people, saved check-ins |
+| `since start` | Direct messages received, and replies and notices sent, since the bot started; `undelivered` means no acknowledgement came back |
+| `errors` | Commands that failed or timed out since the bot started, and the last one |
+| `emails 24h` | Addresses emailed in the last 24 hours, against the node's daily cap |
+| `last flood advert` | When the node last flood-adverted |
+| `users.toml` | When the users file was last loaded, or `NOT reloaded` and why, if the last edit had a mistake |
+
+Anything the radio doesn't report (older firmware, or a radio that's busy) is
+left out.
 
 ### help
 

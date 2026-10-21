@@ -9,6 +9,7 @@
 
 **[Admin Guide](Admin-Guide)**
 - [Add a new user](Admin-Guide#add-a-new-user)
+- [Check the node's health](Admin-Guide#check-the-nodes-health)
 - [See who's on the node](Admin-Guide#see-whos-on-the-node)
 - [Forgotten passphrase](Admin-Guide#help-someone-who-forgot-their-passphrase)
 - [Keep the node reachable](Admin-Guide#keep-the-node-reachable)

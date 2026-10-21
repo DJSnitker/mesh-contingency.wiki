@@ -10,6 +10,7 @@ over the mesh, so a lost admin radio can't make more admins. Admin commands
 have no rate limit.
 
 - [Add a new user](#add-a-new-user)
+- [Check the node's health](#check-the-nodes-health)
 - [See who's on the node](#see-whos-on-the-node)
 - [Change or remove a user](#change-or-remove-a-user)
 - [Help someone who forgot their passphrase](#help-someone-who-forgot-their-passphrase)
@@ -58,6 +59,43 @@ Two radios can only message each other once each has heard the other's
    ```
    They get a welcome message and can use every user command straight away.
    Point them at the **[User Guide](User-Guide)**.
+
+## Check the node's health
+
+Send `health` for a summary of the radio, the people and what the bot has been
+doing:
+
+```
+health
+→ health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350
+→ users 2 (1 admin); join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1
+→ since start 14 message(s) in, 17 out (1 undelivered); errors none; emails 24h 2/200 address(es); last flood advert 2h ago
+→ users.toml loaded 1h ago
+```
+
+What to look for:
+
+- **`battery`** dropping toward 3.5 V: the radio is running down. Check its
+  power.
+- **`radio up`** much shorter than you expect: the radio has restarted (a power
+  blip or a crash).
+- **`up`** short: the bot restarted. As a service, check why with
+  `journalctl --user -u mesh-contingency -b`.
+- **`contacts`** near its limit: the radio can't add new nodes. Remove old
+  contacts in the MeshCore app.
+- **`undelivered`** climbing: replies aren't getting through, often a weak link
+  or a radio that's left the mesh.
+- **`errors`**: the last failed or timed-out command is named. `wx timed out`
+  usually means the weather service or the internet is slow.
+- **`emails 24h`** near the cap: emails will be refused until older ones pass
+  24 hours.
+- **`users.toml NOT reloaded`**: the last edit has a mistake. The previous
+  version is still in use; fix the file (see
+  [Edit the users file by hand](#edit-the-users-file-by-hand)).
+
+Every part is explained in [Commands: health](Commands#health). On an existing
+node, turn the command on by adding `health = { permission = "admin" }` under
+`[commands]` in `config.toml` and restarting the bot.
 
 ## See who's on the node
 
