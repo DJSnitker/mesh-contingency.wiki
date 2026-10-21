@@ -86,6 +86,7 @@ only the commands **you** can use.
 | [setpass](#setpass) | `setpass <passphrase>` | Users | Seal your messages with a passphrase |
 | [setqm](#setqm) | `setqm <address>` | Users | Set your qm address; alone, show it |
 | [status](#status) | `status <name or key>` | Anyone | See someone's last check-in |
+| [testalert](#testalert) | `testalert` | Admins | Post the test message to the alert channel now |
 | [users](#users) | `users [page]` | Admins | List the users and what each has set |
 | [verse](#verse) | `verse [book chapter:verse[-verse]]` | Anyone | A Bible verse, or the verse of the day |
 | [whoami](#whoami) | `whoami` | Users | What the node knows about you |
@@ -164,9 +165,12 @@ are retried by themselves every round.
 
 ```
 alertmap
-→ alertmap: Taylor, TX: TXC441
-→ alertmap: Jones, TX: TXC253
+→ alertmap: 2 looked up: Taylor, Jones
 ```
+
+With many counties the list takes as few messages as it needs, numbered
+`(1/2)`, `(2/2)`. Any county that couldn't be looked up is listed after
+`not looked up:` with the reason. The codes themselves are in the console.
 
 ### approve
 
@@ -310,6 +314,7 @@ health
 | `errors` | Commands that failed or timed out since the bot started, and the last one |
 | `emails 24h` | Addresses emailed in the last 24 hours, against the node's daily cap |
 | `auto alerts` | Only if `[alerts]` watches counties: how many, and when the NWS was last checked; `last check failed` or `not looked up:` if something couldn't be reached |
+| `next alert test` | Only if `[alert_test]` sets `weekly`: when the next weekly test goes out |
 | `last flood advert` | When the node last flood-adverted |
 | `users.toml` | When the users file was last loaded, or `NOT reloaded` and why, if the last edit had a mistake |
 
@@ -559,6 +564,29 @@ its own, shows your own.
 ```
 status sam
 → Sam T-Deck: at the shelter on 5th st (2h ago)
+```
+
+### testalert
+
+`testalert` · **Admins**
+
+Posts the test message to the alert channel (**#contingency-wx**) now, so
+people can check they receive it. The message, and a weekly day and time to
+post it by itself, are set in `[alert_test]` in `config.toml`; see
+[Test the alert channel every week](Admin-Guide#test-the-alert-channel-every-week).
+
+```
+testalert
+→ testalert: posted to #contingency-wx; next weekly test Wed 5:00PM CDT
+```
+
+The channel shows the message, then the counties `[alerts]` watches (without
+their states), in as few messages as fit:
+
+```
+TEST: this is a test of the #contingency-wx alert channel. No action needed.
+(1/2) Counties watched for alerts: Taylor, Brown, Callahan, Coleman, Comanche, Eastland, Fisher, Haskell
+(2/2) Jones, Kent, Knox, Mitchell, Nolan, Runnels, Scurry, Shackelford, Stephens, Stonewall, Throckmorton
 ```
 
 ### users

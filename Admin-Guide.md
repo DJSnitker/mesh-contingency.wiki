@@ -234,12 +234,48 @@ it last checked. `alertmap` looks the codes up again:
 
 ```
 alertmap
-→ alertmap: Taylor, TX: TXC441
-→ alertmap: Jones, TX: TXC253
+→ alertmap: 2 looked up: Taylor, Jones
 ```
+
+With many counties the list takes as few messages as it needs, numbered
+`(1/2)`, `(2/2)`. Any county that couldn't be looked up is listed after
+`not looked up:` with the reason. The codes themselves are in the console.
 
 On an existing node, turn the command on by adding
 `alertmap = { permission = "admin" }` under `[commands]` in `config.toml`.
+
+## Test the alert channel every week
+
+A weekly test tells people the alert channel works and reminds them to keep
+it on their radios. Set the day and time in `config.toml` and restart:
+
+```toml
+[alert_test]
+weekly = "Wednesday 17:00"     # or "Wed 5:00PM"; empty (the default) for no weekly test
+timezone = "America/Chicago"   # defaults to the computer's time zone
+# message = "TEST: this is a test of the #contingency-wx alert channel. No action needed."
+```
+
+Every Wednesday at 5PM Central time (CDT in summer, CST in winter) the bot
+posts the message to the alert channel, followed by the counties it watches
+for alerts:
+
+```
+TEST: this is a test of the #contingency-wx alert channel. No action needed.
+Counties watched for alerts: Taylor, Jones
+```
+
+`testalert` posts it straight away:
+
+```
+testalert
+→ testalert: posted to #contingency-wx; next weekly test Wed 5:00PM CDT
+```
+
+If the bot isn't running at the time, that week's test is skipped rather than
+sent late. `health` shows `next alert test Wed 5:00PM CDT`, and `history`
+lists each test (as "auto" when scheduled). On an existing node, turn the
+command on with `testalert = { permission = "admin" }` under `[commands]`.
 
 ## Check on people
 
@@ -369,4 +405,7 @@ to the journal. Use these instead (full details in
 | `Auto alerts: couldn't check for alerts (...)` or `health` says `last check failed` | The node can't reach api.weather.gov (no internet, or the NWS is down). It tries again every round and says `checking for alerts again` when it works. |
 | `[alerts] counties: 'Taylor' isn't a county and state, e.g. "Taylor, TX"` (the bot won't start) | Each county needs its state's two letters: `"Taylor, TX"`. |
 | `[alerts] may only set channel, counties, every_minutes.` (the bot won't start) | `[alerts]` has a setting it doesn't know, such as `zipcodes`. Alerts are watched by county: use `counties = ["Taylor, TX"]`. |
+| `[alert_test] weekly: 'Wed' isn't a day and time, e.g. "Wednesday 17:00" or "Wed 5:00PM"` (the bot won't start) | `weekly` needs a day and a time: `"Wednesday 17:00"`. |
+| `[alert_test] timezone 'Central' isn't a time zone, e.g. "America/Chicago"` (the bot won't start) | Use a name from the time zone database: `America/Chicago`, `America/Denver`, `America/New_York`. |
+| `Weekly alert test failed: ...` | The radio didn't take the message, or has no free channel slot. The next week's test still goes out; send `testalert` to try now. |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |
