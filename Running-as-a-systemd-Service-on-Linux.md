@@ -307,7 +307,9 @@ every 30 seconds until it's fixed.
 
 ## Updating the bot
 
-From the project folder:
+First read the [changelog](https://github.com/DJSnitker/mesh-contingency/blob/main/CHANGELOG.md)
+for the releases you're skipping: a release that changes the config says what
+to do under "Upgrading". Then, from the project folder:
 
 ```sh
 git pull
