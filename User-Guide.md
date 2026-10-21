@@ -38,24 +38,22 @@ Anyone can use `help`, `wx`, `verse`, `ok`, `status` and `join`. Everything else
 needs you to be a user.
 
 ```
-join SamJones
-→ join: request sent to the admins
+join                  (from a radio named "Sam T-Deck")
+→ join: request sent to the admins as Sam T-Deck
 ```
 
-Give the name you'd like people to use when messaging you; without one, your
-radio's name is used with spaces and symbols taken out (`Sam T-1000` becomes
-`SamT1000`).
+You're known by **your radio's name**, exactly as your radio shows it, so set
+the name you want people to see on the radio first (in the MeshCore app's
+settings), then send an advert and `join`. A short name others will
+recognise, like `Ridge Base 1`, works well. To change it later, just rename the
+radio: the node picks up the new name the next time it hears from you.
 
-Names are **one word of letters and numbers** (A–Z, 0–9, up to 32), so
-commands can always tell the name from what follows it and every radio can show
-it. If desired, nicknames are acceptable (`Sparky`); for a first and last name,
-run them together in CamelCase (`SamJones`). Spaces, punctuation, accents and
-emoji are refused, and so are profane names.
+A radio with no name, or a profane one, is refused; rename it and try again.
 
 When an admin approves you:
 
 ```
-→ Welcome, SamJones: you're now a user. Send help for your commands.
+→ Welcome, Sam T-Deck: you're now a user. Send help for your commands.
 ```
 
 You aren't told if a request is turned down.
@@ -67,16 +65,16 @@ say on an open channel.
 
 ```
 ok
-→ ok: saved for Sam
+→ ok: saved for Sam T-Deck
 
 ok at the shelter on 5th st, all 4 of us fine
-→ ok: saved for Sam
+→ ok: saved for Sam T-Deck
 
 status alex
-→ Alex: heading north on 83 (25m ago)
+→ Alex Base: heading north on 83 (25m ago)
 
 status
-→ Sam: at the shelter on 5th st, all 4 of us fine (just now)
+→ Sam T-Deck: at the shelter on 5th st, all 4 of us fine (just now)
 ```
 
 Each check-in replaces your last one.
@@ -84,12 +82,20 @@ Each check-in replaces your last one.
 ## Leave someone a message
 
 Messages wait on the node until the other person reads them, even if their
-radio is off. Use the name they joined with (which may differ from their
-radio's name), or the start of their key (4 or more characters).
+radio is off. Use their radio's name, as it shows on your radio, or the start of
+their key (4 or more characters).
 
 ```
-msg Alex water is out on the east side, we're ok
-→ msg: saved for Alex (1 in their inbox)
+msg Alex Base water is out on the east side, we're ok
+→ msg: saved for Alex Base (1 in their inbox)
+```
+
+If the wrong person gets picked, or the name has odd punctuation, put the name
+in French quotation marks, `«` and `»` (on most phone keyboards, hold down the
+`"` key to find them):
+
+```
+msg «Alex Base» water is out on the east side, we're ok
 ```
 
 Alex gets a short notice that something is waiting (never the text). Up to 20
@@ -99,7 +105,7 @@ messages wait per person, for up to 30 days.
 
 ```
 inbox
-→ Alex 5m ago: on my way, 20 minutes out
+→ Alex Base 5m ago: on my way, 20 minutes out
 ```
 
 Messages stay until you clear them, so you can read them again if a reply gets
@@ -129,10 +135,10 @@ setpass blue-canoe-42x
 - To read your messages, add the passphrase:
   ```
   inbox
-  → inbox: 1 message(s) from Alex 5m ago. Send inbox <passphrase> to read.
+  → inbox: 1 message(s) from Alex Base 5m ago. Send inbox <passphrase> to read.
 
   inbox blue-canoe-42x
-  → Alex 5m ago: on my way, 20 minutes out
+  → Alex Base 5m ago: on my way, 20 minutes out
   ```
 - **Don't forget it.** Nobody can recover it. If you do, an admin can clear it
   with `resetpass`, but the messages sealed with it are deleted.
@@ -203,7 +209,7 @@ add the hashtag channel `#contingency-wx` in your app.
 
 ```
 whoami
-→ Sam (5a3e1c7b9d20); passphrase set; quickim partner@example.com; emailall 2 address(es); 1 message(s), 1 unread
+→ Sam T-Deck (5a3e1c7b9d20); passphrase set; quickim partner@example.com; emailall 2 address(es); 1 message(s), 1 unread
 ```
 
 To stop being a user (this deletes your messages):

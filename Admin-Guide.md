@@ -12,7 +12,7 @@ have no rate limit.
 - [Add a new user](#add-a-new-user)
 - [Check the node's health](#check-the-nodes-health)
 - [See who's on the node](#see-whos-on-the-node)
-- [Change or remove a user](#change-or-remove-a-user)
+- [Names, and removing a user](#names-and-removing-a-user)
 - [Help someone who forgot their passphrase](#help-someone-who-forgot-their-passphrase)
 - [Keep the node reachable](#keep-the-node-reachable)
 - [Warn people about the weather](#warn-people-about-the-weather)
@@ -34,7 +34,7 @@ Two radios can only message each other once each has heard the other's
 1. **Ask them to advert** from their MeshCore app. The node adds their radio
    when it hears it, and you get a notice:
    ```
-   → New contact: Sam (5a3e1c7b9d20, chat)
+   → New contact: Sam T-Deck (5a3e1c7b9d20, chat)
    ```
 2. **Advert the node** so their radio learns it:
    ```
@@ -44,21 +44,25 @@ Two radios can only message each other once each has heard the other's
 3. **Check the node has them:**
    ```
    contacts sam
-   → contacts matching sam (1): Sam 5a3e1c7b9d20
+   → contacts matching sam (1): Sam T-Deck 5a3e1c7b9d20
    ```
 4. **They ask to join**, and you get a notice:
    ```
-   (they send)  join SamJones
-   → Join request: SamJones (5a3e1c7b9d20). Reply approve 5a3e1c7b9d20 or deny 5a3e1c7b9d20
+   (they send)  join
+   → Join request: Sam T-Deck (5a3e1c7b9d20). Reply approve 5a3e1c7b9d20 or deny 5a3e1c7b9d20
    ```
 5. **Approve them** (or `deny`; they aren't told):
    ```
    approve
-   → requests: SamJones (5a3e1c7b9d20) 5m ago
+   → requests: Sam T-Deck (5a3e1c7b9d20) 5m ago
 
-   approve sam jones
-   → approve: SamJones added to users.toml
+   approve «Sam T-Deck»
+   → approve: Sam T-Deck added to users.toml
    ```
+   They join under their radio's name, so ask them to set the name they want
+   people to see on the radio before they send `join` (a short name others
+   will recognise, like `Ridge Base 1`, works well). The name is typed as it is
+   (`approve sam t-deck`) or in `« »`, or use the key (`approve 5a3e`).
    They get a welcome message and can use every user command straight away.
    Point them at the **[User Guide](User-Guide)**.
 
@@ -104,7 +108,7 @@ node, turn the command on by adding `health = { permission = "admin" }` under
 | To see | Send |
 |---|---|
 | Every user and what they've set | `users` (`users 2` for more) |
-| One user in detail | `whois sam` |
+| One user in detail | `whois sam t-deck`, `whois 5a3e` |
 | Every contact on the radio | `contacts` (`contacts 2` for more) |
 | Contacts matching a name or key | `contacts sam`, `contacts 5a3e` |
 | Who has messaged the node since it started | `roster` |
@@ -112,38 +116,44 @@ node, turn the command on by adding `health = { permission = "admin" }` under
 
 ```
 users
-→ users (2): Alex a1e2c3d4b5f6 (quickim) Sam 5a3e1c7b9d20 (admin, pass, quickim, emailall)
+→ users (2): Alex Base a1e2c3d4b5f6 (quickim) Sam T-Deck 5a3e1c7b9d20 (admin, pass, quickim, emailall)
 
-whois alex
-→ Alex (a1e2c3d4b5f6); no passphrase; quickim alex@example.com; 1 message(s), 1 unread
+whois alex base
+→ Alex Base (a1e2c3d4b5f6); no passphrase; quickim alex@example.com; 1 message(s), 1 unread
 ```
 
 In `users`, `pass` means they've set a passphrase. In `contacts`, `(user)` and
 `(admin)` mark people in the users file, and repeaters, rooms and sensors are
 labelled.
 
-## Change or remove a user
+## Names, and removing a user
 
-Names are one word of letters and numbers (A–Z, 0–9, up to 32); spaces,
-punctuation and profane names are refused, by `join` and `rename` alike. If
-desired, nicknames are acceptable (`Sparky`); for a first and last name, use
-CamelCase (`SamJones`). The profanity list catches the obvious; you still
-approve every join, so turn down anything it misses with `deny`.
+A user's name is always **their radio's name**, so it matches what everyone
+sees on their own radios. There's no command to change it: the user renames
+their radio, and the bot writes the new name to `users.toml` the next time it
+hears from them (or at its next start), logging and recording it:
 
 ```
-rename sam SamJones
-→ rename: Sam is now SamJones
+history
+→ history (1): 3m ago radio: Sam T-Deck (5a3e1c7b9d20) is now Ridge Base 1
 ```
+
+`join` refuses a radio with no name, one with control characters or `« »` in
+it, or a profane one, and the bot won't take such a name when a radio is
+renamed later either (it logs a warning and keeps the old name). The
+profanity list catches the obvious; you still approve every join, so turn
+down anything it misses with `deny`. If two users' radios have the same
+name, commands ask for the key prefix instead.
 
 Removing someone deletes their section of the users file and their messages.
 It asks first:
 
 ```
-remove samjones
-→ remove: this removes SamJones (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
+remove «Sam T-Deck»
+→ remove: this removes Sam T-Deck (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
 
-remove samjones
-→ remove: SamJones removed, 1 message(s) deleted
+remove «Sam T-Deck»
+→ remove: Sam T-Deck removed, 1 message(s) deleted
 ```
 
 Users can also take themselves out with `leave`. Removing someone doesn't take
@@ -156,11 +166,11 @@ Sealed messages can't be opened without the passphrase, by anyone, so all you
 can do is clear it. That deletes the messages sealed with it, and tells them:
 
 ```
-resetpass alex
-→ resetpass: this clears Alex's passphrase and deletes 2 sealed message(s). Send it again within 5 min to confirm.
+resetpass alex base
+→ resetpass: this clears Alex Base's passphrase and deletes 2 sealed message(s). Send it again within 5 min to confirm.
 
-resetpass alex
-→ resetpass: Alex's passphrase cleared, 2 sealed message(s) deleted
+resetpass alex base
+→ resetpass: Alex Base's passphrase cleared, 2 sealed message(s) deleted
 ```
 
 New messages to them are kept unsealed until they send `setpass` again.
@@ -202,7 +212,7 @@ Anyone can check in with `ok` and look others up with `status`:
 
 ```
 status sam
-→ Sam: at the shelter on 5th st (2h ago)
+→ Sam T-Deck: at the shelter on 5th st (2h ago)
 
 clearstatus
 → clearstatus: cleared 4 statuses
@@ -213,12 +223,12 @@ Use `clearstatus` after an event, so old check-ins don't mislead anyone.
 ## See what admins have done
 
 With more than one admin, or after a busy day, `history` shows who approved,
-turned down, removed, renamed or reset whom, who cleared the check-ins or
-posted alerts, and who left, newest first:
+turned down, removed or reset whom, who cleared the check-ins or posted
+alerts, who left, and which radios changed their name, newest first:
 
 ```
 history
-→ history (3): 5m ago Doug: approved SamJones (5a3e1c7b9d20); 2h ago Doug: renamed Al to Alex (a1e2c3d4b5f6); 1d ago Alex: left the users (a1e2c3d4b5f6)
+→ history (3): 5m ago Doug: approved Sam T-Deck (5a3e1c7b9d20); 2h ago radio: Al (a1e2c3d4b5f6) is now Alex Base; 1d ago Alex Base: left the users (a1e2c3d4b5f6)
 ```
 
 The newest 200 are kept, across restarts. Send `history 2` and so on for older
@@ -237,18 +247,19 @@ an edit at once:
 
 ```
 reload
-→ reload: added SamJones; changed Alex
+→ reload: added Sam T-Deck; changed Alex Base
 ```
 
 If the edit has a mistake, the bot keeps the previous version and tells every
 admin why (`users.toml not reloaded: ...`). Edit by hand to add or remove admins,
-or to fix a section the bot can't rewrite.
+or to fix a section the bot can't rewrite. A `name` you type is replaced by the
+user's radio name the next time the bot sees their radio.
 
 
 ## Undo a change to the users file
 
-Every time the bot changes `users.toml` (`approve`, `rename`, `remove`,
-`resetpass`, `leave`, and users' own `setpass`, `setquickim`, `addgroup`,
+Every time the bot changes `users.toml` (`approve`, `remove`, `resetpass`,
+`leave`, a radio's new name, and users' own `setpass`, `setquickim`, `addgroup`,
 `cleargroup`), it first saves the file as it was in a `backups` folder next to
 it, named by date and time. The newest 5 are kept.
 
@@ -312,4 +323,8 @@ to the journal. Use these instead (full details in
 | `... daily email limit ...` | The sender or the whole node reached the daily email cap. |
 | `... can't be changed automatically; edit ... section by hand` | That user's section of `users.toml` has a layout the bot won't rewrite. Edit it by hand. |
 | `Warning: ... can be read or changed by other accounts (mode 644); fix with: chmod 600 ...` | A file holding email addresses, keys or your SMTP password is readable by other accounts on the node's computer. Run the `chmod 600` command shown (on the node's computer, not over the mesh). |
+| `rename no longer exists (...); remove [commands.rename] from the config.` | Names now come from the radios, so the command is gone. Delete the `rename = ...` line from `[commands]` in `config.toml`; the bot runs fine meanwhile. |
+| `msg: no user ...` or the wrong person picked | Use the whole radio name, or put it in `« »`: `msg «Sam T-Deck» hi`. The start of their key always works (`msg 5a3e hi`). |
+| `... 2 users are called ...; use the key prefix: ...` | Two users' radios have the same name. Use one of the key prefixes it lists, and ask one of them to rename their radio. |
+| `Warning: ...'s radio is now called '...', which can't be used; keeping ...` | A user renamed their radio to a name `join` would refuse. Ask them to pick another. |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |

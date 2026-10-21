@@ -11,6 +11,32 @@ wx 33101
 In the usage lines, `<angle brackets>` mark something you must give and
 `[square brackets]` something you can leave out. Don't type the brackets.
 
+## Naming people
+
+Everyone is known by **their radio's name**, exactly as their radio shows it,
+spaces and punctuation included: `Ridge Base 1`, `Sam T-Deck`. To change your
+name, rename your radio; the bot picks up the new name the next time it hears
+from you. Nobody chooses a name with a command.
+
+Where a command takes a `<name>`, type the name as it is, in any case:
+
+```
+msg sam t-deck the road north is open
+```
+
+If that picks the wrong person (another user's name is the start of a longer
+one), or a name has odd punctuation, put it in **French quotation marks**,
+`«` and `»`. Unlike the other brackets, you type these:
+
+```
+msg «Sam T-Deck» the road north is open
+```
+
+On most phone keyboards, hold down the `"` key to find `«` and `»`. You can
+always use the start of someone's key instead (4 or more characters, as
+`users` and `whois` show it), and you'll be asked to if two people's radios
+have the same name.
+
 For how to get things done, see the **[User Guide](User-Guide)** and the
 **[Admin Guide](Admin-Guide)**.
 
@@ -46,14 +72,13 @@ only the commands **you** can use.
 | [help](#help) | `help [command]` | Anyone | List your commands, or how to use one |
 | [history](#history) | `history [page]` | Admins | What admins have done, newest first |
 | [inbox](#inbox) | `inbox [passphrase] [page]` | Users | Read your messages |
-| [join](#join) | `join [name]` | Anyone | Ask to become a user, under a one-word name |
+| [join](#join) | `join` | Anyone | Ask to become a user, under your radio's name |
 | [leave](#leave) | `leave` | Users | Stop being a user |
 | [msg](#msg) | `msg <name> <message>` | Users | Leave a message for another user |
 | [ok](#ok) | `ok [status]` | Anyone | Check in: tell others you're ok |
 | [quickim](#quickim) | `quickim <message>` | Users | Email your preset contact |
 | [reload](#reload) | `reload` | Admins | Re-read the users file now |
 | [remove](#remove) | `remove <name or key>` | Admins | Remove a user and their messages |
-| [rename](#rename) | `rename <name or key> <new name>` | Admins | Change a user's name (one word, letters and numbers) |
 | [resetpass](#resetpass) | `resetpass <name or key>` | Admins | Clear a user's forgotten passphrase |
 | [roster](#roster) | `roster` | Admins | Who has messaged the node since it started |
 | [setpass](#setpass) | `setpass <passphrase>` | Users | Seal your messages with a passphrase |
@@ -134,10 +159,10 @@ adds that person to the users file and sends them a welcome message.
 
 ```
 approve
-→ requests: SamJones (ffeeddccbbaa) 5m ago
+→ requests: Sam T-Deck (ffeeddccbbaa) 5m ago
 
-approve samjones
-→ approve: SamJones added to users.toml
+approve «Sam T-Deck»
+→ approve: Sam T-Deck added to users.toml
 ```
 
 Admins get a direct message for each new request. Up to 20 can wait at once.
@@ -193,10 +218,10 @@ start of a key, lists only those that match. Long lists come in pages.
 
 ```
 contacts
-→ contacts (8): Hilltop-RPT 4f7d2b9e6c13 (repeater) Alex a1e2c3d4b5f6 Sam 5a3e1c7b9d20 (user) ...
+→ contacts (8): Hilltop-RPT 4f7d2b9e6c13 (repeater) Alex Base a1e2c3d4b5f6 (user) Sam T-Deck 5a3e1c7b9d20 (user) ...
 
 contacts sam
-→ contacts matching sam (1): Sam 5a3e1c7b9d20 (user)
+→ contacts matching sam (1): Sam T-Deck 5a3e1c7b9d20 (user)
 
 contacts 2
 ```
@@ -212,7 +237,7 @@ Removes a join request. The person isn't told.
 
 ```
 deny ffeeddccbbaa
-→ deny: request from SamJones removed
+→ deny: request from Sam T-Deck removed
 ```
 
 ### email
@@ -293,12 +318,12 @@ help wx
 `history [page]` · **Admins**
 
 What admins have done, newest first, with who did it and when:
-`approve`, `deny`, `remove`, `rename`, `resetpass`, `clearstatus` and `alert`,
-and users who `leave`. The newest 200 are kept, across restarts.
+`approve`, `deny`, `remove`, `resetpass`, `clearstatus` and `alert`, users
+who `leave`, and radios that changed their name (shown as by `radio`). The newest 200 are kept, across restarts.
 
 ```
 history
-→ history (3): 5m ago Doug: approved SamJones (5a3e1c7b9d20); 2h ago Doug: renamed Al to Alex (a1e2c3d4b5f6); 1d ago Alex: left the users (a1e2c3d4b5f6)
+→ history (3): 5m ago Doug: approved Sam T-Deck (5a3e1c7b9d20); 2h ago radio: Al (a1e2c3d4b5f6) is now Alex Base; 1d ago Alex Base: left the users (a1e2c3d4b5f6)
 ```
 
 Long histories come in pages: `history 2`, `history 3` and so on.
@@ -313,7 +338,7 @@ reply holds up to 8 messages; send `inbox 2` and so on for more.
 
 ```
 inbox
-→ Sam 5m ago: water is out on the east side, we're ok
+→ Sam T-Deck 5m ago: water is out on the east side, we're ok
 ```
 
 If you've set a passphrase with `setpass`, plain `inbox` only says who left
@@ -321,51 +346,40 @@ messages and when; add the passphrase to read them:
 
 ```
 inbox
-→ inbox: 2 message(s) from Sam 5m ago, Alex just now. Send inbox <passphrase> to read.
+→ inbox: 2 message(s) from Sam T-Deck 5m ago, Alex Base just now. Send inbox <passphrase> to read.
 
 inbox blue-canoe-42x
-→ Sam 5m ago: water is out on the east side, we're ok
-→ Alex just now: on my way
+→ Sam T-Deck 5m ago: water is out on the east side, we're ok
+→ Alex Base just now: on my way
 
 inbox blue-canoe-42x 2
 ```
 
 ### join
 
-`join [name]` · **Anyone**
+`join` · **Anyone**
 
-Asks the node's admins to make you a user, under the name you give or your
-radio's own name.
-
-```
-join SamJones
-→ join: request sent to the admins
-```
-
-An approval brings a welcome message; you aren't told about a refusal. Sending
-`join` again before then just updates your name.
-
-Names are **one word of letters and numbers** (A–Z, 0–9, up to 32), so
-commands can always tell the name from what follows it and every radio can show
-it. If desired, nicknames are acceptable (`Sparky`); for a first and last name,
-run them together in CamelCase (`SamJones`). Spaces, punctuation, accents and
-emoji are refused, and so are profane names.
+Asks the node's admins to make you a user, under your radio's name (see
+[Naming people](#naming-people)).
 
 ```
-join Sam Jones
-→ join: name must be one word of letters and numbers, up to 32, e.g. SamJones
+join                  (from a radio named "Sam T-Deck")
+→ join: request sent to the admins as Sam T-Deck
 ```
 
-Without a name, your radio's name is used with the spaces and symbols taken
-out, so it's always one word, and the reply says so:
+An approval brings a welcome message; you aren't told about a refusal. If you
+rename your radio before then, send `join` again to update the request.
+
+Some radio names can't be used: no name at all, one with `«` or `»` or
+control characters in it, or a profane one. Rename the radio, send an advert,
+and send `join` again:
 
 ```
-join                  (from a radio named "Sam T-1000")
-→ join: request sent to the admins as SamT1000; send join <name> to choose another
+join                  (from a radio named "Big Ass")
+→ join: your radio's name isn't allowed; change it on the radio and try again
 ```
 
-If nothing usable is left (a radio name of only emoji, say, or a profane one),
-it asks for a name: `join: your radio's name can't be used; send join <name>`.
+A name typed after `join` is ignored, and the reply says so.
 
 ### leave
 
@@ -386,16 +400,20 @@ leave
 
 `msg <name> <message>` · **Users**
 
-Leaves a message for another user, named as in the users file or by the start of
-their key (4 or more characters). Up to 20 wait per person, for 30 days.
+Leaves a message for another user, named by their radio's name or by the start
+of their key (4 or more characters; see [Naming people](#naming-people)). Up to
+20 wait per person, for 30 days.
 
 ```
-msg Alex water is out on the east side, we're ok
-→ msg: saved for Alex (1 in their inbox)
+msg Alex Base water is out on the east side, we're ok
+→ msg: saved for Alex Base (1 in their inbox)
+
+msg «Alex Base» water is out on the east side, we're ok
+→ msg: saved for Alex Base (2 in their inbox)
 ```
 
-Alex gets a short notice, `inbox: new message from Sam; send inbox to read`, at
-most once every 10 minutes and never with the text.
+Alex gets a short notice, `inbox: new message from Sam T-Deck; send inbox to
+read`, at most once every 10 minutes and never with the text.
 
 ### ok
 
@@ -406,7 +424,7 @@ it saves "ok".
 
 ```
 ok at the shelter on 5th st
-→ ok: saved for Sam
+→ ok: saved for Sam T-Deck
 ```
 
 **Anyone** can read check-ins with `status`, so don't include anything private.
@@ -431,7 +449,7 @@ it by itself every few seconds.
 
 ```
 reload
-→ reload: added SamJones; changed Alex
+→ reload: added Sam T-Deck; changed Alex Base
 ```
 
 ### remove
@@ -443,24 +461,11 @@ send it again within 5 minutes to confirm. Admin rights stay until `[admin] keys
 is edited by hand.
 
 ```
-remove sam
-→ remove: this removes Sam (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
+remove sam t-deck
+→ remove: this removes Sam T-Deck (5a3e1c7b9d20) and their 1 message(s). Send it again within 5 min to confirm.
 
-remove sam
-→ remove: Sam removed, 1 message(s) deleted
-```
-
-### rename
-
-`rename <name or key> <new name>` · **Admins**
-
-Changes a user's name: one word of letters and numbers (up to 32), not profane
-and not already another user's. If desired, nicknames are acceptable
-(`Sparky`); for a first and last name, use CamelCase (`SamJones`).
-
-```
-rename sam SamJones
-→ rename: Sam is now SamJones
+remove sam t-deck
+→ remove: Sam T-Deck removed, 1 message(s) deleted
 ```
 
 ### resetpass
@@ -472,11 +477,11 @@ messages sealed with it, and tells the user. If sealed messages would be lost,
 it asks first; send it again within 5 minutes to confirm.
 
 ```
-resetpass alex
-→ resetpass: this clears Alex's passphrase and deletes 2 sealed message(s). Send it again within 5 min to confirm.
+resetpass «Alex Base»
+→ resetpass: this clears Alex Base's passphrase and deletes 2 sealed message(s). Send it again within 5 min to confirm.
 
-resetpass alex
-→ resetpass: Alex's passphrase cleared, 2 sealed message(s) deleted
+resetpass «Alex Base»
+→ resetpass: Alex Base's passphrase cleared, 2 sealed message(s) deleted
 ```
 
 ### roster
@@ -489,7 +494,7 @@ shows as the start of its key.
 
 ```
 roster
-→ roster since Oct 20 08:47 (3): Sam-T1000, Alex-T1000, ffeeddccbbaa
+→ roster since Oct 20 08:47 (3): Sam T-Deck, Alex Base, ffeeddccbbaa
 ```
 
 ### setpass
@@ -529,12 +534,12 @@ setquickim
 `status <name or key>` · **Anyone**
 
 Shows someone's last check-in and how long ago it was. Search by name (whole or
-part) or by the first 4 or more characters of their key. On its own, shows your
-own.
+part, plain or in `« »`) or by the first 4 or more characters of their key. On
+its own, shows your own.
 
 ```
 status sam
-→ Sam: at the shelter on 5th st (2h ago)
+→ Sam T-Deck: at the shelter on 5th st (2h ago)
 ```
 
 ### users
@@ -546,7 +551,7 @@ Every user with the start of their key and what they have set: `admin`, `pass`
 
 ```
 users
-→ users (2): Alex a1e2c3d4b5f6 (quickim) Sam 5a3e1c7b9d20 (admin, pass, quickim, emailall)
+→ users (2): Alex Base a1e2c3d4b5f6 (quickim) Sam T-Deck 5a3e1c7b9d20 (admin, pass, quickim, emailall)
 ```
 
 ### verse
@@ -573,18 +578,19 @@ messages waiting.
 
 ```
 whoami
-→ Sam (5a3e1c7b9d20); no passphrase; quickim partner@example.com; emailall 3 address(es); 1 message(s), 1 unread
+→ Sam T-Deck (5a3e1c7b9d20); no passphrase; quickim partner@example.com; emailall 3 address(es); 1 message(s), 1 unread
 ```
 
 ### whois
 
 `whois <name or key>` · **Admins**
 
-The same as `whoami`, for any user.
+The same as `whoami`, for any user. Give the whole radio name (or the start of
+the key): `whois alex` doesn't find `Alex Base`.
 
 ```
-whois alex
-→ Alex (a1e2c3d4b5f6); passphrase set; no messages
+whois alex base
+→ Alex Base (a1e2c3d4b5f6); passphrase set; no messages
 ```
 
 ### wx
