@@ -60,7 +60,8 @@ only the commands **you** can use.
 |---|---|---|---|
 | [addgroup](#addgroup) | `addgroup <address>` | Users | Add an address to your emailall group; alone, list it |
 | [advert](#advert) | `advert [flood]` | Admins | Make the radio advertise itself |
-| [alert](#alert) | `alert <zipcode>` | Admins | Post weather alerts to `#contingency-wx` |
+| [alert](#alert) | `alert <message>` | Admins | Post a message to the alert channel, `#contingency-wx` |
+| [alertmap](#alertmap) | `alertmap [county, ST]` | Admins | Look up the NWS codes of the watched counties again |
 | [approve](#approve) | `approve [name or key]` | Admins | Approve a join request; alone, list them |
 | [cleargroup](#cleargroup) | `cleargroup` | Users | Empty your emailall group |
 | [clearinbox](#clearinbox) | `clearinbox [all]` | Users | Delete the messages you've read, or all of them |
@@ -132,24 +133,40 @@ has one. Admins at the node's computer can also advert without the mesh; see
 
 ### alert
 
-`alert <zipcode>` · **Admins**
+`alert <message>` · **Admins**
 
-Posts the active National Weather Service alerts for a zipcode to the public
-channel **#contingency-wx**, one message per alert, or
-`No alerts active for <zipcode>`.
-
-```
-alert 33101
-→ alert: posted 2 alert message(s) to #contingency-wx
-```
-
-Channel posts look like:
+Posts the message, exactly as typed, to the public channel **#contingency-wx**.
+It must fit in one channel message (133 characters, less the node's name);
+a longer one is refused and nothing is posted.
 
 ```
-33101 ALERT: Rip Current Statement | until Thu 8:00PM | Coastal Miami Dade County
+alert Shelter open at First Baptist on 5th St
+→ alert: posted to #contingency-wx
 ```
 
-To see them, add the hashtag channel `#contingency-wx` in your MeshCore app.
+To see it, add the hashtag channel `#contingency-wx` in your MeshCore app.
+
+The bot also posts new National Weather Service alerts there by itself for
+the counties listed in `[alerts]` in `config.toml`, like
+`Taylor, TX ALERT: Rip Current Statement | until Thu 8:00PM | Taylor`; see
+[Warn people about the weather](Admin-Guide#warn-people-about-the-weather).
+
+### alertmap
+
+`alertmap [county, ST]` · **Admins**
+
+The automatic alerts (`[alerts]` in `config.toml`) watch counties. The bot
+looks up each county's NWS code once, keeps it, and then asks for every
+county's alerts in one request each round. `alertmap` looks the codes up
+again, for every watched county or just the one given (`alertmap Jones, TX`).
+Counties that couldn't be looked up (for example with no internet at startup)
+are retried by themselves every round.
+
+```
+alertmap
+→ alertmap: Taylor, TX: TXC441
+→ alertmap: Jones, TX: TXC253
+```
 
 ### approve
 
@@ -278,8 +295,7 @@ How the node is doing, in a few messages:
 health
 → health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350; users 2 (1 admin)
 → join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1; since start 14 message(s) in, 17 out (1 undelivered); errors none
-→ emails 24h 2/200 address(es); last flood advert 2h ago; users.toml loaded 5h ago
-→ users.toml loaded 1h ago
+→ emails 24h 2/200 address(es); auto alerts 2 counties, checked 4m ago; last flood advert 2h ago; users.toml loaded 5h ago
 ```
 
 | Part | Meaning |
@@ -293,6 +309,7 @@ health
 | `since start` | Direct messages received, and replies and notices sent, since the bot started; `undelivered` means no acknowledgement came back |
 | `errors` | Commands that failed or timed out since the bot started, and the last one |
 | `emails 24h` | Addresses emailed in the last 24 hours, against the node's daily cap |
+| `auto alerts` | Only if `[alerts]` watches counties: how many, and when the NWS was last checked; `last check failed` or `not looked up:` if something couldn't be reached |
 | `last flood advert` | When the node last flood-adverted |
 | `users.toml` | When the users file was last loaded, or `NOT reloaded` and why, if the last edit had a mistake |
 

@@ -75,8 +75,7 @@ doing:
 health
 → health: up 5h 20m; radio Hilltop Node (Heltec V3 v1.18.0); radio up 2d 4h; battery 4.17V; contacts 8/350; users 2 (1 admin)
 → join requests 0; inbox 3 message(s) for 2 user(s); check-ins 1; since start 14 message(s) in, 17 out (1 undelivered); errors none
-→ emails 24h 2/200 address(es); last flood advert 2h ago; users.toml loaded 5h ago
-→ users.toml loaded 1h ago
+→ emails 24h 2/200 address(es); auto alerts 2 counties, checked 4m ago; last flood advert 2h ago; users.toml loaded 5h ago
 ```
 
 What to look for:
@@ -194,17 +193,53 @@ New radios only find the node by hearing its advert.
 
 ## Warn people about the weather
 
+`alert` posts your message, exactly as typed, to the public hashtag channel
+`#contingency-wx`, which anyone can follow by adding it in their app:
+
+```
+alert Tornado warning until 6pm. Shelter open at First Baptist on 5th St
+→ alert: posted to #contingency-wx
+```
+
+It must fit in one channel message: 133 characters, less the node's name.
+Anyone can look up a zipcode's weather and alerts with `wx`:
+
 ```
 wx 79601
 → 79601 ALERT: Severe Thunderstorm Warning | 60% precip 6h | 88F S12mph G25
-
-alert 79601
-→ alert: posted 1 alert message(s) to #contingency-wx
 ```
 
-`alert` posts to the public hashtag channel `#contingency-wx`, which anyone can
-follow by adding it in their app. With no alerts it posts
-`No alerts active for 79601`.
+To have the bot post new National Weather Service alerts by itself, list the
+counties to watch in `config.toml` and restart it:
+
+```toml
+[alerts]
+counties = ["Taylor, TX", "Jones, TX"]
+every_minutes = 10
+```
+
+When it starts, it looks up each county's NWS code and keeps it. Then every
+10 minutes it asks the NWS for the alerts in all of the counties at once (one
+request, however many counties) and posts any alert it hasn't posted before,
+once, to the same channel, named by county:
+
+```
+Taylor, TX ALERT: Severe Thunderstorm Warning | until Tue 6:00PM | Taylor; Jones
+```
+
+Write each county as its name and state; `Taylor County, TX` works too. A
+restart doesn't repost anything. The console shows each post and anything it
+couldn't look up; `history` lists the posts as by "auto"; `health` shows when
+it last checked. `alertmap` looks the codes up again:
+
+```
+alertmap
+→ alertmap: Taylor, TX: TXC441
+→ alertmap: Jones, TX: TXC253
+```
+
+On an existing node, turn the command on by adding
+`alertmap = { permission = "admin" }` under `[commands]` in `config.toml`.
 
 ## Check on people
 
@@ -223,8 +258,9 @@ Use `clearstatus` after an event, so old check-ins don't mislead anyone.
 ## See what admins have done
 
 With more than one admin, or after a busy day, `history` shows who approved,
-turned down, removed or reset whom, who cleared the check-ins or posted
-alerts, who left, and which radios changed their name, newest first:
+turned down, removed or reset whom, who cleared the check-ins or posted to the
+alert channel (and what), who left, which radios changed their name, and the
+weather alerts the bot posted by itself (as "auto"), newest first:
 
 ```
 history
@@ -328,4 +364,9 @@ to the journal. Use these instead (full details in
 | `... 2 users are called ...; use the key prefix: ...` | Two users' radios have the same name. Use one of the key prefixes it lists, and ask one of them to rename their radio. |
 | `Warning: ...'s radio is now called '...', which can't be used; keeping ...` | A user renamed their radio to a name `join` would refuse. Ask them to pick another. |
 | `quickim is now called qm; rename [commands.quickim] to [commands.qm] in the config. Using it for qm meanwhile.` (or the same for `setquickim`) | The commands were renamed `qm` and `setqm`. In `config.toml`, change `quickim =` to `qm =` and `setquickim =` to `setqm =` under `[commands]`, and restart. Users' `quickim` addresses in `users.toml` are renamed `qm` by the bot itself (`users.toml: quickim is now qm for 2 user(s)`). |
+| `alert: too long for one channel message (150 characters; at most 119); nothing posted` | A channel message has room for 133 characters, less the node's name and ": " (119 for a node called "Hilltop Node"). Shorten it and send it again. |
+| `Auto alerts: couldn't look up the NWS code of Tailor, TX (the NWS has no county 'Tailor' in TX)` | A county in `[alerts]` is misspelled. Fix it in `config.toml` and restart. The other counties are still watched. |
+| `Auto alerts: couldn't check for alerts (...)` or `health` says `last check failed` | The node can't reach api.weather.gov (no internet, or the NWS is down). It tries again every round and says `checking for alerts again` when it works. |
+| `[alerts] counties: 'Taylor' isn't a county and state, e.g. "Taylor, TX"` (the bot won't start) | Each county needs its state's two letters: `"Taylor, TX"`. |
+| `[alerts] may only set channel, counties, every_minutes.` (the bot won't start) | `[alerts]` has a setting it doesn't know, such as `zipcodes`. Alerts are watched by county: use `counties = ["Taylor, TX"]`. |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |

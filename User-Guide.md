@@ -202,8 +202,8 @@ verse john 3:16
 verse ps 23:1-3
 ```
 
-Weather alerts come first when there are any. For alerts posted to everyone,
-add the hashtag channel `#contingency-wx` in your app.
+Weather alerts come first when there are any. For alerts and notices posted
+to everyone, add the hashtag channel `#contingency-wx` in your app.
 
 ## See your settings, or leave
 
