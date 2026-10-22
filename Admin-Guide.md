@@ -84,7 +84,9 @@ What to look for:
 - **`battery`** dropping toward 3.5 V: the radio is running down. Check its
   power.
 - **`radio up`** much shorter than you expect: the radio has restarted (a power
-  blip or a crash).
+  blip, its USB cable unplugged, or a crash). Restarting the bot doesn't
+  restart the radio (tested on a Heltec V3: opening its USB port leaves it
+  running), so `radio up` shorter than `up` always means a real radio restart.
 - **`up`** short: the bot restarted. As a service, check why with
   `journalctl --user -u mesh-contingency -b`.
 - **`contacts`** near its limit: the radio can't add new nodes. Remove old

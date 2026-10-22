@@ -363,7 +363,7 @@ health
 |---|---|
 | `up` | How long the bot has been running |
 | `radio` | The node's name, and the radio's model and firmware |
-| `radio up` | How long the radio has been on |
+| `radio up` | How long the radio has been on; restarting the bot doesn't reset it, so shorter than `up` means the radio itself restarted |
 | `battery` | The radio's battery voltage (about 4.2 V full, 3.3 V nearly empty) |
 | `contacts` | Contacts on the radio, and how many it can hold |
 | `users`, `join requests`, `inbox`, `check-ins` | People in the users file, requests waiting, messages waiting and for how many people, saved check-ins |
