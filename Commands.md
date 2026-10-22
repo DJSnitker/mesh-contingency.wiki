@@ -373,6 +373,7 @@ health
 | `last email failed` | Only after an email couldn't be sent: when, and why (`no internet at the node`, `the node's email login was refused`...) |
 | `auto alerts` | Only if `[alerts]` watches counties: how many, and when the NWS was last checked; `last check failed` or `not looked up:` if something couldn't be reached |
 | `next alert test` | Only if `[alert_test]` sets `weekly`: when the next weekly test goes out |
+| `watch` | `no problems`, or the problems the node watch has found (`battery low`, `email failing`...); see [Admin Guide: Get told about problems](Admin-Guide#get-told-about-problems) |
 | `last flood advert` | When the node last flood-adverted |
 | `users.toml` | When the users file was last loaded, or `NOT reloaded` and why, if the last edit had a mistake |
 

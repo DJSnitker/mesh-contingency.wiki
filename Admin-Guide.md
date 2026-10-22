@@ -11,6 +11,7 @@ have no rate limit.
 
 - [Add a new user](#add-a-new-user)
 - [Check the node's health](#check-the-nodes-health)
+- [Get told about problems](#get-told-about-problems)
 - [See who's on the node](#see-whos-on-the-node)
 - [Names, and removing a user](#names-and-removing-a-user)
 - [Help someone who forgot their passphrase](#help-someone-who-forgot-their-passphrase)
@@ -107,6 +108,44 @@ What to look for:
 Every part is explained in [Commands: health](Commands#health). On an existing
 node, turn the command on by adding `health = { permission = "admin" }` under
 `[commands]` in `config.toml` and restarting the bot.
+
+## Get told about problems
+
+You don't have to send `health` to find out something's wrong. Every 5
+minutes the bot checks the node, and each admin gets a direct message when a
+problem starts and another when it's over:
+
+```
+→ Node problem: battery low, 3.42V (below 3.50V)
+→ Node ok again: battery 3.65V
+```
+
+| Notice | What to do |
+|---|---|
+| `battery low, 3.42V (below 3.50V)` | Check the radio's power. Ok again once it's 0.1 V above the limit. |
+| `the radio restarted 3m ago (power, USB or a crash)` | Check its power and USB cable. Restarting the bot never restarts the radio, so this is a real restart. |
+| `5 messages in a row not delivered` | Replies aren't getting through: a weak link, a radio that's left the mesh, or the node's antenna. Ok again when one is delivered. |
+| `email failing: no internet at the node` | Emails can't go out (or `the node's email login was refused`, ...). Ok again when one is sent. |
+| `3 command errors in 30 min, last wx timed out` | Often the internet is down. `health` shows the error count. |
+| `users.toml not reloaded: ...` | The last edit of the users file has a mistake; the old version is still in use. Ok again once it's fixed. |
+
+Each problem is announced at most once an hour, so something going back and
+forth can't flood the mesh. A restart of the bot doesn't repeat a problem
+you've already been told about. `health` ends with `watch: no problems` or
+the current ones (`watch: battery low, email failing`).
+
+The limits are set in `[watch]` in `config.toml`; these are the defaults:
+
+```toml
+[watch]
+enabled = true
+every_minutes = 5        # how often to check; at least 1
+battery_volts = 3.5      # warn below this; 0 for no battery check
+undelivered_in_row = 5   # messages in a row not delivered; 0 for no check
+errors = 3               # commands failed or timed out within 30 min; 0 for no check
+```
+
+With `enabled = false` only the users-file notice is sent, as it was before.
 
 ## See who's on the node
 
@@ -364,7 +403,8 @@ reload
 ```
 
 If the edit has a mistake, the bot keeps the previous version and tells every
-admin why (`users.toml not reloaded: ...`). Edit by hand to add or remove admins,
+admin why (`Node problem: users.toml not reloaded: ...`), then `Node ok again:
+users.toml reloaded` once it's fixed. Edit by hand to add or remove admins,
 or to fix a section the bot can't rewrite. A `name` you type is replaced by the
 user's radio name the next time the bot sees their radio.
 
