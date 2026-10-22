@@ -95,6 +95,9 @@ What to look for:
   usually means the weather service or the internet is slow.
 - **`emails 24h`** near the cap: emails will be refused until older ones pass
   24 hours.
+- **`last email failed`**: when an email last couldn't be sent, and why. The
+  console has the full reason from `mail`; see the table under
+  [When something doesn't work](#when-something-doesnt-work).
 - **`users.toml NOT reloaded`**: the last edit has a mistake. The previous
   version is still in use; fix the file (see
   [Edit the users file by hand](#edit-the-users-file-by-hand)).
@@ -429,6 +432,10 @@ to the journal. Use these instead (full details in
 | `unrecognized user or function` | The command doesn't exist, or that person isn't allowed to use it. Check with `whois`. It's sent at most once every 5 minutes. |
 | `<command>: limit reached, try again in 23 min` | That person used the command too often. Limits are set in `[limits]` in `config.toml`. |
 | `... daily email limit ...` | The sender or the whole node reached the daily email cap. |
+| `qm: not sent, no internet at the node; try again later` | `mail` couldn't reach the email server (no internet, or no DNS). Nothing is kept to send later; the sender sends it again once the internet is back. |
+| `... not sent, the node's email login was refused; tell an admin` | The email server turned down the node's login: the app password in the mail client's config (e.g. `~/.msmtprc`) is wrong or was revoked. The console has the server's own words. |
+| `... not sent, an address was refused; check the address` | The email server wouldn't accept one of the addresses. For `qm` and `emailall` it's one of the sender's preset addresses (`setqm`, `addgroup`). |
+| `... not sent, email isn't set up on the node` or `email error at the node` | `mail` isn't installed, or failed for another reason; the console line ``<command> failed: `mail` failed: ...`` says what. Test on the node's computer with `echo test \| mail -s test you@example.com`. |
 | `... can't be changed automatically; edit ... section by hand` | That user's section of `users.toml` has a layout the bot won't rewrite. Edit it by hand. |
 | `Warning: ... can be read or changed by other accounts (mode 644); fix with: chmod 600 ...` | A file holding email addresses, keys or your SMTP password is readable by other accounts on the node's computer. Run the `chmod 600` command shown (on the node's computer, not over the mesh). |
 | `rename no longer exists (...); remove [commands.rename] from the config.` | Names now come from the radios, so the command is gone. Delete the `rename = ...` line from `[commands]` in `config.toml`; the bot runs fine meanwhile. |

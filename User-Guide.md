@@ -189,6 +189,14 @@ email friend@example.com power is back on here
 There's a daily limit on emails per person; the reply says when you've reached
 it.
 
+If the node can't send an email, for example with the internet down, it isn't
+kept to send later. The reply says why, and you can send it again later:
+
+```
+qm made it home safe, phone is dead
+→ qm: not sent, no internet at the node; try again later
+```
+
 ## Weather and Bible verses
 
 ```

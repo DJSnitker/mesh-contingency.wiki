@@ -320,6 +320,20 @@ The subject is "You have received a MeshCore message from: <your name>", and the
 email says replies don't come back over the mesh. Each email command counts
 toward a daily limit set by the node; see [Limits](#limits).
 
+If the node can't send it, nothing is kept to try later; the reply says why,
+and you can send it again:
+
+```
+email friend@example.com power is back on here
+→ email: not sent, no internet at the node; try again later
+```
+
+The other reasons: `the node's email login was refused; tell an admin`, `an
+address was refused; check the address`, `email timed out; try again later`,
+`email isn't set up on the node; tell an admin` and `email error at the node;
+tell an admin`. The same goes for `qm` and `emailall`. A message that wasn't
+sent doesn't count toward the daily limit.
+
 ### emailall
 
 `emailall <message>` · **Users**
@@ -356,6 +370,7 @@ health
 | `since start` | Direct messages received, and replies and notices sent, since the bot started; `undelivered` means no acknowledgement came back |
 | `errors` | Commands that failed or timed out since the bot started, and the last one |
 | `emails 24h` | Addresses emailed in the last 24 hours, against the node's daily cap |
+| `last email failed` | Only after an email couldn't be sent: when, and why (`no internet at the node`, `the node's email login was refused`...) |
 | `auto alerts` | Only if `[alerts]` watches counties: how many, and when the NWS was last checked; `last check failed` or `not looked up:` if something couldn't be reached |
 | `next alert test` | Only if `[alert_test]` sets `weekly`: when the next weekly test goes out |
 | `last flood advert` | When the node last flood-adverted |
@@ -710,4 +725,5 @@ wx 33101
   `qm`, `emailall` and `email`, e.g.
   `email: you've reached your daily email limit (10); try again later`.
 - A command that takes more than 60 seconds gets `<command>: timed out`; an
-  error gets a short reply such as `wx: failed` or `usage: wx <zipcode>`.
+  error gets a short reply such as `wx: failed` or `usage: wx <zipcode>`; an
+  email that couldn't be sent says why (see [email](#email)).
