@@ -533,7 +533,7 @@ to the journal. Use these instead (full details in
 | What you see | Why, and what to do |
 |---|---|
 | No reply at all | The radios may not know each other. Advert, then check with `contacts`. |
-| `unrecognized user or function` | The command doesn't exist, or that person isn't allowed to use it. Check with `whois`. It's sent at most once every 5 minutes. |
+| `unrecognized user or function` | The command doesn't exist, or that person isn't allowed to use it. Check with `whois`. It's sent at most once every 5 minutes. Users and admins who mistype a command get `unknown command ...; did you mean ...?` instead, naming only commands they may run. |
 | `<command>: limit reached, try again in 23 min` | That person used the command too often. Limits are set in `[limits]` in `config.toml`. |
 | `... daily email limit ...` | The sender or the whole node reached the daily email cap. |
 | `qm: not sent, no internet at the node; try again later` | `mail` couldn't reach the email server (no internet, or no DNS). Nothing is kept to send later; the sender sends it again once the internet is back. |

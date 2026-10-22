@@ -237,6 +237,7 @@ leave
 | What you see | What to do |
 |---|---|
 | Nothing at all | Your radios may not know each other: advert from your app and try again in a minute. |
+| `unknown command inbx; did you mean inbox? help lists yours` | A typo: send it again with the suggested command. |
 | `unrecognized user or function` | The command is misspelled, or not one you can use. Send `help` for yours. This reply comes at most once every 5 minutes. |
 | `usage: ...` | Something is missing; the reply shows the right form. |
 | `<command>: limit reached, try again in 23 min` | You've used that command a lot; wait and try again. |

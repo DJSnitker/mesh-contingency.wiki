@@ -51,7 +51,9 @@ For how to get things done, see the **[User Guide](User-Guide)** and the
 
 The levels below are the defaults; the node's owner can change any of them in
 `config.toml`. A command you can't use, or one that doesn't exist, gets
-`unrecognized user or function` (at most once every 5 minutes). `help` lists
+`unrecognized user or function` (at most once every 5 minutes). If you're a
+user and mistype one, the bot suggests the nearest command you can use:
+`unknown command inbx; did you mean inbox? help lists yours`. `help` lists
 only the commands **you** can use.
 
 ## Quick reference
