@@ -17,6 +17,7 @@ have no rate limit.
 - [Help someone who forgot their passphrase](#help-someone-who-forgot-their-passphrase)
 - [Keep the node reachable](#keep-the-node-reachable)
 - [Warn people about the weather](#warn-people-about-the-weather)
+- [Test the alert channel every week](#test-the-alert-channel-every-week)
 - [Post news for everyone](#post-news-for-everyone)
 - [Check on people](#check-on-people)
 - [See what admins have done](#see-what-admins-have-done)

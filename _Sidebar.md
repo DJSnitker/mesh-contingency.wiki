@@ -12,11 +12,15 @@
 **[Admin Guide](Admin-Guide)**
 - [Add a new user](Admin-Guide#add-a-new-user)
 - [Check the node's health](Admin-Guide#check-the-nodes-health)
+- [Get told about problems](Admin-Guide#get-told-about-problems)
 - [See who's on the node](Admin-Guide#see-whos-on-the-node)
 - [See what admins have done](Admin-Guide#see-what-admins-have-done)
 - [Undo a users-file change](Admin-Guide#undo-a-change-to-the-users-file)
 - [Forgotten passphrase](Admin-Guide#help-someone-who-forgot-their-passphrase)
 - [Keep the node reachable](Admin-Guide#keep-the-node-reachable)
+- [Weather alerts](Admin-Guide#warn-people-about-the-weather)
+- [Post news for everyone](Admin-Guide#post-news-for-everyone)
+- [Back up the node's data](Admin-Guide#back-up-the-nodes-data)
 - [From the node's computer](Admin-Guide#from-the-nodes-computer)
 
 **[Commands (A–Z)](Commands)**
