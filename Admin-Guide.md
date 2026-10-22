@@ -126,6 +126,7 @@ problem starts and another when it's over:
 |---|---|
 | `battery low, 3.42V (below 3.50V)` | Check the radio's power. Ok again once it's 0.1 V above the limit. |
 | `the radio restarted 3m ago (power, USB or a crash)` | Check its power and USB cable. Restarting the bot never restarts the radio, so this is a real restart. |
+| `the radio was disconnected for 7m (reconnect_failed); back now` | The bot lost the radio (usually the USB cable) and stopped; this is sent once it's back, since nobody could be told meanwhile. A radio with a battery keeps running, so there's no restart notice. Check the cable. |
 | `5 messages in a row not delivered` | Replies aren't getting through: a weak link, a radio that's left the mesh, or the node's antenna. Ok again when one is delivered. |
 | `email failing: no internet at the node` | Emails can't go out (or `the node's email login was refused`, ...). Ok again when one is sent. |
 | `3 command errors in 30 min, last wx timed out` | Often the internet is down. `health` shows the error count. |
@@ -134,7 +135,9 @@ problem starts and another when it's over:
 
 Each problem is announced at most once an hour, so something going back and
 forth can't flood the mesh. A restart of the bot doesn't repeat a problem
-you've already been told about. `health` ends with `watch: no problems` or
+you've already been told about, and doesn't end one either: "ok again" comes
+only when there's evidence (an email sent, a message delivered, a backup
+made; for command errors, 30 minutes). `health` ends with `watch: no problems` or
 the current ones (`watch: battery low, email failing`).
 
 The limits are set in `[watch]` in `config.toml`; these are the defaults:
