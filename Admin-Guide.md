@@ -16,6 +16,7 @@ have no rate limit.
 - [Help someone who forgot their passphrase](#help-someone-who-forgot-their-passphrase)
 - [Keep the node reachable](#keep-the-node-reachable)
 - [Warn people about the weather](#warn-people-about-the-weather)
+- [Post news for everyone](#post-news-for-everyone)
 - [Check on people](#check-on-people)
 - [See what admins have done](#see-what-admins-have-done)
 - [Edit the users file by hand](#edit-the-users-file-by-hand)
@@ -277,6 +278,27 @@ sent late. `health` shows `next alert test Wed 5:00PM CDT`, and `history`
 lists each test (as "auto" when scheduled). On an existing node, turn the
 command on with `testalert = { permission = "admin" }` under `[commands]`.
 
+## Post news for everyone
+
+`comm` posts your message, exactly as typed, to the public hashtag channel
+`#contingency-comm`, so everyone who follows it sees it at once (one channel
+message costs far less airtime than a direct message to each person):
+
+```
+comm Shelter open at the high school gym, bring bedding
+→ comm: posted to #contingency-comm
+```
+
+It must fit in one channel message: 133 characters, less the node's name. The
+bot adds the channel to its radio when it starts (the startup log shows
+`comm: #contingency-comm is channel slot 2.`), and `history` lists each post.
+Ask people to add `#contingency-comm` in their app; anyone with it can post
+there from their own radio as well. Keep weather on `#contingency-wx` with
+`alert`.
+
+On an existing node, turn the command on by adding
+`comm = { permission = "admin" }` under `[commands]` in `config.toml`.
+
 ## Check on people
 
 Anyone can check in with `ok` and look others up with `status`:
@@ -289,13 +311,27 @@ clearstatus
 → clearstatus: cleared 4 statuses
 ```
 
+To see everyone at once, and who hasn't checked in, use `checkins`:
+
+```
+checkins
+→ Roll Call:
+  ✗ Alex Base: missing
+  ✓ Sam T-Deck: at the shelter on 5th st (2h ago)
+  1/2 checked in. Page 1/1.
+```
+
+It lists five users to a page; send `checkins page 2` and so on for more. On
+an existing node, turn it on with `checkins = { permission = "admin" }` under
+`[commands]`.
+
 Use `clearstatus` after an event, so old check-ins don't mislead anyone.
 
 ## See what admins have done
 
 With more than one admin, or after a busy day, `history` shows who approved,
 turned down, removed or reset whom, who cleared the check-ins or posted to the
-alert channel (and what), who left, which radios changed their name, and the
+alert or communications channel (and what), who left, which radios changed their name, and the
 weather alerts the bot posted by itself (as "auto"), newest first:
 
 ```

@@ -63,9 +63,11 @@ only the commands **you** can use.
 | [alert](#alert) | `alert <message>` | Admins | Post a message to the alert channel, `#contingency-wx` |
 | [alertmap](#alertmap) | `alertmap [county, ST]` | Admins | Look up the NWS codes of the watched counties again |
 | [approve](#approve) | `approve [name or key]` | Admins | Approve a join request; alone, list them |
+| [checkins](#checkins) | `checkins [page <n>]` | Admins | Roll call: everyone's check-in, or missing |
 | [cleargroup](#cleargroup) | `cleargroup` | Users | Empty your emailall group |
 | [clearinbox](#clearinbox) | `clearinbox [all]` | Users | Delete the messages you've read, or all of them |
 | [clearstatus](#clearstatus) | `clearstatus` | Admins | Delete every check-in |
+| [comm](#comm) | `comm <message>` | Admins | Post a message to the communications channel, `#contingency-comm` |
 | [contacts](#contacts) | `contacts [name or key] [page]` | Admins | List the radio's contacts |
 | [deny](#deny) | `deny <name or key>` | Admins | Turn down a join request |
 | [email](#email) | `email <address> <message>` | Users | Email any address |
@@ -189,6 +191,28 @@ approve (Sam T-Deck)
 
 Admins get a direct message for each new request. Up to 20 can wait at once.
 
+### checkins
+
+`checkins [page <n>]` · **Admins**
+
+A roll call: every user, in name order, with their last check-in and how long ago,
+or `missing` if they haven't checked in. Five users to a page, then how many
+have checked in.
+
+```
+checkins
+→ Roll Call:
+  ✓ Alex Base: at the shelter on 5th st (2h ago)
+  ✗ Sam T-Deck: missing
+  1/2 checked in. Page 1/1.
+
+checkins page 2
+```
+
+With more than one page, the last line adds `Use 'checkins page <n>' to see
+other pages.` Clear old check-ins with `clearstatus` after an event, so the
+next roll call starts fresh.
+
 ### cleargroup
 
 `cleargroup` · **Users**
@@ -229,6 +253,25 @@ Deletes every check-in.
 clearstatus
 → clearstatus: cleared 4 statuses
 ```
+
+### comm
+
+`comm <message>` · **Admins**
+
+Posts the message, exactly as typed, to the public channel
+**#contingency-comm**, for news and updates that everyone should see at once.
+It must fit in one channel message (133 characters, less the node's name); a
+longer one is refused and nothing is posted.
+
+```
+comm Water distribution at the fire station until 4pm
+→ comm: posted to #contingency-comm
+```
+
+The bot adds the channel to its radio when it starts. To see it, add the
+hashtag channel `#contingency-comm` in your MeshCore app; anyone who has it
+can post there from their own radio too. Weather alerts go to
+**#contingency-wx** instead (see [alert](#alert)).
 
 ### contacts
 
@@ -341,7 +384,7 @@ help wx
 `history [page]` · **Admins**
 
 What admins have done, newest first, with who did it and when:
-`approve`, `deny`, `remove`, `resetpass`, `clearstatus` and `alert`, users
+`approve`, `deny`, `remove`, `resetpass`, `clearstatus`, `alert` and `comm`, users
 who `leave`, and radios that changed their name (shown as by `radio`). The newest 200 are kept, across restarts.
 
 ```
