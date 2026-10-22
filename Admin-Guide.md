@@ -22,6 +22,7 @@ have no rate limit.
 - [See what admins have done](#see-what-admins-have-done)
 - [Edit the users file by hand](#edit-the-users-file-by-hand)
 - [Undo a change to the users file](#undo-a-change-to-the-users-file)
+- [Back up the node's data](#back-up-the-nodes-data)
 - [From the node's computer](#from-the-nodes-computer)
 - [Running as a service](Running-as-a-systemd-Service-on-Linux)
 - [When something doesn't work](#when-something-doesnt-work)
@@ -128,6 +129,7 @@ problem starts and another when it's over:
 | `email failing: no internet at the node` | Emails can't go out (or `the node's email login was refused`, ...). Ok again when one is sent. |
 | `3 command errors in 30 min, last wx timed out` | Often the internet is down. `health` shows the error count. |
 | `users.toml not reloaded: ...` | The last edit of the users file has a mistake; the old version is still in use. Ok again once it's fixed. |
+| `backup to ... failing: No such file or directory` | The bot couldn't back up its data: the backup disk isn't mounted, or is full. It tries again every hour; ok again once a backup works. See [Back up the node's data](#back-up-the-nodes-data). |
 
 Each problem is announced at most once an hour, so something going back and
 forth can't flood the mesh. A restart of the bot doesn't repeat a problem
@@ -437,6 +439,62 @@ To go back to one, on the node's computer, in the folder with `users.toml`:
 
 Backups hold the same email addresses and keys as `users.toml`, and are just
 as private (readable only by you).
+
+## Back up the node's data
+
+If the node's disk dies, the users, messages, check-ins and history go with
+it. So once a day the bot copies everything it keeps into a new folder, named
+for the date and time, in its backup folder. Send `backup` to make one now:
+
+```
+backup
+→ backup: 12 file(s) saved in ~/MeshContingencyBackups/20261022-091340; newest 7 kept
+```
+
+Each folder holds `config.toml`, `users.toml`, the state files (check-ins,
+mailbox, history, join requests...) and the users file's `backups` folder.
+The newest 7 are kept. Set it in `config.toml`:
+
+```toml
+[backup]
+to = "~/MeshContingencyBackups"   # e.g. "/mnt/usb/MeshContingencyBackups"
+every_hours = 24                  # 0 for only with the backup command
+keep = 7                          # newest backups kept
+```
+
+> **Put the backups on a separate disk if you can**: a USB stick, a second
+> drive, or a network share mounted on the node's computer, e.g.
+> `to = "/mnt/usb/MeshContingencyBackups"`. A backup on the same disk as the
+> bot is lost along with it when that disk fails. The default,
+> `~/MeshContingencyBackups`, only protects against mistakes, and the bot says
+> so when it starts:
+> `Note: ~/MeshContingencyBackups is on the same disk as the bot's data; ...`
+
+The copies hold email addresses, keys and messages (sealed messages stay
+sealed). They keep their permissions and the folders are readable only by
+you; keep the disk private too. Your mail client's config, with the email
+password, isn't included.
+
+`health` shows `last backup 3h ago`, and `history` lists every backup. If one
+fails (the USB stick isn't plugged in, or the disk is full), the bot tries
+again an hour later and the admins get `Node problem: backup to ... failing`
+until one works; see [Get told about problems](#get-told-about-problems).
+
+**To restore**, on the node's computer:
+
+1. Stop the bot: `systemctl --user stop mesh-contingency`.
+2. Copy the files from the backup folder you want back into the folder with
+   `config.toml` (and `users.toml` and its `backups` folder to where they
+   were, if that's somewhere else):
+   ```sh
+   cp -p ~/MeshContingencyBackups/20261022-091340/* ~/mesh-contingency/
+   cp -p ~/MeshContingencyBackups/20261022-091340/backups/* ~/mesh-contingency/backups/
+   ```
+3. Start it again: `systemctl --user start mesh-contingency`.
+
+On an existing node, turn the command on by adding
+`backup = { permission = "admin" }` under `[commands]` in `config.toml`.
+Backups themselves run without it.
 
 ## From the node's computer
 

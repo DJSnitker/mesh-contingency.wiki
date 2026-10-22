@@ -63,6 +63,7 @@ only the commands **you** can use.
 | [alert](#alert) | `alert <message>` | Admins | Post a message to the alert channel, `#contingency-wx` |
 | [alertmap](#alertmap) | `alertmap [county, ST]` | Admins | Look up the NWS codes of the watched counties again |
 | [approve](#approve) | `approve [name or key]` | Admins | Approve a join request; alone, list them |
+| [backup](#backup) | `backup` | Admins | Back up the bot's data now |
 | [checkins](#checkins) | `checkins [page <n>]` | Admins | Roll call: everyone's check-in, or missing |
 | [cleargroup](#cleargroup) | `cleargroup` | Users | Empty your emailall group |
 | [clearinbox](#clearinbox) | `clearinbox [all]` | Users | Delete the messages you've read, or all of them |
@@ -190,6 +191,25 @@ approve (Sam T-Deck)
 ```
 
 Admins get a direct message for each new request. Up to 20 can wait at once.
+
+### backup
+
+`backup` · **Admins**
+
+Copies the bot's data (`config.toml`, `users.toml`, the check-ins, mailbox,
+history and other state files, and the users file's own backups) into a new
+folder named for the time, in the backup folder set in `[backup]` in
+`config.toml`.
+
+```
+backup
+→ backup: 12 file(s) saved in ~/MeshContingencyBackups/20261022-091340; newest 7 kept
+```
+
+The bot also does this by itself once a day. If it can't (the backup disk
+isn't plugged in, or is full), the reply says why, e.g.
+`backup: failed, No such file or directory; see the console`. See
+[Admin Guide: Back up the node's data](Admin-Guide#back-up-the-nodes-data).
 
 ### checkins
 
@@ -370,6 +390,7 @@ health
 | `since start` | Direct messages received, and replies and notices sent, since the bot started; `undelivered` means no acknowledgement came back |
 | `errors` | Commands that failed or timed out since the bot started, and the last one |
 | `emails 24h` | Addresses emailed in the last 24 hours, against the node's daily cap |
+| `last backup` | When the bot last backed up its data; `no backup yet`, or `backup failing:` and why |
 | `last email failed` | Only after an email couldn't be sent: when, and why (`no internet at the node`, `the node's email login was refused`...) |
 | `auto alerts` | Only if `[alerts]` watches counties: how many, and when the NWS was last checked; `last check failed` or `not looked up:` if something couldn't be reached |
 | `next alert test` | Only if `[alert_test]` sets `weekly`: when the next weekly test goes out |
@@ -400,8 +421,9 @@ help wx
 `history [page]` · **Admins**
 
 What admins have done, newest first, with who did it and when:
-`approve`, `deny`, `remove`, `resetpass`, `clearstatus`, `alert` and `comm`, users
-who `leave`, and radios that changed their name (shown as by `radio`). The newest 200 are kept, across restarts.
+`approve`, `deny`, `remove`, `resetpass`, `clearstatus`, `alert`, `comm` and `backup`, users
+who `leave`, radios that changed their name (shown as by `radio`), and the
+bot's own daily backups (as by `auto`). The newest 200 are kept, across restarts.
 
 ```
 history
