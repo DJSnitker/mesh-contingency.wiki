@@ -234,6 +234,13 @@ It prints a line like
    ```sh
    journalctl --user -u mesh-contingency -b
    ```
+   A first `Could not connect to MeshCore device` is normal: the radio is
+   still starting after the computer powered its USB, and the bot tries again
+   30 seconds later. If the network is slow to come up, `Auto alerts: no
+   network yet; waiting...` comes before the first alert check. If the radio
+   restarted with the computer, admins get
+   one direct message, `Node restarted: the computer started 1m ago, and the
+   radio with it`.
 
 It's done. The bot now runs whenever the computer is on.
 
