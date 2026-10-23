@@ -203,6 +203,9 @@ qm made it home safe, phone is dead
 wx 79601
 → 79601 Mostly Cloudy, 20% precip 6h | 82F E14mph G18
 
+wx Taylor, TX
+→ Taylor, TX Mostly Cloudy, 20% precip 6h | 82F E14mph G18
+
 verse
 → (the verse of the day)
 

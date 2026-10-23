@@ -269,11 +269,14 @@ alert Tornado warning until 6pm. Shelter open at First Baptist on 5th St
 ```
 
 It must fit in one channel message: 133 characters, less the node's name.
-Anyone can look up a zipcode's weather and alerts with `wx`:
+Anyone can look up a zipcode's or county's weather and alerts with `wx`:
 
 ```
 wx 79601
 → 79601 ALERT: Severe Thunderstorm Warning | 60% precip 6h | 88F S12mph G25
+
+wx Taylor, TX
+→ Taylor, TX ALERT: Severe Thunderstorm Warning | 60% precip 6h | 88F S12mph G25
 ```
 
 To have the bot post new National Weather Service alerts by itself, list the

@@ -98,7 +98,7 @@ only the commands **you** can use.
 | [verse](#verse) | `verse [book chapter:verse[-verse]]` | Anyone | A Bible verse, or the verse of the day |
 | [whoami](#whoami) | `whoami` | Users | What the node knows about you |
 | [whois](#whois) | `whois <name or key>` | Admins | What the node knows about a user |
-| [wx](#wx) | `wx <zipcode>` | Anyone | Weather and alerts for a US zipcode |
+| [wx](#wx) | `wx <zipcode>` or `wx <county, ST>` | Anyone | Weather and alerts for a US zipcode or county |
 
 ---
 
@@ -437,7 +437,7 @@ help
 → commands: help, wx, verse, ok, status, join. Send help <command> for usage
 
 help wx
-→ wx <zipcode> - Weather, precipitation and alerts for a US zipcode
+→ wx <zipcode | county, ST> - Weather, precipitation and alerts for a US zipcode or county
 ```
 
 
@@ -764,15 +764,25 @@ whois alex base
 
 ### wx
 
-`wx <zipcode>` · **Anyone**
+`wx <zipcode | county, ST>` · **Anyone**
 
 Current conditions, the chance of rain and any active National Weather Service
-alerts for a US zipcode: alerts first, then rain, then temperature and wind
-(`G18` means gusts of 18 mph).
+alerts for a US zipcode or county: alerts first, then rain, then temperature
+and wind (`G18` means gusts of 18 mph).
 
 ```
 wx 33101
 → 33101 ALERT: Rip Current Statement | Mostly Cloudy, 20% precip 6h | 82F E14mph G18
+```
+
+A county is written as its name and state (`wx Taylor, TX`,
+`wx taylor county tx`) or as its NWS code (`wx TXC441`). The conditions are
+from the station nearest the county's middle, and the alerts are the ones
+issued for the county:
+
+```
+wx Taylor, TX
+→ Taylor, TX Clear, 0% precip 6h | 81F S11mph
 ```
 
 ---
@@ -789,5 +799,5 @@ wx 33101
   `qm`, `emailall` and `email`, e.g.
   `email: you've reached your daily email limit (10); try again later`.
 - A command that takes more than 60 seconds gets `<command>: timed out`; an
-  error gets a short reply such as `wx: failed` or `usage: wx <zipcode>`; an
+  error gets a short reply such as `wx: failed` or `usage: wx <zipcode | county, ST>`; an
   email that couldn't be sent says why (see [email](#email)).
