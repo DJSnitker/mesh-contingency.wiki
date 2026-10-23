@@ -508,6 +508,12 @@ Everything on this page can also be done from a browser on the node's own
 computer: no radio in hand, no 133-character replies, and the whole node on
 one screen. It's off until you turn it on (new in 0.7.0).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-dashboard.png" alt="The web console's dashboard" width="720">
+  <img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-dashboard-phone.png" alt="The dashboard on a phone-sized window" width="180">
+</p>
+<p align="center"><em>The dashboard, wide and phone-sized (made-up demo data).</em></p>
+
 **Turn it on**, once, on the node's computer, in the project folder:
 
 ```sh
@@ -550,6 +556,16 @@ page says *Open the console's link*: open the new one.
 | **History** | What admins have done, newest first | Filter it: a name, `approved`, `alert`... |
 | **Send** | The channels, and the users | Post to `#contingency-wx` or `#contingency-comm`; leave someone a message |
 | **Radio** | | **Advert**, **Flood advert**, **Back up now** |
+
+<details>
+<summary><b>See each page</b> (made-up demo data; click one for full size)</summary>
+
+<table>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png" alt="The Users page" width="400"></a><br><b>Users</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png" alt="The Check-ins page" width="400"></a><br><b>Check-ins</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-inbox.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-inbox.png" alt="The Inbox page" width="400"></a><br><b>Inbox</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png" alt="The History page" width="400"></a><br><b>History</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png" alt="The Send page" width="400"></a><br><b>Send</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png" alt="The Radio page" width="400"></a><br><b>Radio</b></td></tr>
+</table>
+</details>
 
 Every button runs the same command you'd send over the radio, as an admin
 called **console**, so the same rules apply: `remove` and `resetpass` ask
