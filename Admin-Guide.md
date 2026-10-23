@@ -25,6 +25,7 @@ have no rate limit.
 - [Undo a change to the users file](#undo-a-change-to-the-users-file)
 - [Back up the node's data](#back-up-the-nodes-data)
 - [Use the web console](#use-the-web-console)
+- [Change the radio's settings](#change-the-radios-settings)
 - [From the node's computer](#from-the-nodes-computer)
 - [Running as a service](Running-as-a-systemd-Service-on-Linux)
 - [When something doesn't work](#when-something-doesnt-work)
@@ -572,7 +573,7 @@ page says *Open the console's link*: run `mesh-contingency-console` again.
 | **Check-ins** | Who has checked in, newest first, and who hasn't | **Clear check-ins** (it asks first) |
 | **History** | What admins have done, newest first | Filter it: a name, `approved`, `alert`... |
 | **Inbox** | Who has messages waiting, from whom, read or sealed | Nothing: what messages say stays private, read with `inbox` over the radio |
-| **Radio** | Two tabs. **Contacts:** each one's type, whether it's a user or admin, its path and when it was last heard, with a filter. **Channels:** the slots in use, each one Public, hashtag or private, and what the bot posts there (never a key) | **Advert**, **Flood advert**, **Back up now**; **Reset path** and **Remove** a contact; open a channel to read what was said on it since the bot started |
+| **Radio** | Three tabs. **Settings:** the radio's name, frequency, TX power, position, clock and firmware. **Contacts:** each one's type, whether it's a user or admin, its path and when it was last heard, with a filter. **Channels:** the slots in use, each one Public, hashtag or private, and what the bot posts there (never a key) | **Advert**, **Flood advert**, **Back up now**; [change the radio's settings](#change-the-radios-settings); **Reset path** and **Remove** a contact; open a channel to read what was said on it since the bot started |
 | **Send** | The channels, and the users | Post to `#contingency-wx` or `#contingency-comm`; leave someone a message |
 | **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests; **Reload users file** after editing it |
 
@@ -582,9 +583,9 @@ page says *Open the console's link*: run `mesh-contingency-console` again.
 <table>
 <tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-weather.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-weather.png" alt="The Area Weather page" width="400"></a><br><b>Area Weather</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png" alt="The Check-ins page" width="400"></a><br><b>Check-ins</b></td></tr>
 <tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png" alt="The History page" width="400"></a><br><b>History</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-inbox.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-inbox.png" alt="The Inbox page" width="400"></a><br><b>Inbox</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png" alt="The Radio: Contacts page" width="400"></a><br><b>Radio: Contacts</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-channels.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-channels.png" alt="The Radio: Channels page" width="400"></a><br><b>Radio: Channels</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-messages.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-messages.png" alt="The Radio: a channel's messages page" width="400"></a><br><b>Radio: a channel's messages</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png" alt="The Send page" width="400"></a><br><b>Send</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png" alt="The Users page" width="400"></a><br><b>Users</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png" alt="The Radio: Settings tab" width="400"></a><br><b>Radio: Settings</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png" alt="The Radio: Contacts page" width="400"></a><br><b>Radio: Contacts</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-channels.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-channels.png" alt="The Radio: Channels page" width="400"></a><br><b>Radio: Channels</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-messages.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-messages.png" alt="The Radio: a channel's messages page" width="400"></a><br><b>Radio: a channel's messages</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png" alt="The Send page" width="400"></a><br><b>Send</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png" alt="The Users page" width="400"></a><br><b>Users</b></td></tr>
 </table>
 </details>
 
@@ -604,6 +605,39 @@ message.
 **Who can use it:** only someone on the node's computer, with your account.
 It doesn't answer other computers, and other web pages in the browser can't
 use it. It can't read sealed messages or change `config.toml`.
+
+## Change the radio's settings
+
+Send `radio` to see the radio's own settings:
+
+```
+radio
+→ radio: Hilltop Base; 910.525 MHz BW62.5 SF7 CR5 (Canada, USA); TX 22/22 dBm; no position; clock right; firmware Heltec V3 v1.9.1
+```
+
+Over the mesh, that's all it does. **Every change is made from the web
+console**, on the Radio page's **Settings** tab (turn on
+`radio = { permission = "admin" }` under `[commands]` in `config.toml`).
+The console reaches the radio over USB, so a setting that cuts the node off
+from the mesh can't cut off the console: you can always set it back.
+
+- **Name:** others see the new one after the node's next advert.
+- **TX power:** from 1 dBm up to what the radio can do.
+- **Position:** latitude and longitude. Whether adverts carry it is the
+  radio's own setting.
+- **Set clock:** from the computer's. The bot also does this each time it
+  starts, if the clock is off: the radio loses the time when it reboots or
+  loses power.
+- **Reboot radio:** it asks first. The bot restarts with it, and is back in
+  about a minute; then run `mesh-contingency-console` again, as the link
+  changes. You aren't sent a *Node problem* message for it.
+- **Frequency, bandwidth, SF and CR:** pick one of MeshCore's regional
+  presets, or **Other values…**. Every radio on a mesh must use the same
+  frequency, bandwidth and spreading factor, so the button waits for you to
+  type the node's name, and the bot then asks again and says what to set to
+  go back. The radio reboots, and the bot with it.
+
+<a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png" alt="The Radio: Settings tab" width="600"></a>
 
 ## From the node's computer
 

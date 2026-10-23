@@ -71,6 +71,7 @@ only the commands **you** can use.
 | [clearinbox](#clearinbox) | `clearinbox [all]` | Users | Delete the messages you've read, or all of them |
 | [clearstatus](#clearstatus) | `clearstatus` | Admins | Delete every check-in |
 | [comm](#comm) | `comm <message>` | Admins | Post a message to the communications channel, `#contingency-comm` |
+| [contact](#contact) | `contact remove <name or key>`, `contact path <name or key>` | Admins | Remove a contact from the radio (it asks first), or reset the path to it |
 | [contacts](#contacts) | `contacts [name or key] [page]` | Admins | List the radio's contacts |
 | [deny](#deny) | `deny <name or key>` | Admins | Turn down a join request |
 | [email](#email) | `email <address> <message>` | Users | Email any address |
@@ -84,6 +85,7 @@ only the commands **you** can use.
 | [msg](#msg) | `msg <name> <message>` | Users | Leave a message for another user |
 | [ok](#ok) | `ok [status]` | Anyone | Check in: tell others you're ok |
 | [qm](#qm) | `qm <message>` | Users | Quick message: email your preset contact |
+| [radio](#radio) | `radio` | Admins | Show the radio's settings; change them from the web console only |
 | [reload](#reload) | `reload` | Admins | Re-read the users file now |
 | [remove](#remove) | `remove <name or key>` | Admins | Remove a user and their messages |
 | [resetpass](#resetpass) | `resetpass <name or key>` | Admins | Clear a user's forgotten passphrase |
@@ -294,6 +296,27 @@ The bot adds the channel to its radio when it starts. To see it, add the
 hashtag channel `#contingency-comm` in your MeshCore app; anyone who has it
 can post there from their own radio too. Weather alerts go to
 **#contingency-wx** instead (see [alert](#alert)).
+
+### contact
+
+`contact remove <name or key>`, `contact path <name or key>` · **Admins**
+
+Manages one of the radio's contacts, named by its name, the start of its name,
+or 4 or more hex digits of its key. `remove` takes it off the radio: it asks
+first, and says if it's a user or an admin, who can't be messaged until they
+advert again. `path` resets the route the radio keeps to it, for one whose
+messages stopped getting through: the next message floods to find a new one.
+
+```
+contact remove old relay
+→ contact: this removes Old Relay (7c21e0a9b4d3) from the radio. Send it again within 5 min to confirm.
+
+contact remove old relay
+→ contact: Old Relay (7c21e0a9b4d3) removed from the radio
+
+contact path sam
+→ contact: path to Sam T-Deck (5a3e1c7b9d20) reset; the next message to it floods
+```
 
 ### contacts
 
@@ -545,6 +568,22 @@ A **quick message**: emails your message to your preset contact (set it with
 ```
 qm made it home safe, phone is dead
 → qm: sent
+```
+
+### radio
+
+`radio` · **Admins**
+
+Shows the radio's own settings: its name, frequency, bandwidth, spreading
+factor and coding rate (with the MeshCore presets that use them), TX power,
+position, how far its clock is off, and its firmware. Over the mesh it only
+shows them; changing them (name, power, position, clock, reboot, frequency)
+is done from the web console, on the node's computer: see
+[Change the radio's settings](Admin-Guide#change-the-radios-settings).
+
+```
+radio
+→ radio: Hilltop Base; 910.525 MHz BW62.5 SF7 CR5 (Canada, USA); TX 22/22 dBm; no position; clock right; firmware Heltec V3 v1.9.1
 ```
 
 ### reload
