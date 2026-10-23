@@ -24,6 +24,7 @@ have no rate limit.
 - [Edit the users file by hand](#edit-the-users-file-by-hand)
 - [Undo a change to the users file](#undo-a-change-to-the-users-file)
 - [Back up the node's data](#back-up-the-nodes-data)
+- [Use the web console](#use-the-web-console)
 - [From the node's computer](#from-the-nodes-computer)
 - [Running as a service](Running-as-a-systemd-Service-on-Linux)
 - [When something doesn't work](#when-something-doesnt-work)
@@ -501,6 +502,67 @@ On an existing node, turn the command on by adding
 `backup = { permission = "admin" }` under `[commands]` in `config.toml`.
 Backups themselves run without it.
 
+## Use the web console
+
+Everything on this page can also be done from a browser on the node's own
+computer: no radio in hand, no 133-character replies, and the whole node on
+one screen. It's off until you turn it on (new in 0.7.0).
+
+**Turn it on**, once, on the node's computer, in the project folder:
+
+```sh
+.venv/bin/pip install -e ".[console]"
+cd console && npm ci && npm run build && cd ..     # needs Node.js 22.22+ or 24.15+
+```
+
+Then add to `config.toml`:
+
+```toml
+[console]
+enabled = true
+```
+
+and restart the bot (`systemctl --user restart mesh-contingency` as a
+service). It prints the link to open:
+
+```
+Web console: http://127.0.0.1:8737/?key=... (also in .../console.url)
+```
+
+**Open it** in a browser on that computer: the link from the journal, or
+
+```sh
+cat console.url
+```
+
+The key in the link is what lets you in; it leaves the address bar once
+you're in. **Each restart of the bot makes a new key**, so after a restart the
+page says *Open the console's link*: open the new one.
+
+**What's on it:**
+
+| Page | What you see | What you can do |
+|---|---|---|
+| **Dashboard** | Users, join requests, check-ins, messages waiting, the node watch, the last backup, `health`, and the live log | Click the users, join requests, check-ins or messages tile to go to its page |
+| **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests |
+| **Check-ins** | Who has checked in, newest first, and who hasn't | **Clear check-ins** (it asks first) |
+| **Inbox** | Who has messages waiting, from whom, read or sealed | Nothing: what messages say stays private, read with `inbox` over the radio |
+| **History** | What admins have done, newest first | Filter it: a name, `approved`, `alert`... |
+| **Send** | The channels, and the users | Post to `#contingency-wx` or `#contingency-comm`; leave someone a message |
+| **Radio** | | **Advert**, **Flood advert**, **Back up now** |
+
+Every button runs the same command you'd send over the radio, as an admin
+called **console**, so the same rules apply: `remove` and `resetpass` ask
+first (press **Confirm**), `history` shows `by console`, and a message you
+leave arrives *from console* (they get the usual notice). A post must fit in
+one channel message; the count under the box says how much room is left.
+If the bot turns something down (*no user ...*, *inbox is full*), the reply
+says why and your text stays in the box.
+
+**Who can use it:** only someone on the node's computer, with your account.
+It doesn't answer other computers, and other web pages in the browser can't
+use it. It can't read sealed messages or change `config.toml`.
+
 ## From the node's computer
 
 Without using the mesh, while the bot keeps running:
@@ -556,4 +618,7 @@ to the journal. Use these instead (full details in
 | `[alert_test] weekly: 'Wed' isn't a day and time, e.g. "Wednesday 17:00" or "Wed 5:00PM"` (the bot won't start) | `weekly` needs a day and a time: `"Wednesday 17:00"`. |
 | `[alert_test] timezone 'Central' isn't a time zone, e.g. "America/Chicago"` (the bot won't start) | Use a name from the time zone database: `America/Chicago`, `America/Denver`, `America/New_York`. |
 | `Weekly alert test failed: ...` | The radio didn't take the message, or has no free channel slot. The next week's test still goes out; send `testalert` to try now. |
+| The web console says *Open the console's link* | The bot restarted, which makes a new key. Open the link in `console.url` (or from the journal's `Web console:` line) again. |
+| The web console's link doesn't load (*can't connect*) | The bot isn't running, `[console] enabled` isn't `true`, or the port was taken: the journal says `Warning: web console not started: port 8737 can't be used`; set another `port` under `[console]` and restart. Open it on the node's computer: other computers can't reach it. |
+| The web console shows only *its app isn't built* | Build it: `cd console && npm ci && npm run build`, then restart the bot. Do it again after an update that changes `console/`. |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |

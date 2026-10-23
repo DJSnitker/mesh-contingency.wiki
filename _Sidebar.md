@@ -21,6 +21,7 @@
 - [Weather alerts](Admin-Guide#warn-people-about-the-weather)
 - [Post news for everyone](Admin-Guide#post-news-for-everyone)
 - [Back up the node's data](Admin-Guide#back-up-the-nodes-data)
+- [Use the web console](Admin-Guide#use-the-web-console)
 - [From the node's computer](Admin-Guide#from-the-nodes-computer)
 
 **[Commands (A–Z)](Commands)**
