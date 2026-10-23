@@ -90,6 +90,7 @@ only the commands **you** can use.
 | [remove](#remove) | `remove <name or key>` | Admins | Remove a user and their messages |
 | [resetpass](#resetpass) | `resetpass <name or key>` | Admins | Clear a user's forgotten passphrase |
 | [roster](#roster) | `roster` | Admins | Who has messaged the node since it started |
+| [setemail](#setemail) | `setemail <name or key> qm [address] group [address ...]` | Admins | Set a user's qm address and emailall group; a part with no address clears it |
 | [setpass](#setpass) | `setpass <passphrase>` | Users | Seal your messages with a passphrase |
 | [setqm](#setqm) | `setqm <address>` | Users | Set your qm address; alone, show it |
 | [status](#status) | `status <name or key>` | Anyone | See someone's last check-in |
@@ -446,7 +447,7 @@ help wx
 `history [page]` · **Admins**
 
 What admins have done, newest first, with who did it and when:
-`approve`, `deny`, `remove`, `resetpass`, `clearstatus`, `alert`, `comm` and `backup`, users
+`approve`, `deny`, `remove`, `resetpass`, `setemail`, `clearstatus`, `alert`, `comm` and `backup`, users
 who `leave`, radios that changed their name (shown as by `radio`), and the
 bot's own daily backups (as by `auto`). The newest 200 are kept, across restarts.
 
@@ -642,6 +643,25 @@ shows as the start of its key.
 roster
 → roster since Oct 20 08:47 (3): Sam T-Deck, Alex Base, ffeeddccbbaa
 ```
+
+### setemail
+
+`setemail <name or key> qm [address] group [address ...]` · **Admins**
+
+Sets a user's `qm` address and their `emailall` group (up to 10 addresses) for
+them. Give either part alone, or both; a part with no address clears it. The
+group is replaced, not added to. The user is told what changed (*An admin
+changed your email addresses: ...*), and it's recorded in `history`.
+
+```
+setemail (Sam T-Deck) qm partner@example.com group mom@example.com dad@example.com
+→ setemail: Sam T-Deck's qm partner@example.com; emailall mom@example.com, dad@example.com
+
+setemail (Sam T-Deck) qm
+→ setemail: Sam T-Deck's qm cleared
+```
+
+The web console's **Users** page does the same with **Edit emails**.
 
 ### setpass
 

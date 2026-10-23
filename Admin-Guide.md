@@ -15,6 +15,7 @@ have no rate limit.
 - [See who's on the node](#see-whos-on-the-node)
 - [Names, and removing a user](#names-and-removing-a-user)
 - [Help someone who forgot their passphrase](#help-someone-who-forgot-their-passphrase)
+- [Set someone's email addresses](#set-someones-email-addresses)
 - [Keep the node reachable](#keep-the-node-reachable)
 - [Warn people about the weather](#warn-people-about-the-weather)
 - [Test the alert channel every week](#test-the-alert-channel-every-week)
@@ -241,6 +242,26 @@ resetpass alex base
 
 New messages to them are kept unsealed until they send `setpass` again.
 
+## Set someone's email addresses
+
+Users set their own `qm` address and `emailall` group, but you can set them
+for someone (setting it up for them, or fixing a typo) with `setemail`. Give
+`qm`, `group`, or both; a part with no address clears it, and a group you give
+replaces the old one:
+
+```
+setemail (Sam T-Deck) qm partner@example.com group mom@example.com dad@example.com
+→ setemail: Sam T-Deck's qm partner@example.com; emailall mom@example.com, dad@example.com
+
+setemail (Sam T-Deck) group
+→ setemail: Sam T-Deck's emailall cleared
+```
+
+They're told what changed, and it's recorded in `history`. In the web
+console, it's **Edit emails** on the **Users** page. If your `config.toml` is
+older than this command, add `setemail = { permission = "admin" }` under
+`[commands]` first.
+
 ## Keep the node reachable
 
 New radios only find the node by hearing its advert.
@@ -436,7 +457,7 @@ user's radio name the next time the bot sees their radio.
 
 ## Undo a change to the users file
 
-Every time the bot changes `users.toml` (`approve`, `remove`, `resetpass`,
+Every time the bot changes `users.toml` (`approve`, `remove`, `resetpass`, `setemail`,
 `leave`, a radio's new name, and users' own `setpass`, `setqm`, `addgroup`,
 `cleargroup`), it first saves the file as it was in a `backups` folder next to
 it, named by date and time. The newest 5 are kept.
@@ -578,7 +599,7 @@ page says *Open the console's link*: run `mesh-contingency-console` again.
 | **Inbox** | Who has messages waiting, from whom, read or sealed | Nothing: what messages say stays private, read with `inbox` over the radio |
 | **Radio** | Three tabs. **Settings:** the radio's name, frequency, TX power, position, clock and firmware. **Contacts:** each one's type, whether it's a user or admin, its path and when it was last heard, with a filter. **Channels:** the slots in use, each one Public, hashtag or private, and what the bot posts there (never a key) | **Advert**, **Flood advert**, **Back up now**; [change the radio's settings](#change-the-radios-settings); **Reset path** and **Remove** a contact; open a channel to read what was said on it since the bot started |
 | **Send** | The channels, and the users | Post to `#contingency-wx` or `#contingency-comm`; leave someone a message |
-| **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests; **Reload users file** after editing it |
+| **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Edit emails**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests; **Reload users file** after editing it |
 
 <details>
 <summary><b>See each page</b> (made-up demo data; click one for full size)</summary>

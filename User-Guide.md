@@ -177,7 +177,8 @@ emailall roads closed, staying put tonight
 → emailall: sent
 ```
 
-`addgroup` on its own lists the group; `cleargroup` empties it.
+`addgroup` on its own lists the group; `cleargroup` empties it. An admin can
+also set your `qm` address and group for you; the bot tells you when they do.
 
 **Anyone else:**
 

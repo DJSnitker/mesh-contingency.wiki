@@ -17,6 +17,7 @@
 - [See what admins have done](Admin-Guide#see-what-admins-have-done)
 - [Undo a users-file change](Admin-Guide#undo-a-change-to-the-users-file)
 - [Forgotten passphrase](Admin-Guide#help-someone-who-forgot-their-passphrase)
+- [Set someone's emails](Admin-Guide#set-someones-email-addresses)
 - [Keep the node reachable](Admin-Guide#keep-the-node-reachable)
 - [Weather alerts](Admin-Guide#warn-people-about-the-weather)
 - [Post news for everyone](Admin-Guide#post-news-for-everyone)
