@@ -554,7 +554,8 @@ page says *Open the console's link*: run `mesh-contingency-console` again.
 
 | Page | What you see | What you can do |
 |---|---|---|
-| **Dashboard** | Users, join requests, check-ins, messages waiting, the node watch, the last backup, `health`, and the live log | Click the users, join requests, check-ins or messages tile to go to its page |
+| **Dashboard** | Users, join requests, check-ins, messages waiting, the weather alerts out now (with their counties, in orange), the node watch, the last backup, `health`, and the live log | Click the users, join requests, check-ins or messages tile to go to its page, or the alerts to go to Area Weather |
+| **Area Weather** | A card for each county in `[alerts]`: the weather now from the nearest NWS station, the next three forecast periods, and any alert out for it. Updated every 15 min; if the internet's down, a card says how old it is and why | Nothing: it's for reading |
 | **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests |
 | **Check-ins** | Who has checked in, newest first, and who hasn't | **Clear check-ins** (it asks first) |
 | **Inbox** | Who has messages waiting, from whom, read or sealed | Nothing: what messages say stays private, read with `inbox` over the radio |
