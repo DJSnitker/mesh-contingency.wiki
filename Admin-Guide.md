@@ -535,15 +535,20 @@ service). It prints the link to open:
 Web console: http://127.0.0.1:8737/?key=... (also in .../console.url)
 ```
 
-**Open it** in a browser on that computer: the link from the journal, or
+**Open it** on that computer, in the project folder:
 
 ```sh
-cat console.url
+.venv/bin/mesh-contingency-console
 ```
+
+It opens the console in your browser. If it can't, it says
+why: the console is off, the bot isn't running, or the link is old. Or open
+the link yourself: it's printed in the journal, and in `console.url`
+(`cat console.url`).
 
 The key in the link is what lets you in; it leaves the address bar once
 you're in. **Each restart of the bot makes a new key**, so after a restart the
-page says *Open the console's link*: open the new one.
+page says *Open the console's link*: run `mesh-contingency-console` again.
 
 **What's on it:**
 
@@ -634,7 +639,7 @@ to the journal. Use these instead (full details in
 | `[alert_test] weekly: 'Wed' isn't a day and time, e.g. "Wednesday 17:00" or "Wed 5:00PM"` (the bot won't start) | `weekly` needs a day and a time: `"Wednesday 17:00"`. |
 | `[alert_test] timezone 'Central' isn't a time zone, e.g. "America/Chicago"` (the bot won't start) | Use a name from the time zone database: `America/Chicago`, `America/Denver`, `America/New_York`. |
 | `Weekly alert test failed: ...` | The radio didn't take the message, or has no free channel slot. The next week's test still goes out; send `testalert` to try now. |
-| The web console says *Open the console's link* | The bot restarted, which makes a new key. Open the link in `console.url` (or from the journal's `Web console:` line) again. |
-| The web console's link doesn't load (*can't connect*) | The bot isn't running, `[console] enabled` isn't `true`, or the port was taken: the journal says `Warning: web console not started: port 8737 can't be used`; set another `port` under `[console]` and restart. Open it on the node's computer: other computers can't reach it. |
+| The web console says *Open the console's link* | The bot restarted, which makes a new key. Run `.venv/bin/mesh-contingency-console` again, or open the link in `console.url` (or from the journal's `Web console:` line). |
+| `mesh-contingency-console` says *Nothing answers* or *No console.url*, or the link doesn't load (*can't connect*) | The bot isn't running, `[console] enabled` isn't `true`, or the port was taken: the journal says `Warning: web console not started: port 8737 can't be used`; set another `port` under `[console]` and restart. Open it on the node's computer: other computers can't reach it. |
 | The web console shows only *its app isn't built* | Build it: `cd console && npm ci && npm run build`, then restart the bot. Do it again after an update that changes `console/`. |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |
