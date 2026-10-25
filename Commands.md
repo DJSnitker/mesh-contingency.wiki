@@ -65,6 +65,7 @@ only the commands **you** can use.
 | [alert](#alert) | `alert <message>` | Admins | Post a message to the alert channel, `#contingency-wx` |
 | [alertmap](#alertmap) | `alertmap [county, ST]` | Admins | Look up the NWS codes of the watched counties again |
 | [approve](#approve) | `approve [name or key]` | Admins | Approve a join request; alone, list them |
+| [area](#area) | `area [county, ST]` | Anyone | The weather now in the counties the node watches; alone, list them |
 | [backup](#backup) | `backup` | Admins | Back up the bot's data now |
 | [checkins](#checkins) | `checkins [page <n>]` | Admins | Roll call: everyone's check-in, or missing |
 | [cleargroup](#cleargroup) | `cleargroup` | Users | Empty your emailall group |
@@ -196,6 +197,35 @@ approve (Sam T-Deck)
 ```
 
 Admins get a direct message for each new request. Up to 20 can wait at once.
+
+### area
+
+`area [county, ST]` · **Anyone**
+
+The weather right now in the counties the node watches for alerts. On its
+own, `area` lists them. With one, it sends that county's latest report in one
+message: any active alerts, then the temperature and sky, the wind (`G17`
+means gusts of 17 mph), how old the reading is, and the next forecast period
+with its chance of rain.
+
+```
+area
+→ area: Taylor, TX; Jones, TX
+
+area Taylor, TX
+→ Taylor, TX ALERT: Wind Advisory | 66F, Cloudy | SSE10mph G17 | 26m ago | Today: 81F Mostly Cloudy 4%
+```
+
+The county can be just its name (`area taylor`) when no other watched county
+has the same one. The node checks every county every 15 minutes, so the reply
+comes at once; if the node has lost its internet, you still get the last
+report, and its age tells you how old it is. A county the node doesn't watch
+gets `area: Dallas, TX isn't a watched county; send area for the list`; for
+anywhere else, use [wx](#wx).
+
+The phone app's Weather tab shows a card for each county from `area`. The
+node's owner turns it on with `area = { permission = "public" }` under
+`[commands]` in `config.toml`; it needs counties listed under `[alerts]`.
 
 ### backup
 
