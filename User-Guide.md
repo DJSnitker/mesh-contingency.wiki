@@ -6,6 +6,7 @@ send and what comes back. Every command is described in full on
 **[Commands (A–Z)](Commands)**.
 
 - [Get connected](#get-connected)
+- [Use the app (phone or computer)](#use-the-app-phone-or-computer)
 - [Become a user](#become-a-user)
 - [Let people know you're ok](#let-people-know-youre-ok)
 - [Leave someone a message](#leave-someone-a-message)
@@ -31,6 +32,36 @@ other's **advert**.
    help
    → commands: help, wx, verse, ok, status, join. Send help <command> for usage
    ```
+
+## Use the app (phone or computer)
+
+Instead of typing commands, you can use the **Mesh Contingency app**. It
+talks to your own MeshCore radio and sends the node the same commands for
+you: the mailbox, check-ins, chat, weather, the Bible and email. It runs on
+Android phones and on Windows, Mac and Linux computers.
+
+Download it from the **[latest release](https://github.com/DJSnitker/mesh-contingency/releases/latest)**:
+
+| On | Download | Then |
+|---|---|---|
+| Android | `…-debug.apk` | Open it on the phone and allow installing it. |
+| Windows | `…-win-x64.exe` | Run it. Windows warns about an unknown publisher: **More info**, then **Run anyway**. |
+| Mac (Apple silicon or Intel) | `…-mac-arm64.dmg` or `…-mac-x64.dmg` | Drag the app to Applications. The first time, open it, then allow it in **System Settings → Privacy & Security** (**Open Anyway**). |
+| Linux | `…-linux-x86_64.AppImage` (any), `….deb` (Debian, Ubuntu) or `….pacman` (Arch) | Make the AppImage executable and run it (it needs FUSE 2, or run it with `--appimage-extract-and-run`), or install the package. |
+
+The warnings appear because the app isn't signed with a paid certificate.
+
+**Connect your radio** on the app's **Node** screen:
+- **Find my radio** connects over Bluetooth. Turn the radio on nearby; the
+  first time, it asks for the radio's Bluetooth PIN (shown on its screen, or
+  `123456` if it has none).
+- **Connect over USB** (on a computer only) connects to a radio on a USB
+  cable: pick its port from the list. On Linux, your user needs to be in
+  the `dialout` group (`uucp` on Arch).
+
+Then pick the node from your radio's contacts. The app remembers both and
+reconnects next time. Only one app can use a radio at a time: disconnect
+the MeshCore app first.
 
 ## Become a user
 

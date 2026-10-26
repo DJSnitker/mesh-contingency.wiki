@@ -4,6 +4,7 @@
 
 **[User Guide](User-Guide)**
 - [Get connected](User-Guide#get-connected)
+- [Use the app](User-Guide#use-the-app-phone-or-computer)
 - [Become a user](User-Guide#become-a-user)
 - [Leave a message](User-Guide#leave-someone-a-message)
 - [Keep messages private](User-Guide#keep-your-messages-private)
