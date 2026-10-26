@@ -96,7 +96,7 @@ What to look for:
 - **`up`** short: the bot restarted. As a service, check why with
   `journalctl --user -u mesh-contingency -b`.
 - **`contacts`** near its limit: the radio can't add new nodes. Remove old
-  ones with `contact remove <name>`, or on the web console's Radio page.
+  ones with `contact remove <name>`, or in the web console's Contacts page, on its Contacts tab.
 - **`undelivered`** climbing: replies aren't getting through, often a weak link
   or a radio that's left the mesh.
 - **`errors`**: the last failed or timed-out command is named. `wx timed out`
@@ -588,28 +588,33 @@ The key in the link is what lets you in; it leaves the address bar once
 you're in. **Each restart of the bot makes a new key**, so after a restart the
 page says *Open the console's link*: run `mesh-contingency-console` again.
 
-**What's on it**, in the order of the menu (the Dashboard first, then A–Z):
+**What's on it**, in the order of the menu: the Dashboard, then what
+people do (Mailbox to Bible), then what only admins look after (Radio,
+Users, History), grouped as the phone app's screens are. In a window as
+narrow as a phone, the menu becomes a tab bar along the bottom: Dashboard,
+Mailbox, Contacts, Weather and **More** for the rest.
 
 | Page | What you see | What you can do |
 |---|---|---|
-| **Dashboard** | Users, join requests, check-ins, messages waiting, the weather alerts out now (with their counties, in orange), the node watch, the last backup, `health`, and the live log | Click the users, join requests, check-ins or messages tile to go to its page, or the alerts to go to Area Weather |
-| **Area Weather** | A card for each county in `[alerts]`: the weather now from the nearest NWS station, the next three forecast periods, and any alert out for it. Updated every 15 min; if the internet's down, a card says how old it is and why | **Post alert test** (it asks first: it goes out on the air), **Look up counties again** |
-| **Check-ins** | Who has checked in, newest first, and who hasn't | **Clear check-ins** (it asks first) |
-| **History** | What admins have done, newest first | Filter it: a name, `approved`, `alert`... |
-| **Inbox** | Who has messages waiting, from whom, read or sealed | Nothing: what messages say stays private, read with `inbox` over the radio |
-| **Radio** | Three tabs. **Settings:** the radio's name, frequency, TX power, position, clock and firmware. **Contacts:** each one's type, whether it's a user or admin, its path and when it was last heard, with a filter. **Channels:** the slots in use, each one Public, hashtag or private, and what the bot posts there (never a key) | **Advert**, **Flood advert**, **Back up now**; [change the radio's settings](#change-the-radios-settings); **Reset path** and **Remove** a contact; open a channel to read what was said on it since the bot started |
-| **Send** | The channels, and the users | Post to `#contingency-wx` or `#contingency-comm`; leave someone a message |
+| **Dashboard** | Users, join requests, check-ins, messages waiting, the weather alerts out now (with their counties, in orange), the node watch, the last backup, `health`, and the live log | Click a tile to go to its page, or the alerts to go to Weather |
+| **Mailbox** | Who has messages waiting, from whom, read or sealed, never what they say (that stays private, read with `inbox` over the radio) | **Leave a message** for a user (`msg`, from console) |
+| **Check-ins** | Who has checked in, newest first, and who hasn't | **Look up a check-in** (`status`); **Clear check-ins** (it asks first) |
+| **Contacts** | Two tabs. **Channels:** the radio's channels in use, each Public, hashtag or private, what the bot posts there (never a key), and how many messages are unread. Open one to read what was said on it since the bot started. **Contacts:** the radio's contacts, each one's type, whether it's a user or admin, its path and when it was last heard, with a filter | Post to any channel as the node; **Reset path** and **Remove** a contact |
+| **Weather** | A card for each county in `[alerts]`: the weather now from the nearest NWS station, the next three forecast periods, and any alert out for it. Updated every 15 min; if the internet's down, a card says how old it is and why | Star (☆) the counties you care about to show them first, the rest under **Show more**; **Weather anywhere** (`wx`, any zipcode or county); **Post alert test** (it asks first: it goes out on the air), **Look up counties again** |
+| **Bible** | The verse of the day | **Look up a verse** (`verse`) |
+| **Radio** | The radio's settings: name, frequency, TX power, position, clock and firmware | **Advert**, **Flood advert**, **Back up now**; [change the radio's settings](#change-the-radios-settings) |
 | **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Edit emails**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests; **Reload users file** after editing it |
+| **History** | What admins have done, newest first | Filter it: a name, `approved`, `alert`... |
 
 <details>
 <summary><b>See each page</b> (made-up demo data; click one for full size)</summary>
 
 <table>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-weather.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-weather.png" alt="The Area Weather page" width="400"></a><br><b>Area Weather</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png" alt="The Check-ins page" width="400"></a><br><b>Check-ins</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png" alt="The History page" width="400"></a><br><b>History</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-inbox.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-inbox.png" alt="The Inbox page" width="400"></a><br><b>Inbox</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png" alt="The Radio: Settings tab" width="400"></a><br><b>Radio: Settings</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png" alt="The Radio: Contacts page" width="400"></a><br><b>Radio: Contacts</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-channels.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-channels.png" alt="The Radio: Channels page" width="400"></a><br><b>Radio: Channels</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-messages.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-messages.png" alt="The Radio: a channel's messages page" width="400"></a><br><b>Radio: a channel's messages</b></td></tr>
-<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-send.png" alt="The Send page" width="400"></a><br><b>Send</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png" alt="The Users page" width="400"></a><br><b>Users</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-mailbox.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-mailbox.png" alt="The Mailbox page" width="400"></a><br><b>Mailbox</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-checkins.png" alt="The Check-ins page" width="400"></a><br><b>Check-ins</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-channels.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-channels.png" alt="The Contacts page: Channels tab" width="400"></a><br><b>Contacts: Channels</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-channel.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-channel.png" alt="A channel's messages" width="400"></a><br><b>Contacts: a channel</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-contacts.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-contacts.png" alt="The Contacts page: Contacts tab" width="400"></a><br><b>Contacts: Contacts</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-weather.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-weather.png" alt="The Weather page" width="400"></a><br><b>Weather</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-bible.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-bible.png" alt="The Bible page" width="400"></a><br><b>Bible</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png" alt="The Radio page" width="400"></a><br><b>Radio</b></td></tr>
+<tr><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-users.png" alt="The Users page" width="400"></a><br><b>Users</b></td><td align="center"><a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-history.png" alt="The History page" width="400"></a><br><b>History</b></td></tr>
 </table>
 </details>
 
@@ -623,8 +628,15 @@ says why and your text stays in the box.
 
 **Channel messages** are kept while the console is on: the last 200 of each
 channel, since the bot started, in its memory only. A restart forgets them,
-and none are written to disk. The bot still takes commands only by direct
-message.
+and none are written to disk. A post to a channel is recorded in `history`
+(*posted to Family: ...*, by console). Each channel counts the messages
+heard since you last opened it, and so do the Channels tab and Contacts in
+the menu; the counts are kept in your browser, and start again when the bot
+restarts.
+
+**It doesn't chat with people directly.** People talk through `msg` and the
+channels, and a direct message to the node is always a command. The bot
+takes no commands from channels.
 
 **Who can use it:** only someone on the node's computer, with your account.
 It doesn't answer other computers, and other web pages in the browser can't
@@ -640,7 +652,7 @@ radio
 ```
 
 Over the mesh, that's all it does. **Every change is made from the web
-console**, on the Radio page's **Settings** tab (turn on
+console**, on the Radio page's **Settings** panel (turn on
 `radio = { permission = "admin" }` under `[commands]` in `config.toml`).
 The console reaches the radio over USB, so a setting that cuts the node off
 from the mesh can't cut off the console: you can always set it back.
@@ -661,7 +673,7 @@ from the mesh can't cut off the console: you can always set it back.
   type the node's name, and the bot then asks again and says what to set to
   go back. The radio reboots, and the bot with it.
 
-<a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio-settings.png" alt="The Radio: Settings tab" width="600"></a>
+<a href="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png"><img src="https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/images/console-radio.png" alt="The Radio page, with its settings" width="600"></a>
 
 ## From the node's computer
 
