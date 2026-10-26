@@ -288,8 +288,29 @@ line. The journal rotates itself, so it never fills the disk.
 | Search it | `journalctl --user -u mesh-contingency \| grep -i alex` |
 | Without the pager | add `--no-pager` |
 
-`msg`, `inbox` and `setpass` are private: the log shows only the command and
-who sent it, never the message, passphrase or reply.
+The log shows what happened, never what anyone wrote: who sent a command,
+its name, whether it was refused, failed or timed out, and how long each
+reply was. Never the command's text (a message, an email address, a
+passphrase) or the reply:
+
+```
+[d0d0d0d0d0d0 Dana] status
+  -> running status
+  (reply to d0d0d0d0d0d0 delivered)
+  -> replied (42 chars)
+```
+
+A message that isn't a command shows as `not a command`. Older versions
+(0.9.0 and before) logged commands' text and replies. To clear what they
+logged, the journal of every service run as your user (it can't be undone):
+
+```bash
+sudo journalctl --rotate
+sudo rm /var/log/journal/*/user-$(id -u)@*.journal
+```
+
+The journal files belong to root, so this needs `sudo`. On a system that
+keeps the journal in memory only, a reboot clears it.
 
 **Keeping logs across reboots.** If `journalctl ... -b -1` (the previous boot)
 says `No journal files were found` or shows nothing, your system keeps the
