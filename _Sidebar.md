@@ -42,4 +42,6 @@
 - [Reading the log](Running-as-a-systemd-Service-on-Linux#reading-the-log)
 - [Troubleshooting](Running-as-a-systemd-Service-on-Linux#troubleshooting)
 
+[Architecture deck (.pptx)](https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/files/mesh-contingency-architecture.pptx)
+
 [Project README](https://github.com/DJSnitker/mesh-contingency#readme)

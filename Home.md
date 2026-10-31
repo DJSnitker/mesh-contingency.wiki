@@ -39,5 +39,10 @@ first; see [Get connected](User-Guide#get-connected).
 
 ---
 
+How the software fits together (the bot, the web console, the phone and
+desktop app, and where each lives in the repository) is in the
+**[software architecture deck](https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/files/mesh-contingency-architecture.pptx)**
+(PowerPoint, as of 0.11.0).
+
 Setting up your own node is covered in the project's
 [README](https://github.com/DJSnitker/mesh-contingency#readme).
