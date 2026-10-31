@@ -10,6 +10,14 @@
 - [Keep messages private](User-Guide#keep-your-messages-private)
 - [Send email](User-Guide#get-a-message-out-by-email)
 
+**[App Guide](App-Guide)**
+- [Install it](App-Guide#install-it)
+- [Connect your radio](App-Guide#connect-your-radio-and-pick-the-node)
+- [Mailbox](App-Guide#mailbox-read-and-leave-messages)
+- [Chat](App-Guide#chat)
+- [Radio settings](App-Guide#radio-your-radios-settings)
+- [If something goes wrong](App-Guide#if-something-goes-wrong)
+
 **[Admin Guide](Admin-Guide)**
 - [Add a new user](Admin-Guide#add-a-new-user)
 - [Check the node's health](Admin-Guide#check-the-nodes-health)
