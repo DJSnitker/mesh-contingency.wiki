@@ -609,7 +609,8 @@ Shows the radio's own settings: its name, frequency, bandwidth, spreading
 factor and coding rate (with the MeshCore presets that use them), TX power,
 position, how far its clock is off, and its firmware. Over the mesh it only
 shows them; changing them (name, power, position, clock, reboot, frequency)
-is done from the web console, on the node's computer: see
+is done from the web console (on the node's computer, or as a console user
+from another one): see
 [Change the radio's settings](Admin-Guide#change-the-radios-settings).
 
 ```

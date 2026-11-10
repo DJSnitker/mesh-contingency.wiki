@@ -26,6 +26,7 @@ have no rate limit.
 - [Undo a change to the users file](#undo-a-change-to-the-users-file)
 - [Back up the node's data](#back-up-the-nodes-data)
 - [Use the web console](#use-the-web-console)
+- [Use the console from other computers](#use-the-console-from-other-computers)
 - [Change the radio's settings](#change-the-radios-settings)
 - [From the node's computer](#from-the-nodes-computer)
 - [Running as a service](Running-as-a-systemd-Service-on-Linux)
@@ -136,12 +137,14 @@ problem starts and another when it's over:
 | `3 command errors in 30 min, last wx timed out` | Often the internet is down. `health` shows the error count. |
 | `users.toml not reloaded: ...` | The last edit of the users file has a mistake; the old version is still in use. Ok again once it's fixed. |
 | `backup to ... failing: No such file or directory` | The bot couldn't back up its data: the backup disk isn't mounted, or is full. It tries again every hour; ok again once a backup works. See [Back up the node's data](#back-up-the-nodes-data). |
+| `12 failed console logins in 15 min, from 192.168.1.50` | Someone on the network is guessing console passwords, or a console user forgot theirs. Only with the [remote console](#use-the-console-from-other-computers) on. Check who uses that device; the journal has each try (`Console login failed: ...`). Ok again after 15 minutes without that many. |
 
 Each problem is announced at most once an hour, so something going back and
 forth can't flood the mesh. A restart of the bot doesn't repeat a problem
 you've already been told about, and doesn't end one either: "ok again" comes
 only when there's evidence (an email sent, a message delivered, a backup
-made; for command errors, 30 minutes). `health` ends with `watch: no problems` or
+made; for command errors and failed console logins, the time they're
+counted over). `health` ends with `watch: no problems` or
 the current ones (`watch: battery low, email failing`).
 
 The limits are set in `[watch]` in `config.toml`; these are the defaults:
@@ -153,6 +156,7 @@ every_minutes = 5        # how often to check; at least 1
 battery_volts = 3.5      # warn below this; 0 for no battery check
 undelivered_in_row = 5   # messages in a row not delivered; 0 for no check
 errors = 3               # commands failed or timed out within 30 min; 0 for no check
+failed_logins = 10       # failed remote console logins within 15 min; 0 for no check
 ```
 
 With `enabled = false` only the users-file notice is sent, as it was before.
@@ -590,7 +594,8 @@ page says *Open the console's link*: run `mesh-contingency-console` again.
 
 **What's on it**, in the order of the menu: the Dashboard, then what
 people do (Mailbox to Bible), then what only admins look after (Radio,
-Users, History), grouped as the phone app's screens are. In a window as
+Users, Console users, History), grouped as the phone app's screens are; who
+you are is at the foot of the menu (**Account**). In a window as
 narrow as a phone, the menu becomes a tab bar along the bottom: Dashboard,
 Mailbox, Contacts, Weather and **More** for the rest.
 
@@ -604,7 +609,9 @@ Mailbox, Contacts, Weather and **More** for the rest.
 | **Bible** | The verse of the day | **Look up a verse** (`verse`) |
 | **Radio** | The radio's settings: name, frequency, TX power, position, clock and firmware | **Advert**, **Flood advert**, **Back up now**; [change the radio's settings](#change-the-radios-settings) |
 | **Users** | Each user and admin: settings, last seen, check-in, messages | **Whois**, **Edit emails**, **Reset passphrase**, **Remove**; **Approve** or **Deny** join requests; **Reload users file** after editing it |
+| **Console users** | Who can log in to the console from other computers (see [below](#use-the-console-from-other-computers)): when each was made and by whom, and their last login | **Add** one, give one a **New password**, **Remove** one (it asks first) |
 | **History** | What admins have done, newest first | Filter it: a name, `approved`, `alert`... |
+| **Account** | Who you are, and how History names you | On the remote console: **Change password**, **Log out** |
 
 <details>
 <summary><b>See each page</b> (made-up demo data; click one for full size)</summary>
@@ -638,9 +645,116 @@ restarts.
 channels, and a direct message to the node is always a command. The bot
 takes no commands from channels.
 
-**Who can use it:** only someone on the node's computer, with your account.
-It doesn't answer other computers, and other web pages in the browser can't
-use it. It can't read sealed messages or change `config.toml`.
+**Who can use it:** someone on the node's computer, with your account,
+through the link; and, if you turn it on, [console users on other
+computers](#use-the-console-from-other-computers), each with their own
+name and password. Other web pages in the browser can't use it. It can't
+read sealed messages or change `config.toml`.
+
+## Use the console from other computers
+
+In an Emergency Operations Center the node's computer may be in a closet or
+another room, and the people running it work from whatever laptop, tablet
+or phone is at hand. The same console can answer them over the local
+network, over HTTPS, once each has a **console user**: a name and a
+password. *New after 0.11.0, in the next release.*
+
+**Console users aren't radio users.** They're kept apart from `users.toml`:
+a console user needs no radio, a radio (even an admin's) is never a console
+user and gives no way in, and console users can't send commands over the
+mesh. A console user can do everything the console does (approve people,
+post alerts, change the radio's settings) and manage the other console
+users. Your admin radio still works as always; the two are separate ways in.
+
+**Make the first console user** on the node's computer, in the project
+folder. It asks for the password twice, 12 characters or more, and doesn't
+show it:
+
+```sh
+.venv/bin/mesh-contingency-console user add sam
+```
+
+```sh
+.venv/bin/mesh-contingency-console user list           # who there is
+.venv/bin/mesh-contingency-console user password sam   # a new password (it also ends a lockout)
+.venv/bin/mesh-contingency-console user remove sam     # asks first
+```
+
+These work whether or not the bot is running: they're the way back in if
+everyone has forgotten their password or is locked out. Console users are
+kept in `console_users.json` next to `config.toml`: names and password
+*hashes* only, readable only by your account, and not in backups (after
+restoring a backup, make them again).
+
+**Turn it on** in `config.toml`, then restart the bot:
+
+```toml
+[console]
+enabled = true
+remote = true
+# remote_port = 8738
+```
+
+The first time, the bot makes its own HTTPS certificate (in `console_tls/`
+next to `config.toml`), and each start it prints where to open it and the
+certificate's fingerprint:
+
+```
+Remote console: https://node.local:8738/ (certificate SHA-256 30:2B:D9:...:C1:57)
+  also https://192.168.1.20:8738/
+Watching the remote console's logins: 10 failed console logins in 15 min go to the admins.
+```
+
+If the node's computer has a firewall, let the local network reach that
+port, for example with ufw (use your own network's addresses):
+
+```sh
+sudo ufw allow from 192.168.1.0/24 to any port 8738 proto tcp
+```
+
+**Log in from another device:** open one of those addresses in its
+browser. The first time, the browser warns that the certificate isn't
+trusted: that's expected, since the bot made it itself. Open the warning's
+certificate details and check the **SHA-256 fingerprint** is the one the
+bot printed (it's also on the Dashboard's **Remote** row); if it is, go on.
+Then log in with the console user's name and password. Your name is at the
+foot of the menu, with **Log out**.
+
+**What console users do is theirs:** History says *by sam (console)*, a
+message left from Mailbox comes *from sam (console)*, and rate limits and
+**Confirm** questions are each person's own (alex can't confirm a removal
+sam started). On the node's own computer, the console is still *console*.
+
+**More console users:** on the **Console users** page, **Add** one with a
+name and a password; tell them the password in person, and they can change
+it on **Account** (it asks for the current one first). **New password**
+gives someone a new one and logs them out; **Remove** asks first. Nobody can
+remove themselves there, so there's always one left; the command on the
+node's computer can remove anyone. Each change is in History.
+
+**How long a login lasts:** until 30 minutes without using it, 12 hours at
+most, **Log out**, or a restart of the bot (which logs everyone out). A
+removed console user, or one given a new password, is logged out at their
+next click.
+
+**Wrong passwords:** the answer is the same for a wrong name or a wrong
+password. After 5 wrong tries for one name, or 10 from one device, within
+15 minutes, that name or device waits 15 minutes; `user password` on the
+node's computer lets that name in again at once. Each login, failure and
+lockout is in the bot's journal (never a password), and a burst of 10
+failed logins in 15 minutes is a [node problem](#get-told-about-problems):
+every admin radio is told, with the devices it came from.
+
+**Who can reach it:** only the local network. Requests from internet
+addresses are refused before the login page, so a port forward on the
+router doesn't put it on the internet. Use long passwords: there's no
+second step to logging in.
+
+**The certificate:** `mesh-contingency-console cert show` prints its
+fingerprint. If the computer's address changes, `cert renew` makes a new
+one, used from the next restart, and each browser warns once again. To use
+your own certificate instead, set `cert` and `key` under `[console]` to its
+files.
 
 ## Change the radio's settings
 
@@ -666,7 +780,8 @@ from the mesh can't cut off the console: you can always set it back.
   loses power.
 - **Reboot radio:** it asks first. The bot restarts with it, and is back in
   about a minute; then run `mesh-contingency-console` again, as the link
-  changes. You aren't sent a *Node problem* message for it.
+  changes (on another computer, log in again). You aren't sent a *Node
+  problem* message for it.
 - **Frequency, bandwidth, SF and CR:** pick one of MeshCore's regional
   presets, or **Other values…**. Every radio on a mesh must use the same
   frequency, bandwidth and spreading factor, so the button waits for you to
@@ -732,5 +847,11 @@ to the journal. Use these instead (full details in
 | `Weekly alert test failed: ...` | The radio didn't take the message, or has no free channel slot. The next week's test still goes out; send `testalert` to try now. |
 | The web console says *Open the console's link* | The bot restarted, which makes a new key. Run `.venv/bin/mesh-contingency-console` again, or open the link in `console.url` (or from the journal's `Web console:` line). |
 | `mesh-contingency-console` says *Nothing answers* or *No console.url*, or the link doesn't load (*can't connect*) | The bot isn't running, `[console] enabled` isn't `true`, or the port was taken: the journal says `Warning: web console not started: port 8737 can't be used`; set another `port` under `[console]` and restart. Open it on the node's computer: other computers can't reach it. |
+| On another device, the console says *Wrong name or password.* | The name or password is wrong (names don't care about capitals). Another console user can give them a **New password**, or on the node's computer: `mesh-contingency-console user password NAME`. |
+| *Too many failed logins: try again in 15 minutes.* | 5 wrong passwords for that name, or 10 from that device, within 15 minutes. Wait, or set a new password on the node's computer (`user password NAME`), which lets that name in at once. |
+| Another device can't connect to `https://...:8738/` at all | `remote = true` isn't under `[console]`, the bot hasn't restarted since, or a firewall on the node's computer blocks the port (see [Use the console from other computers](#use-the-console-from-other-computers)). The journal's `Remote console:` line says it's on; `Warning: remote console not started: ...` says why not. |
+| The console on another device says *Open the console's link* | It's an old copy of the console's app in that browser: reload the page. |
+| The browser warns the certificate isn't trusted | Expected: the bot made the certificate itself. Check its SHA-256 fingerprint matches the journal's `Remote console:` line or the Dashboard's Remote row, then go on. If it doesn't match, don't log in: something else is answering. |
+| `Remote console: no console users yet; add one with mesh-contingency-console user add NAME` | Nobody can log in yet: make a console user on the node's computer. |
 | The web console shows only *its app isn't built* | Build it: `cd console && npm ci && npm run build`, then restart the bot. Do it again after an update that changes `console/`. |
 | A user's radio has a new key | Put the new key in `users.toml`; the node adds the radio when it next adverts. |

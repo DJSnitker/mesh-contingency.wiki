@@ -21,7 +21,7 @@ by email.
 |---|---|---|
 | 📻 | **[User Guide](User-Guide)** | Getting connected, joining, checking in, leaving messages, keeping them private, sending email |
 | 📱 | **[App Guide](App-Guide)** | The app for phones and computers: installing it, connecting your radio, and every screen |
-| 🛡️ | **[Admin Guide](Admin-Guide)** | Adding and managing users, checking the node's health, being told about problems, history and backups, adverts, weather alerts, news and roll calls, the web console, fixing problems |
+| 🛡️ | **[Admin Guide](Admin-Guide)** | Adding and managing users, checking the node's health, being told about problems, history and backups, adverts, weather alerts, news and roll calls, the web console, on the node or from other computers, fixing problems |
 | 📖 | **[Commands (A–Z)](Commands)** | Every command with its usage, who can use it and examples |
 | 🐧 | **[Running as a systemd Service on Linux](Running-as-a-systemd-Service-on-Linux)** | Step-by-step setup so the bot starts at boot, restarts itself and keeps a log |
 

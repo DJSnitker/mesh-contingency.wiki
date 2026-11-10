@@ -32,6 +32,7 @@
 - [Post news for everyone](Admin-Guide#post-news-for-everyone)
 - [Back up the node's data](Admin-Guide#back-up-the-nodes-data)
 - [Use the web console](Admin-Guide#use-the-web-console)
+- [From other computers](Admin-Guide#use-the-console-from-other-computers)
 - [From the node's computer](Admin-Guide#from-the-nodes-computer)
 
 **[Commands (A–Z)](Commands)**
