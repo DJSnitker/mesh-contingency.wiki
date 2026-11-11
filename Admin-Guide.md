@@ -732,10 +732,12 @@ gives someone a new one and logs them out; **Remove** asks first. Nobody can
 remove themselves there, so there's always one left; the command on the
 node's computer can remove anyone. Each change is in History.
 
-**How long a login lasts:** until 30 minutes without using it, 12 hours at
-most, **Log out**, or a restart of the bot (which logs everyone out). A
-removed console user, or one given a new password, is logged out at their
-next click.
+**How long a login lasts:** until 30 minutes without using it (a page left
+open, refreshing itself, doesn't count, so a laptop left on a desk logs
+out), 12 hours at most, **Log out**, or a restart of the bot (which logs
+everyone out). A removed console user, or one given a new password, is
+logged out at their next click, and the Dashboard's live log stops within
+15 seconds.
 
 **Wrong passwords:** the answer is the same for a wrong name or a wrong
 password. After 5 wrong tries for one name, or 10 from one device, within
