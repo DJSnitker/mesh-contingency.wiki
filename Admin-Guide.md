@@ -7,7 +7,8 @@ Every command is described in full on **[Commands (A–Z)](Commands)**.
 Admins are the people whose full public keys are in `[admin] keys` in the
 node's `users.toml`. That list can only be changed by editing the file, never
 over the mesh, so a lost admin radio can't make more admins. Admin commands
-have no rate limit.
+have no rate limit. Setting up a new node, and making yourself its first
+admin, is on **[Set Up a Node](Set-Up-a-Node)**.
 
 - [Add a new user](#add-a-new-user)
 - [Check the node's health](#check-the-nodes-health)
@@ -29,6 +30,7 @@ have no rate limit.
 - [Use the console from other computers](#use-the-console-from-other-computers)
 - [Change the radio's settings](#change-the-radios-settings)
 - [From the node's computer](#from-the-nodes-computer)
+- [Set up a node](Set-Up-a-Node)
 - [Running as a service](Running-as-a-systemd-Service-on-Linux)
 - [When something doesn't work](#when-something-doesnt-work)
 

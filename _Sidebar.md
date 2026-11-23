@@ -18,6 +18,12 @@
 - [Radio settings](App-Guide#radio-your-radios-settings)
 - [If something goes wrong](App-Guide#if-something-goes-wrong)
 
+**[Set Up a Node](Set-Up-a-Node)**
+- [Install it](Set-Up-a-Node#1-install-it)
+- [First admin](Set-Up-a-Node#3-make-yourself-the-first-admin)
+- [First settings](Set-Up-a-Node#4-settle-the-nodes-settings)
+- [Updating](Set-Up-a-Node#updating)
+
 **[Admin Guide](Admin-Guide)**
 - [Add a new user](Admin-Guide#add-a-new-user)
 - [Check the node's health](Admin-Guide#check-the-nodes-health)

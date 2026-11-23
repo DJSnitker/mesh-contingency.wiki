@@ -12,6 +12,12 @@ All it needs is a short text file (a *unit*) saying how to start it, which is
 in the project as
 [`deploy/mesh-contingency.service`](https://github.com/DJSnitker/mesh-contingency/blob/main/deploy/mesh-contingency.service).
 
+**Installed with the [one-command installer](Set-Up-a-Node)?** It has
+already done steps 3 to 5 except starting the service: start it with
+`systemctl --user start mesh-contingency`, then carry on from
+[step 6](#step-6-check-its-working). The rest of this page (the log,
+troubleshooting) applies as it is.
+
 These steps take about 10 minutes. Commands are typed in a terminal **as your
 normal account**; only step 3 might ask for your password. They work in bash,
 zsh and fish.
@@ -335,7 +341,12 @@ every 30 seconds until it's fixed.
 
 ## Updating the bot
 
-First read the [changelog](https://github.com/DJSnitker/mesh-contingency/blob/main/CHANGELOG.md)
+**Installed with the [one-command installer](Set-Up-a-Node)?** Run it again
+instead: it does all of this, as in [Updating](Set-Up-a-Node#updating). (Its
+checkout follows release tags, so `git pull` there says you're not on a
+branch.)
+
+Otherwise, first read the [changelog](https://github.com/DJSnitker/mesh-contingency/blob/main/CHANGELOG.md)
 for the releases you're skipping: a release that changes the config says what
 to do under "Upgrading". Then, from the project folder:
 
