@@ -81,17 +81,28 @@ the installer again.
 
 ## 2. Let your account use the radio
 
-The radio is a serial device (`/dev/ttyUSB0` or `/dev/ttyACM0`) that only the
-`dialout` group (`uucp` on Arch) may open. If the installer listed this step,
-add yourself to the group:
+The radio is a serial device (`/dev/ttyUSB0` or `/dev/ttyACM0`) that only one
+group may open: usually `dialout` (`uucp` on Arch). With the radio plugged in,
+the installer tries the port itself and says what's in the way, if anything:
+
+| The installer says | What to do |
+|---|---|
+| `Radio port /dev/ttyUSB0: you can use it.` | Nothing: skip to step 3. |
+| `Let your user open /dev/ttyUSB0 (group dialout)` | Run the `sudo usermod -aG <group> "$USER"` it shows, then log out and back in. |
+| `You're in dialout, which can open /dev/ttyUSB0, but not yet in this login` | Log out and back in (or reboot). |
+| `Your user can't open /dev/ttyUSB0 (...), and no group can` | Something changed the port's permissions, usually a udev rule. `ls -l /dev/ttyUSB0` shows them; a normal port looks like `crw-rw---- root dialout`. |
+| `Let your user reach the radio's USB port` (no port named) | No radio was plugged in, so it checked your groups only. Join the group it shows, plug the radio in, and run the installer again to check. |
+
+Joining a group by hand:
 
 ```sh
 sudo usermod -aG dialout "$USER"     # Debian, Ubuntu, Raspberry Pi OS, Fedora
 sudo usermod -aG uucp "$USER"        # Arch
 ```
 
-Then **log out and back in** (or reboot): the new group only applies to new
-logins. `id` should now list it.
+The new group only applies to new logins, so **log out and back in** (or
+reboot). `id` should then list it. Running the installer again is safe (it
+leaves your files alone) and checks the port again.
 
 ## 3. Make yourself the first admin
 
