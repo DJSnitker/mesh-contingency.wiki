@@ -29,7 +29,7 @@ journalctl --user -u mesh-contingency -n 50
 | `Could not connect to MeshCore device`, or odd errors | Something else may have the radio open: the MeshCore app over USB, or a copy of the bot started by hand. Close it and restart. `pgrep -af mesh-contingency` should show one. Once at boot is normal. |
 | `Lost the radio (...); stopping.` | The USB link dropped. systemd starts the bot again every 30 s until it's back. |
 | `Warning: No Public channel on the radio` | Add MeshCore's Public channel back in the node radio's app, then restart. |
-| `Warning: no free channel slot on the radio for #...` | Delete a channel you don't use from the node's radio in the MeshCore app, then restart. |
+| `Warning: No free channel slot on the radio for #...` | Delete a channel you don't use from the node's radio in the MeshCore app, then restart. |
 | `Warning: ... can be read or changed by other accounts` | Run the `chmod 600 ...` it shows, then restart. |
 | `Auto alerts: couldn't look up the NWS code of ...` | No internet yet, or the NWS doesn't know that county: check the spelling and state ([Choosing counties](Weather-Alerts#choosing-counties)). |
 | `Warning:` listing settings or commands that no longer exist | Your config is from before 1.0. It runs; delete what it names to quiet it ([Updating](Set-Up-a-Node#updating)). |
