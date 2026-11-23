@@ -6,7 +6,9 @@ radio** (over Bluetooth, or a USB cable on a computer), and your radio sends
 the node the same direct messages you'd type. Nothing goes over the internet:
 the app works wherever your radio reaches the node through the mesh.
 
-It runs on Android phones, and on Windows, Mac and Linux computers.
+It runs on Android phones, and on Windows, Mac and Linux computers (64-bit
+Intel/AMD; there's no ARM Linux build, so not on a Raspberry Pi). There's no
+iPhone version yet.
 
 - [Install it](#install-it)
 - [Connect your radio and pick the node](#connect-your-radio-and-pick-the-node)
@@ -27,17 +29,37 @@ The screenshots are from the app's demo, with made-up names.
 
 ## Install it
 
-Download it from the **[latest release](https://github.com/DJSnitker/mesh-contingency/releases/latest)**:
+Download it from the **[latest release](https://github.com/DJSnitker/mesh-contingency/releases/latest)**.
+Each file name starts with the version, for example
+`mesh-contingency-0.12.0-win-x64.exe`:
 
 | On | Download | Then |
 |---|---|---|
-| Android | `…-debug.apk` | Open it on the phone and allow installing it. |
+| Android | `…-debug.apk` | Open it on the phone and allow installing it. (It's the only Android build for now; "debug" just means it isn't signed for an app store.) |
 | Windows | `…-win-x64.exe` | Run it. Windows warns about an unknown publisher: **More info**, then **Run anyway**. |
 | Mac (Apple silicon or Intel) | `…-mac-arm64.dmg` or `…-mac-x64.dmg` | Drag the app to Applications. The first time, open it, then allow it in **System Settings → Privacy & Security** (**Open Anyway**). |
-| Linux | `…-linux-x86_64.AppImage` (any), `….deb` (Debian, Ubuntu) or `….pacman` (Arch) | Make the AppImage executable and run it (it needs FUSE 2, or run it with `--appimage-extract-and-run`), or install the package. |
+| Linux | `…-linux-x86_64.AppImage` (any), `…-linux-amd64.deb` (Debian, Ubuntu) or `…-linux-x64.pacman` (Arch) | Install the package, or run the AppImage: see below. |
 
 The warnings appear because the app isn't signed with a paid certificate.
+To check a download, compare `sha256sum <file>` (on Windows,
+`certutil -hashfile <file> SHA256`) with the SHA-256 the release page shows
+next to it.
 A new version installs over the old one and keeps your chats and settings.
+
+On Linux:
+
+```sh
+# The package:
+sudo apt install ./mesh-contingency-*-linux-amd64.deb        # Debian, Ubuntu
+sudo pacman -U mesh-contingency-*-linux-x64.pacman           # Arch
+# Or the AppImage, which needs FUSE 2:
+sudo apt install libfuse2       # libfuse2t64 on Ubuntu 24.04 and later
+sudo pacman -S fuse2            # Arch
+chmod +x mesh-contingency-*.AppImage && ./mesh-contingency-*.AppImage
+# (without FUSE 2, add --appimage-extract-and-run)
+# For a radio on USB, join dialout (uucp on Arch), then log out and back in:
+sudo usermod -aG dialout "$USER"
+```
 
 On a phone, Android asks for **Nearby devices** (on Android 11 and older,
 **Location**), which it needs to find Bluetooth radios. The app asks for
@@ -61,7 +83,7 @@ Everything starts on the **Node** screen.
      PIN (shown on its screen, or `123456` if it has none).
    - **Connect over USB** (on a computer only) connects to a radio on a USB
      cable: pick its port from the list. On Linux, your user needs to be in
-     the `dialout` group (`uucp` on Arch).
+     the `dialout` group (`uucp` on Arch): see [Install it](#install-it).
 
    A radio takes one connection at a time: if the MeshCore app (or another
    copy of this one) is connected to it, disconnect that first.
