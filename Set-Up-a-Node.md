@@ -136,7 +136,7 @@ advert.
 3. **Send the node `help`** as a direct message:
    ```
    help
-   → commands: alert, help, testalert. Send help <command> for usage
+   → commands: help, alert, testalert, advert. Send help <command> for usage
    ```
    `unrecognized user or function` instead means the node doesn't see your
    key as an admin's: see [Admin Commands](Admin-Commands#adding-an-admin).

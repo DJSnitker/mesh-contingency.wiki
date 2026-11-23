@@ -7,6 +7,7 @@ from the MeshCore app on their own radio, like any direct message.
 - [Adding an admin](#adding-an-admin)
 - [alert](#alert)
 - [testalert](#testalert)
+- [advert](#advert)
 - [help](#help)
 - [Who may run what](#who-may-run-what)
 
@@ -60,11 +61,28 @@ Posts the [weekly test](Weather-Alerts#the-weekly-test) message and the
 counties watched to Public, now. Use it after setting up the node, or after
 moving its antenna.
 
+## advert
+
+```
+advert
+→ advert: sent a flood advert
+```
+
+Makes the node's radio send a **flood advert** now: relayed across the mesh,
+so radios out of direct range learn the node and can message it. Use it
+after moving the node, or when someone new can't see it. `advert zero` sends
+a zero-hop advert instead, heard only by radios in direct range.
+
+It counts towards `[advert] every_hours`, so the schedule doesn't send
+another right after. Floods use everyone's airtime, so don't send them
+often. On a node from 1.0.0, turn it on first by adding
+`advert = { permission = "admin" }` to `[commands]` and restarting.
+
 ## help
 
 ```
 help
-→ commands: alert, help, testalert. Send help <command> for usage
+→ commands: help, alert, testalert, advert. Send help <command> for usage
 help alert
 → alert <message> - Post a message to the Public channel
 ```
@@ -80,6 +98,7 @@ Set in `config.toml`:
 help = { permission = "admin" }
 alert = { permission = "admin" }
 testalert = { permission = "admin" }
+advert = { permission = "admin" }
 ```
 
 A permission is `"admin"`, `"public"` (anyone who can message the node) or

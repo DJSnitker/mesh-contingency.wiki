@@ -20,6 +20,7 @@
 - [Adding an admin](Admin-Commands#adding-an-admin)
 - [alert](Admin-Commands#alert)
 - [testalert](Admin-Commands#testalert)
+- [advert](Admin-Commands#advert)
 
 **[Troubleshooting](Troubleshooting)**
 
