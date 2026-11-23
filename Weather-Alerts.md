@@ -10,7 +10,7 @@ It's read when the bot starts, so restart after a change:
 - [Choosing counties](#choosing-counties)
 - [Posting only some alerts](#posting-only-some-alerts)
 - [The weekly test](#the-weekly-test)
-- [The Public channel](#the-public-channel)
+- [The channel](#the-channel)
 
 ## What a post looks like
 
@@ -97,14 +97,27 @@ Hilltop Node: Counties watched for alerts: Taylor, Jones
 - The message must fit in one channel message with the node's name. One
   that's too long stops the bot at startup, saying how much room there is.
 
-## The Public channel
+## The channel
 
-- Every MeshCore radio starts with the Public channel, and every one has the
+Everything goes to MeshCore's **Public** channel unless you pick another:
+
+```toml
+[alerts]
+channel = "#wx-test"     # or "Public", the default
+```
+
+- **Public:** every MeshCore radio starts with it, and every one has the
   same key, so anyone in range reads what the node posts there.
-- The bot finds it by its key, in whatever slot it's in. It never adds,
-  renames or removes a channel.
-- If the node's radio has no Public channel, nothing is posted: the bot
-  warns at startup, `alert` and `testalert` say so, and `install.sh --check`
-  stops. Add MeshCore's Public channel back in the radio's app.
-- Versions before 1.0 posted to `#contingency-wx` instead. A `channel`
-  setting left in `[alerts]` is ignored, with a warning.
+- **A hashtag channel** such as `#wx-test` (the `#` is optional) is for
+  trying the node out, or for a group that wants its own. Its key comes from
+  its name, so anyone who joins a channel of that name in the MeshCore app
+  reads it. Join it on your own radio to see the posts.
+- The bot finds the channel by its key, in whatever slot it's in. A hashtag
+  channel the node's radio doesn't have is added to its first empty slot
+  (the log says `Added the #wx-test channel to the radio (slot 3).`).
+  Public is never added or changed.
+- The alerts, `alert`, `testalert` and the weekly test all use it, and the
+  log names it: `Alerts go to the #wx-test channel (slot 3).`
+- If the node's radio has no Public channel (when that's the one picked),
+  or no free slot for a hashtag channel, nothing is posted: the bot warns at
+  startup, `alert` and `testalert` say so, and `install.sh --check` stops.

@@ -14,6 +14,7 @@
 - [Counties](Weather-Alerts#choosing-counties)
 - [The filter](Weather-Alerts#posting-only-some-alerts)
 - [The weekly test](Weather-Alerts#the-weekly-test)
+- [The channel](Weather-Alerts#the-channel)
 
 **[Admin Commands](Admin-Commands)**
 - [Adding an admin](Admin-Commands#adding-an-admin)
