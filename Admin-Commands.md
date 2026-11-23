@@ -73,6 +73,8 @@ so radios out of direct range learn the node and can message it. Use it
 after moving the node, or when someone new can't see it. `advert zero` sends
 a zero-hop advert instead, heard only by radios in direct range.
 
+The node also adverts by itself when it starts (`[advert] at_startup`, on
+unless set to false; not again within 30 minutes of the last one).
 It counts towards `[advert] every_hours`, so the schedule doesn't send
 another right after. Floods use everyone's airtime, so don't send them
 often. On a node from 1.0.0, turn it on first by adding

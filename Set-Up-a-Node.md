@@ -127,12 +127,14 @@ Two radios can only message each other once each has heard the other's
 advert.
 
 1. **Advert from your radio** in the MeshCore app, so the node learns it.
-2. **Advert the node**, from its computer:
+2. **Check your app lists the node.** The node sends a flood advert when it
+   starts, so it usually does. If not, advert it again from its computer:
    ```sh
    systemctl --user kill --kill-whom=main -s USR1 mesh-contingency
    ```
-   Your app now lists the node. To have it advert by itself, set
-   `[advert] every_hours = 12` in `config.toml` (then restart).
+   Once you're an admin it knows, the [`advert`](Admin-Commands#advert)
+   command does the same from your radio. To have it advert regularly too,
+   set `[advert] every_hours = 12` in `config.toml` (then restart).
 3. **Send the node `help`** as a direct message:
    ```
    help
