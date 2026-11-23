@@ -1,4 +1,4 @@
-# App Guide
+# User App Guide
 
 The **Mesh Contingency app** does what the [User Guide](User-Guide)'s
 commands do, from screens instead of typing. It talks to **your own MeshCore

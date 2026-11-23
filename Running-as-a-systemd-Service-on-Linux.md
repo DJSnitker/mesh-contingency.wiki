@@ -1,5 +1,7 @@
 # Running as a systemd Service on Linux
 
+Part of **[Set Up a Node](Set-Up-a-Node)**.
+
 Run by hand, the bot stops when you close its terminal, log out or reboot. As a
 **systemd user service** it starts when the computer boots, restarts itself
 after a crash or a lost radio, and keeps a log you can read at any time, with

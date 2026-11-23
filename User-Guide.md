@@ -40,7 +40,7 @@ talks to your own MeshCore radio and sends the node the same commands for
 you: the mailbox, check-ins, chat, weather, the Bible and email. It runs on
 Android phones and on Windows, Mac and Linux computers.
 
-The **[App Guide](App-Guide)** covers installing it, connecting your radio,
+The **[User App Guide](User-App-Guide)** covers installing it, connecting your radio,
 and every screen.
 
 ## Become a user

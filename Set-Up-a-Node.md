@@ -15,6 +15,7 @@ zsh and fish.
 - [Next steps](#next-steps)
 - [Updating](#updating)
 - [If something goes wrong](#if-something-goes-wrong)
+- [Running as a systemd service](Running-as-a-systemd-Service-on-Linux): the service in detail (its log, day-to-day commands, troubleshooting)
 
 ---
 
@@ -205,7 +206,7 @@ node has a problem.
 - [Add your first users](Admin-Guide#add-a-new-user).
 - [Test a reboot](Running-as-a-systemd-Service-on-Linux#step-7-test-a-reboot):
   the node should come back by itself.
-- Send people the [User Guide](User-Guide) and the [App Guide](App-Guide).
+- Send people the [User Guide](User-Guide) and the [User App Guide](User-App-Guide).
 - The [Admin Guide](Admin-Guide) covers running the node day to day.
 
 ## Updating

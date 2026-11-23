@@ -19,12 +19,11 @@ by email.
 
 | | Guide | What's in it |
 |---|---|---|
-| 📻 | **[User Guide](User-Guide)** | Getting connected, joining, checking in, leaving messages, keeping them private, sending email |
-| 📱 | **[App Guide](App-Guide)** | The app for phones and computers: installing it, connecting your radio, and every screen |
-| 🧰 | **[Set Up a Node](Set-Up-a-Node)** | Installing a node on Linux with one command, making yourself its first admin, and its first settings |
+| 🧰 | **[Set Up a Node](Set-Up-a-Node)** | Installing a node on Linux with one command, making yourself its first admin, and its first settings; then [running it as a systemd service](Running-as-a-systemd-Service-on-Linux): starting at boot, restarting itself, reading its log, updating |
+| 📱 | **[User App Guide](User-App-Guide)** | The users' app for phones and computers: installing it, connecting your radio, and every screen |
+| 📻 | **[User Guide](User-Guide)** | Getting connected, joining, checking in, leaving messages, keeping them private, sending email, all by typing commands |
 | 🛡️ | **[Admin Guide](Admin-Guide)** | Adding and managing users, checking the node's health, being told about problems, history and backups, adverts, weather alerts, news and roll calls, the web console, on the node or from other computers, fixing problems |
 | 📖 | **[Commands (A–Z)](Commands)** | Every command with its usage, who can use it and examples |
-| 🐧 | **[Running as a systemd Service on Linux](Running-as-a-systemd-Service-on-Linux)** | Step-by-step setup so the bot starts at boot, restarts itself and keeps a log |
 
 ## Try it
 
