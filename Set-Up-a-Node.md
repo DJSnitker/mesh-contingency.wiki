@@ -169,7 +169,7 @@ or not), restarts after a crash, and keeps its output in the journal.
 | Start it | `systemctl --user start mesh-contingency` |
 | Watch the log | `journalctl --user -u mesh-contingency -f` |
 | See this boot's log | `journalctl --user -u mesh-contingency -b` |
-| Send a flood advert | `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
+| Send a flood advert | `advert` from an admin radio, or `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
 | Stop it starting at boot | `systemctl --user disable mesh-contingency` |
 | Start at boot again | `systemctl --user enable mesh-contingency` |
 
