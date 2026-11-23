@@ -3,46 +3,39 @@
 </p>
 
 <p align="center">
-  <strong>A contingency link over MeshCore.</strong><br>
-  Weather, check-ins, private messages and email, from nothing but a mesh radio.
+  <strong>Weather alerts over MeshCore.</strong><br>
+  National Weather Service alerts for your counties, posted to the mesh as they're issued.
 </p>
 
 ---
 
-Send the node a **direct message** from any [MeshCore](https://github.com/meshcore-dev/MeshCore)
-radio and it replies over the mesh. With only a mesh radio you can check the
-weather, read a Bible verse, check in so others know you're ok, leave messages
-for other users (sealed with a passphrase if you like), or get a message out
-by email.
+A node is a Linux computer with a [MeshCore](https://github.com/meshcore-dev/MeshCore)
+radio on its USB port. Every 10 minutes it asks the National Weather Service
+about the counties you list, and posts each new alert to MeshCore's
+**Public channel**, which every radio has:
+
+```
+Hilltop Node: Taylor, TX ALERT: Severe Thunderstorm Warning | until Tue 6:00PM | Taylor; Jones
+```
+
+Nobody needs to join anything or install an app to get the alerts: any radio
+in range with the Public channel sees them. The node's admins can post there
+too, and test it, by direct message from their own radios.
 
 ## Start here
 
-| | Guide | What's in it |
+| | Page | What's in it |
 |---|---|---|
-| 🧰 | **[Set Up a Node](Set-Up-a-Node)** | Installing a node on Linux with one command, making yourself its first admin, and its first settings; then [running it as a systemd service](Running-as-a-systemd-Service-on-Linux): starting at boot, restarting itself, reading its log, updating |
-| 📱 | **[User App Guide](User-App-Guide)** | The users' app for phones and computers: installing it, connecting your radio, and every screen |
-| 📻 | **[User Guide](User-Guide)** | Getting connected, joining, checking in, leaving messages, keeping them private, sending email, all by typing commands |
-| 🛡️ | **[Admin Guide](Admin-Guide)** | Adding and managing users, checking the node's health, being told about problems, history and backups, adverts, weather alerts, news and roll calls, the web console, on the node or from other computers, fixing problems |
-| 📖 | **[Commands (A–Z)](Commands)** | Every command with its usage, who can use it and examples |
+| 🧰 | **[Set Up a Node](Set-Up-a-Node)** | Installing with one command, checking it, making yourself an admin, running it as a service, updating and removing it |
+| ⛈️ | **[Weather Alerts](Weather-Alerts)** | Choosing counties, the severity and event filter, the weekly test, what a post looks like |
+| 🛡️ | **[Admin Commands](Admin-Commands)** | `alert`, `testalert` and `help`, and adding admins |
+| 🔧 | **[Troubleshooting](Troubleshooting)** | What the log says, and what to do about it |
 
-## Try it
+## Earlier versions
 
-From your MeshCore app, send the node a direct message:
-
-```
-help
-→ commands: help, wx, verse, ok, status, join. Send help <command> for usage
-```
-
-No answer? Your radio and the node need to have heard each other's advert
-first; see [Get connected](User-Guide#get-connected).
-
----
-
-How the software fits together (the bot, the web console, the phone and
-desktop app, and where each lives in the repository) is in the
-**[software architecture deck](https://raw.githubusercontent.com/wiki/DJSnitker/mesh-contingency/files/mesh-contingency-architecture.pptx)**
-(PowerPoint, as of 0.11.0).
-
-Setting up your own node is covered in the project's
-[README](https://github.com/DJSnitker/mesh-contingency#readme).
+Up to 0.12.0, Mesh Contingency also had users, a mailbox, email, check-ins,
+`wx`, a web console, and phone and desktop apps. Version 1.0 keeps only the
+weather alerts. The old system is kept on the git tag `archive/full-system`,
+and the phone app's APK and the desktop installers stay on the
+[0.12.0 and earlier releases](https://github.com/DJSnitker/mesh-contingency/releases).
+This wiki's old pages are in its own history.

@@ -1,36 +1,33 @@
 # Set Up a Node
 
 How to turn a Linux computer and a MeshCore radio into a node, and make
-yourself its first admin. It takes about 20 minutes. Everything is typed in a
-terminal **as your normal account** (not root); the commands work in bash,
-zsh and fish.
+yourself its first admin. It takes about 15 minutes. Everything is typed in a
+terminal **as your normal account**, not root.
 
 - [What you need](#what-you-need)
 - [1. Install it](#1-install-it)
 - [2. Let your account use the radio](#2-let-your-account-use-the-radio)
-- [3. Make yourself the first admin](#3-make-yourself-the-first-admin)
-- [4. Settle the node's settings](#4-settle-the-nodes-settings)
-- [5. Start it](#5-start-it)
-- [6. Meet the node from your radio](#6-meet-the-node-from-your-radio)
-- [Next steps](#next-steps)
+- [3. Check it](#3-check-it)
+- [4. Meet the node from your radio](#4-meet-the-node-from-your-radio)
+- [5. Test a reboot](#5-test-a-reboot)
+- [Running it day to day](#running-it-day-to-day)
 - [Updating](#updating)
-- [If something goes wrong](#if-something-goes-wrong)
-- [Running as a systemd service](Running-as-a-systemd-Service-on-Linux): the service in detail (its log, day-to-day commands, troubleshooting)
+- [Removing it](#removing-it)
 
 ---
 
 ## What you need
 
-- **A Linux computer that uses systemd**, on all the time: Debian, Ubuntu,
-  Raspberry Pi OS, Fedora, Arch and their relatives all do.
+- **A Linux computer that uses systemd**, on all the time, with the
+  internet. Debian, Ubuntu, Raspberry Pi OS, Fedora, Arch and their
+  relatives all use systemd.
 - **git and Python 3.11 or newer.** The installer checks, and if one is
   missing it prints the command to install it.
 - **The node's radio:** a MeshCore radio with the *companion* firmware for
-  USB, plugged into the computer.
+  USB, plugged into the computer, with the **Public** channel (every radio
+  starts with it).
 - **Your own radio**, with the MeshCore app, to be the admin's radio. It
   stays separate from the node's.
-- Optional: an email account the node can send from, for `qm`, `emailall`
-  and `email`.
 
 ## 1. Install it
 
@@ -39,39 +36,41 @@ curl -fsSL https://raw.githubusercontent.com/DJSnitker/mesh-contingency/main/ins
 ```
 
 To read the script before it runs, download it first:
+`curl -fsSLO https://raw.githubusercontent.com/DJSnitker/mesh-contingency/main/install.sh`,
+then `less install.sh` and `bash install.sh`.
 
-```sh
-curl -fsSLO https://raw.githubusercontent.com/DJSnitker/mesh-contingency/main/install.sh
-less install.sh
-bash install.sh
-```
-
-It puts the latest release in **`~/mesh-contingency`** (the *node folder*),
-installs the bot into a `.venv` there, makes `config.toml` and `users.toml`
-from the examples, and sets up the
-[systemd service](Running-as-a-systemd-Service-on-Linux) without starting it.
-It never uses sudo. It ends with a numbered list of what's left, like:
+It asks two questions first:
 
 ```
-Done: mesh-contingency v0.12.0 in /home/sam/mesh-contingency
-1. Edit /home/sam/mesh-contingency/config.toml and /home/sam/mesh-contingency/users.toml
-2. Let your user reach the radio's USB port, then log out and back in:
+Counties for weather alerts, e.g. Taylor, TX; Jones, TX: Taylor, TX; Jones, TX
+Your radio's public key, to be its admin (Enter to skip): a1b2c3...
+```
+
+- **Counties** are a name and a state, split by `;`. See
+  [Weather Alerts](Weather-Alerts#choosing-counties).
+- **Your radio's public key** is 64 hex digits. In the MeshCore app on your
+  own radio, share your contact to see it. Press Enter to skip it and add it
+  later ([Admin Commands](Admin-Commands#adding-an-admin)).
+
+Then it puts the latest release in **`~/mesh-contingency`** (the *node
+folder*), installs the bot into a `.venv` there, writes `config.toml` with
+your answers, and sets up a systemd service that starts the node at boot. It
+never uses sudo. It ends with a numbered list of what's left, like:
+
+```
+Done: mesh-contingency v1.0.0 in /home/sam/mesh-contingency
+1. Let your user reach the radio's USB port, then log out and back in:
      sudo usermod -aG dialout "$USER"
-3. For the email commands, install mail and set it up to send:
-     sudo apt-get install s-nail
-4. Plug in the radio and start the bot:
-     systemctl --user start mesh-contingency
-     journalctl --user -u mesh-contingency -f
+2. Plug in the radio, then start and check the node:
+     /home/sam/mesh-contingency/install.sh --check
 ```
 
-The rest of this page walks through that list.
-
-**Options** go after `bash -s --`, for example
-`curl -fsSL … | bash -s -- --console`:
+**Options** go after `bash -s --`, e.g. `curl -fsSL … | bash -s -- --dir ~/node`:
 
 | Option | Does |
 |---|---|
-| `--console` | Also installs and builds the [web console](Admin-Guide#use-the-web-console). Needs Node.js 22.22+ or 24.15+ with npm. |
+| `--counties "Taylor, TX; Jones, TX"` | Answers the counties question. |
+| `--admin-key KEY` | Answers the admin key question. |
 | `--dir DIR` | Installs into `DIR` instead of `~/mesh-contingency`. |
 | `--ref main` | Follows the `main` branch instead of releases (for testing). |
 | `--no-service` | Skips the systemd service; run the bot by hand. |
@@ -83,170 +82,146 @@ the installer again.
 
 The radio is a serial device (`/dev/ttyUSB0` or `/dev/ttyACM0`) that only one
 group may open: usually `dialout` (`uucp` on Arch). With the radio plugged in,
-the installer tries the port itself and says what's in the way, if anything:
+the installer tries the port itself and says what's in the way:
 
 | The installer says | What to do |
 |---|---|
-| `Radio port /dev/ttyUSB0: you can use it.` | Nothing: skip to step 3. |
+| `Radio port /dev/ttyUSB0: you can use it.` | Nothing. |
 | `Let your user open /dev/ttyUSB0 (group dialout)` | Run the `sudo usermod -aG <group> "$USER"` it shows, then log out and back in. |
 | `You're in dialout, which can open /dev/ttyUSB0, but not yet in this login` | Log out and back in (or reboot). |
-| `Your user can't open /dev/ttyUSB0 (...), and no group can` | Something changed the port's permissions, usually a udev rule. `ls -l /dev/ttyUSB0` shows them; a normal port looks like `crw-rw---- root dialout`. |
-| `Let your user reach the radio's USB port` (no port named) | No radio was plugged in, so it checked your groups only. Join the group it shows, plug the radio in, and run the installer again to check. |
+| `Your user can't open /dev/ttyUSB0 (...), and no group can` | Something changed the port's permissions, usually a udev rule. A normal port looks like `crw-rw---- root dialout` in `ls -l /dev/ttyUSB0`. |
+| `Let your user reach the radio's USB port` (no port named) | No radio was plugged in, so it checked your groups only. Join the group, plug the radio in, and run the installer again to check. |
 
-Joining a group by hand:
+The new group only applies to new logins, so **log out and back in**. `id`
+should then list it.
 
-```sh
-sudo usermod -aG dialout "$USER"     # Debian, Ubuntu, Raspberry Pi OS, Fedora
-sudo usermod -aG uucp "$USER"        # Arch
-```
-
-The new group only applies to new logins, so **log out and back in** (or
-reboot). `id` should then list it. Running the installer again is safe (it
-leaves your files alone) and checks the port again.
-
-## 3. Make yourself the first admin
-
-Admins are listed by their radio's **full public key**, 64 hex characters.
-The short 12-character prefix isn't accepted, since another radio could copy
-it.
-
-1. **Find your radio's public key.** In the MeshCore app on your own radio,
-   open its settings and copy its public key. (Once the node is running and
-   has heard your radio, the web console's Contacts page shows it too: hover
-   over the short key.)
-2. **Open `users.toml`** in the node folder:
-   ```sh
-   nano ~/mesh-contingency/users.toml
-   ```
-3. **Put your key in `[admin] keys`**, in place of the example key, and
-   **delete the two example users** (`Alice T-Deck`, `Bob's Heltec`). To
-   also use the user commands yourself (`msg`, `inbox`, `qm` and the rest),
-   add a user section with the same key: an admin isn't automatically a user.
-   ```toml
-   [admin]
-   keys = ["<your 64-character key>"]
-
-   [users.<your 64-character key>]
-   name = "Sam T-Deck"          # your radio's name; the bot keeps it up to date
-   qm = "sam@example.com"       # optional: where your qm messages are emailed
-   ```
-   Another admin later is one more key in the list:
-   `keys = ["<key 1>", "<key 2>"]`.
-
-`[admin] keys` can only be changed by editing this file, never over the mesh,
-so a lost radio can't make more admins. Everyone else joins over the mesh with
-`join` and an admin's `approve`; you don't need to type their keys. The
-`users.toml` comments explain the rest.
-
-## 4. Settle the node's settings
-
-`config.toml` works as installed. These are the settings worth looking at
-before the first start (`nano ~/mesh-contingency/config.toml`):
-
-| Section | Set | Why |
-|---|---|---|
-| `[advert]` | `every_hours = 12` | New radios find the node by hearing its advert. The example never sends one by itself. |
-| `[alerts]` | `counties = ["Taylor, TX", "Jones, TX"]` | Your counties ("Name, ST"), for automatic weather alerts and `area`. Empty turns them off. |
-| `[alert_test]` | `weekly = "Wednesday 17:00"` | A weekly test of the alert channel. Empty for never. |
-| `[backup]` | `to = "/mnt/usb/MeshContingencyBackups"` | Backups each day. Another disk is best: one on the same disk is lost with it. |
-| `[console]` | `enabled = true` | The [web console](Admin-Guide#use-the-web-console), if you installed with `--console`. |
-| `[commands]` | `qm = { permission = "disabled" }` | Only if the node won't send email: do the same for `emailall` and `email`. |
-
-Every setting is explained in the file's comments and in the
-[README's Configuration](https://github.com/DJSnitker/mesh-contingency#configuration).
-`config.toml` is read when the bot starts, so after changing it later run
-`systemctl --user restart mesh-contingency`. `users.toml` is different: the bot
-picks up changes by itself within a few seconds.
-
-**Email**, if you keep it: the node sends with the `mail` command, which needs
-an SMTP account. Install s-nail (`sudo apt-get install s-nail`, or
-`sudo pacman -S s-nail`), set it up as in the
-[README's Email](https://github.com/DJSnitker/mesh-contingency#email), then test:
-
-```sh
-echo test | mail -s test you@example.com
-```
-
-## 5. Start it
+## 3. Check it
 
 With the radio plugged in:
 
 ```sh
-systemctl --user start mesh-contingency
-journalctl --user -u mesh-contingency -f
+~/mesh-contingency/install.sh --check
 ```
 
-The log ends with `Listening for direct messages`. Look above it for lines
-starting with `Warning:`; the
-[service page](Running-as-a-systemd-Service-on-Linux#step-6-check-its-working)
-says what each means. Press **Ctrl+C** to stop watching; the bot keeps running.
-The installer already turned the service on at boot.
+It reads `config.toml` the way the bot does. **Before starting anything, it
+stops on:**
+- no radio, or a port you can't open;
+- a mistake in `config.toml`, with the bot's own message;
+- no counties.
 
-## 6. Meet the node from your radio
+No admins is only a note: `alert` and `testalert` then answer no one.
+
+**Then** it starts the service (or restarts it) and waits up to 90 seconds
+for the bot to say `Listening for direct messages`. It also stops if the
+radio has no Public channel, or if the alert watcher didn't start. It ends
+with any `Warning:` the bot printed, or:
+
+```
+Running, with no warnings.
+The node is listening. Next: send it help from an admin radio, and test a reboot.
+```
+
+## 4. Meet the node from your radio
 
 Two radios can only message each other once each has heard the other's
 advert.
 
-1. **Advert from your radio** in the MeshCore app. The node adds your radio
-   to its contacts (the log shows `+ contact … (chat)`).
-2. **Advert the node**, from its computer, across the mesh:
+1. **Advert from your radio** in the MeshCore app, so the node learns it.
+2. **Advert the node**, from its computer:
    ```sh
    systemctl --user kill --kill-whom=main -s USR1 mesh-contingency
    ```
-   Your app now lists the node.
-3. **Send the node `health`** as a direct message. An admin gets the node's
-   state back:
+   Your app now lists the node. To have it advert by itself, set
+   `[advert] every_hours = 12` in `config.toml` (then restart).
+3. **Send the node `help`** as a direct message:
    ```
-   health
-   → health: up 3m; radio Hilltop Node (Heltec V3 v1.18.0); …; users 1 (1 admin)
+   help
+   → commands: alert, help, testalert. Send help <command> for usage
    ```
    `unrecognized user or function` instead means the node doesn't see your
-   key as an admin's: check it in `users.toml` (all 64 characters, no
-   spaces).
-4. **Name the node.** `radio` shows the radio's name and settings. Changes,
-   the name included, are made from the web console on the node's computer
-   (Radio page, or `radio name Hilltop Node`), so install with `--console`
-   to make them. See
-   [Change the radio's settings](Admin-Guide#change-the-radios-settings).
+   key as an admin's: see [Admin Commands](Admin-Commands#adding-an-admin).
+4. **Send `testalert`.** The test message, then the counties watched, should
+   show on the Public channel.
 
-From now on you'll also get a direct message when a new radio appears or the
-node has a problem.
+## 5. Test a reboot
 
-## Next steps
+1. Reboot the computer (`sudo reboot`) and **don't log in.**
+2. After a minute, send `help` from your radio. It should answer.
+3. Log in and look at this boot's log:
+   `journalctl --user -u mesh-contingency -b`.
+   A first `Could not connect to MeshCore device` is normal: the radio is
+   still starting, and the bot tries again 30 seconds later. If the network
+   is slow to come up, `Auto alerts: no network yet; waiting...` comes
+   before the first check.
 
-- [Add your first users](Admin-Guide#add-a-new-user).
-- [Test a reboot](Running-as-a-systemd-Service-on-Linux#step-7-test-a-reboot):
-  the node should come back by itself.
-- Send people the [User Guide](User-Guide) and the [User App Guide](User-App-Guide).
-- The [Admin Guide](Admin-Guide) covers running the node day to day.
+If it didn't come back, see [Troubleshooting](Troubleshooting#it-doesnt-start-after-a-reboot).
+
+## Running it day to day
+
+The node runs as a **systemd user service**: it starts at boot (logged in
+or not), restarts after a crash, and keeps its output in the journal.
+
+| To | Run |
+|---|---|
+| See if it's running | `systemctl --user status mesh-contingency` |
+| Restart it (after changing `config.toml`) | `systemctl --user restart mesh-contingency` |
+| Stop it | `systemctl --user stop mesh-contingency` |
+| Start it | `systemctl --user start mesh-contingency` |
+| Watch the log | `journalctl --user -u mesh-contingency -f` |
+| See this boot's log | `journalctl --user -u mesh-contingency -b` |
+| Send a flood advert | `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
+| Stop it starting at boot | `systemctl --user disable mesh-contingency` |
+| Start at boot again | `systemctl --user enable mesh-contingency` |
+
+`stop` lasts until the next `start` or reboot; `disable` it too to keep it
+off. The alerts already posted are kept in `alerts.json` in the node folder,
+so a restart doesn't post anything twice.
+
+The log shows what happened, never what anyone wrote: who sent a command,
+its name, and how the reply went.
+
+```
+[a1b2c3d4e5f6 Sam T-Deck] testalert
+  -> running testalert
+  (reply to a1b2c3d4e5f6 delivered)
+  -> replied (52 chars)
+```
+
+To run the bot by hand instead (for testing), stop the service first, then
+`~/mesh-contingency/.venv/bin/mesh-contingency` from the node folder. It
+finds the radio itself; `-p /dev/ttyUSB0` and `--debug` are there if you
+need them. Two programs on one radio interfere, so never run both.
 
 ## Updating
 
-Run the installer again:
+Run the install command again:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/DJSnitker/mesh-contingency/main/install.sh | bash
 ```
 
 It moves to the newest release, reinstalls, and restarts the service if it's
-running. It never overwrites `config.toml`, `users.toml` or the node's saved
-data. Read the
-[changelog](https://github.com/DJSnitker/mesh-contingency/blob/main/CHANGELOG.md)
-first: a release that changes the config says what to do under "Upgrading".
-New commands start turned off; copy their lines from `config.example.toml`
-into your `config.toml` to turn them on.
+running. It asks nothing and never touches `config.toml` or `alerts.json`.
+Read the [changelog](https://github.com/DJSnitker/mesh-contingency/blob/main/CHANGELOG.md)
+first. Then run `install.sh --check`.
 
-## If something goes wrong
+**From 0.12.0 or earlier:** the node keeps running on your old config. What
+1.0 no longer has is ignored, with one `Warning:` naming it. To tidy up:
+- Move your admin keys from `users.toml` (`[admin] keys`) into
+  `config.toml` as `[admins] keys = [...]`, then delete `users.toml`.
+- Delete the sections the warning names, and any `channel =` in `[alerts]`:
+  alerts now go to Public.
+- Delete the `#contingency-wx` and `#contingency-comm` channels from the
+  radio in the MeshCore app, if nobody else uses them.
 
-| What you see | What to do |
-|---|---|
-| `Missing: git` or `Missing: python` | Run the install command it prints, then the installer again. |
-| `Python can't make a virtual environment` | Run the command it prints (`python3-venv` on Debian and Ubuntu). |
-| `… has changes to its files; commit or undo them first` | Files in the node folder were edited (not your config, which git ignores). `git -C ~/mesh-contingency status` lists them; `git -C ~/mesh-contingency restore .` undoes them. |
-| `No systemd user session here` | You're probably in `su` or a container. Log in as the user directly (or over SSH) and run the installer again. |
-| `Couldn't turn on lingering` | Run `sudo loginctl enable-linger "$USER"` so the node starts at boot without anyone logged in. |
-| The log says it can't open `/dev/ttyUSB0` | [Step 2](#2-let-your-account-use-the-radio): join the group, then log out and back in. |
-| `health` gets no answer | The node hasn't heard your advert, or yours hasn't heard its: [step 6](#6-meet-the-node-from-your-radio). |
+## Removing it
 
-More fixes are on the [service page](Running-as-a-systemd-Service-on-Linux#troubleshooting)
-and in the [Admin Guide](Admin-Guide#when-something-doesnt-work).
+```sh
+systemctl --user disable --now mesh-contingency
+rm ~/.config/systemd/user/mesh-contingency.service
+systemctl --user daemon-reload
+rm -rf ~/mesh-contingency     # copy config.toml somewhere first if you want it
+```
+
+If nothing else of yours needs to run without you logged in:
+`loginctl disable-linger "$USER"`. The radio keeps its own settings.
