@@ -109,7 +109,8 @@ stops on:**
 - a mistake in `config.toml`, with the bot's own message;
 - no counties.
 
-No admins is only a note: `alert` and `testalert` then answer no one.
+No admins is only a note: `alert`, `testalert`, `advert` and `status` then
+answer no one (`wx` still answers anyone).
 
 **Then** it starts the service (or restarts it) and waits up to 90 seconds
 for the bot to say `Listening for direct messages`. It also stops if the
