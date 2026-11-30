@@ -21,6 +21,8 @@
 - [alert](Admin-Commands#alert)
 - [testalert](Admin-Commands#testalert)
 - [advert](Admin-Commands#advert)
+- [status](Admin-Commands#status)
+- [wx](Admin-Commands#wx)
 
 **[Troubleshooting](Troubleshooting)**
 

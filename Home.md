@@ -28,7 +28,7 @@ too, and test it, by direct message from their own radios.
 |---|---|---|
 | 🧰 | **[Set Up a Node](Set-Up-a-Node)** | Installing with one command, checking it, making yourself an admin, running it as a service, updating and removing it |
 | ⛈️ | **[Weather Alerts](Weather-Alerts)** | Choosing counties, the severity and event filter, the weekly test, what a post looks like, and posting to a test channel instead of Public |
-| 🛡️ | **[Admin Commands](Admin-Commands)** | `alert`, `testalert` and `help`, and adding admins |
+| 🛡️ | **[Admin Commands](Admin-Commands)** | `alert`, `testalert`, `advert`, `status`, `wx` and `help`, and adding admins |
 | 🔧 | **[Troubleshooting](Troubleshooting)** | What the log says, and what to do about it |
 
 ## Earlier versions
