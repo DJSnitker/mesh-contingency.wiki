@@ -24,6 +24,10 @@
 - [status](Admin-Commands#status)
 - [wx](Admin-Commands#wx)
 
+**[Console](Console)**
+- [Turn it on](Console#turn-it-on)
+- [Open it](Console#open-it)
+
 **[Troubleshooting](Troubleshooting)**
 
 [Project README](https://github.com/DJSnitker/mesh-contingency#readme)
