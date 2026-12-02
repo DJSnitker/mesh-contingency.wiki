@@ -58,7 +58,7 @@ your answers, and sets up a systemd service that starts the node at boot. It
 never uses sudo. It ends with a numbered list of what's left, like:
 
 ```
-Done: mesh-contingency v1.0.0 in /home/sam/mesh-contingency
+Done: mesh-contingency v1.4.1 in /home/sam/mesh-contingency
 1. Let your user reach the radio's USB port, then log out and back in:
      sudo usermod -aG dialout "$USER"
 2. Plug in the radio, then start and check the node:
@@ -173,6 +173,7 @@ or not), restarts after a crash, and keeps its output in the journal.
 | Watch the log | `journalctl --user -u mesh-contingency -f` |
 | See this boot's log | `journalctl --user -u mesh-contingency -b` |
 | Send a flood advert | `advert` from an admin radio, or `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
+| Read the radio's conversations | `~/mesh-contingency/.venv/bin/mesh-contingency-console`, once the [Console](Console) is on |
 | Stop it starting at boot | `systemctl --user disable mesh-contingency` |
 | Start at boot again | `systemctl --user enable mesh-contingency` |
 
