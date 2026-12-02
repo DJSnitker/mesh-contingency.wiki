@@ -106,22 +106,36 @@ NWS last answered; the last and next weekly test; the last flood advert.
 
 ```
 wx 79601
-→ 79601 Clear, 0% precip 6h | 46F S14mph
+→ 79601 Clear, 0% precip 6h | 55F S14mph 94%RH | Today 76F Mostly Sunny | Tonight 58F Rain Showers
 wx Tom Green, TX
-→ Tom Green, TX Clear, 0% precip 6h | 39F S5mph
+→ Tom Green, TX Cloudy, 0% precip 6h | 61F S14mph G22 82%RH | Today 74F Sunny | Tonight 56F Rain Showers
 ```
 
-The weather there now, for **anyone** who messages the node (in the example
-config). It takes a zipcode, a county and state (`Taylor, TX`,
-`taylor tx`, `Taylor County, TX`) or an NWS county code (`TXC441`).
+The weather there now and what's coming, for **anyone** who messages the
+node (in the example config). It takes a zipcode, a county and state
+(`Taylor, TX`, `taylor tx`, `Taylor County, TX`) or an NWS county code
+(`TXC441`).
 
-The reply is one message: active alerts first, then rain (now, and the
-chance in the next 6 hours), then temperature and wind (`S14mph`, with
-gusts as `G30`). When it's too long, temperature and wind are dropped first:
+The reply is one message, in this order:
+1. **Alerts**, most severe first, each with when it ends: `til 6:15PM`
+   today, `til Wed 6AM` on a later day, in the area's own time.
+2. **The sky and rain**: the conditions, rain in the last hour
+   (`0.31in/hr`) and the chance in the next 6 hours.
+3. **Now**: the temperature, what it feels like when the heat index or wind
+   chill is 3F or more off (`(feels 17F)`), wind (`S14mph`, gusts as `G22`,
+   or `calm`), humidity (`94%RH`), and visibility when it's under 3 miles
+   (`vis 1mi`).
+4. **The forecast** for the next two periods, such as today and tonight.
+
+Alerts always come first. When it's too long, the forecast is left out
+first, then whole parts after the alerts:
 
 ```
-→ 79601 ALERT: Flood Warning; Wind Advisory | Heavy Rain, 0.31in/hr, 90% precip 6h | 68F S25mph G43
+→ 79601 ALERT: Flash Flood Warning til 6:15PM | Heavy Rain, 0.31in/hr, 90% precip 6h | 68F S25mph G43 90%RH vis 1mi
+→ 79601 ALERT: Flash Flood Warning til 6:15PM; Wind Advisory til Wed 6AM | Heavy Rain, 0.31in/hr, 90% precip 6h
 ```
+
+With many alerts, their end times are left out so every alert's name fits.
 
 - It needs the node's internet: zipcodes are looked up at
   api.zippopotam.us, everything else at api.weather.gov.
