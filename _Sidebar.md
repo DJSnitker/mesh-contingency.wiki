@@ -27,6 +27,8 @@
 **[Console](Console)**
 - [Turn it on](Console#turn-it-on)
 - [Open it](Console#open-it)
+- [Send a message](Console#send-a-message)
+- [Contacts](Console#contacts)
 
 **[Troubleshooting](Troubleshooting)**
 

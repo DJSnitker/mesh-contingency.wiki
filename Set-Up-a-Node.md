@@ -173,7 +173,7 @@ or not), restarts after a crash, and keeps its output in the journal.
 | Watch the log | `journalctl --user -u mesh-contingency -f` |
 | See this boot's log | `journalctl --user -u mesh-contingency -b` |
 | Send a flood advert | `advert` from an admin radio, or `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
-| Read the radio's conversations | `~/mesh-contingency/.venv/bin/mesh-contingency-console`, once the [Console](Console) is on |
+| Read and send the radio's messages | `~/mesh-contingency/.venv/bin/mesh-contingency-console`, once the [Console](Console) is on |
 | Stop it starting at boot | `systemctl --user disable mesh-contingency` |
 | Start at boot again | `systemctl --user enable mesh-contingency` |
 
