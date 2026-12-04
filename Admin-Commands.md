@@ -3,7 +3,9 @@
 The node answers **direct messages** from its admins, and [`wx`](#wx)
 from anyone. Anything else from anyone else gets
 `unrecognized user or function`. Admins send commands
-from the MeshCore app on their own radio, like any direct message.
+from the MeshCore app on their own radio, like any direct message. On the
+node's own computer, the [console's command bar](Console#the-command-bar)
+runs `advert`, `status`, `testalert` and `wx` with a click.
 
 - [Adding an admin](#adding-an-admin)
 - [alert](#alert)

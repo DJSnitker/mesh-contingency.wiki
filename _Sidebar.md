@@ -29,6 +29,11 @@
 - [Open it](Console#open-it)
 - [Send a message](Console#send-a-message)
 - [Contacts](Console#contacts)
+- [The command bar](Console#the-command-bar)
+- [The radio panel](Console#the-radio-panel)
+- [Contact actions](Console#contact-actions)
+- [Room servers](Console#room-servers)
+- [Map and check-ins](Console#map-and-check-ins)
 
 **[Troubleshooting](Troubleshooting)**
 
