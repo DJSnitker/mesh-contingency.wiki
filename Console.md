@@ -13,7 +13,8 @@ the radio's settings, so you don't need the MeshCore app on a phone.
 
 It came back in 1.3.0, read-only. 1.5.0 added sending, contacts and
 favorites; 1.6.0 added the command bar, the radio panel, contact actions,
-room servers, and check-ins on a map.
+room servers, and check-ins on a map; 1.8.0 shows a county's name when you
+point at it.
 
 ## Turn it on
 
@@ -218,6 +219,9 @@ it is in words, from the map's roads: `S 14th St & Sayles Blvd`,
 it's off the road. Pick one to find it on the map. The map shows the
 counties in `[alerts] counties`, their towns and highways, and streets and
 county roads as you zoom in; drag to move, scroll or pinch to zoom.
+
+Point at a county, or tap it on a touch screen, to see its name and
+highlight it.
 
 Check-ins are kept in `checkins.json`, next to `config.toml`, through
 restarts, until the radio checks out or you **Clear** it in the list (it
