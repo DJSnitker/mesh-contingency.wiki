@@ -26,7 +26,7 @@ journalctl --user -u mesh-contingency -n 50
 |---|---|
 | `No serial device found`, over and over | The radio isn't plugged in or isn't seen. `ls /dev/serial/by-id/` should list it. systemd tries again every 30 s. |
 | `Permission denied` on `/dev/ttyUSB0` | Join the port's group: [step 2](Set-Up-a-Node#2-let-your-account-use-the-radio). |
-| `Could not connect to MeshCore device`, or odd errors | Something else may have the radio open: the MeshCore app over USB, or a copy of the bot started by hand. Close it and restart. `pgrep -af mesh-contingency` should show one. Once at boot is normal. |
+| `Could not connect to MeshCore device`, or odd errors | Something else may have the radio open: the MeshCore app over USB, or a copy of the bot started by hand. Close it and restart. To switch between the app and the bot, use [`meshdown` and `meshup`](Set-Up-a-Node#start-and-stop). `pgrep -af mesh-contingency` should show one. Once at boot is normal. |
 | `Lost the radio (...); stopping.` | The USB link dropped. systemd starts the bot again every 30 s until it's back. |
 | `Warning: No Public channel on the radio` | Add MeshCore's Public channel back in the node radio's app, then restart. |
 | `Warning: No free channel slot on the radio for #...` | Delete a channel you don't use from the node's radio in the MeshCore app, then restart. |
@@ -47,7 +47,8 @@ journalctl --user -u mesh-contingency -n 50
 | Someone gets no reply to `wx`, `forecast` or `verse` | Their radio isn't in the node's contacts (on a manual-add radio, only admins are added), or `[commands]` has no line for that command. |
 | `wx` says `unknown zipcode` or `the NWS has no county` | Check the spelling; a county needs its state, e.g. `Taylor, TX`. |
 | A `wx` reply has no forecast | Normal when alerts fill the message: alerts come first and the forecast is left out first. Otherwise the NWS forecast didn't answer; ask again later. |
-| The node stopped after an admin sent `shutdown confirm` | Start it at its computer: `systemctl --user start mesh-contingency`. |
+| The node stopped after an admin sent `shutdown confirm` | Start it at its computer: [`meshup`](Set-Up-a-Node#start-and-stop) or `systemctl --user start mesh-contingency`. |
+| `meshup: command not found` (or `meshdown`, `meshlog`) | They came in 1.8.0, so [update](Set-Up-a-Node#updating), then [link them](Set-Up-a-Node#start-and-stop). |
 | `shutdown` says `the bot just started` | It isn't taken in the first minute. Send it again. |
 | `alert` or `testalert` says `no Public channel on the radio` | The node's radio lost its Public channel: add it back. |
 | No alerts arrive, though weather.gov has one | Check it's for one of your counties and passes your filter; the log says when one is filtered out. An alert already posted (or seen) isn't posted again. |

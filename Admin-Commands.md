@@ -213,6 +213,8 @@ To start it again, at the node's computer:
 systemctl --user start mesh-contingency
 ```
 
+or [`meshup`](Set-Up-a-Node#start-and-stop), for short.
+
 Rebooting the computer starts it too, if it's set to start at boot.
 
 - `shutdown` alone only says what it would do.

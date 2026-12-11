@@ -7,6 +7,7 @@
 - [Check it](Set-Up-a-Node#3-check-it)
 - [Meet the node](Set-Up-a-Node#4-meet-the-node-from-your-radio)
 - [Day to day](Set-Up-a-Node#running-it-day-to-day)
+- [Start and stop](Set-Up-a-Node#start-and-stop)
 - [Updating](Set-Up-a-Node#updating)
 
 **[Weather Alerts](Weather-Alerts)**

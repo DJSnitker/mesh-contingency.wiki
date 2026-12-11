@@ -168,9 +168,9 @@ or not), restarts after a crash, and keeps its output in the journal.
 |---|---|
 | See if it's running | `systemctl --user status mesh-contingency` |
 | Restart it (after changing `config.toml`) | `systemctl --user restart mesh-contingency` |
-| Stop it | `systemctl --user stop mesh-contingency`, or [`shutdown confirm`](Admin-Commands#shutdown) from an admin radio |
-| Start it | `systemctl --user start mesh-contingency` |
-| Watch the log | `journalctl --user -u mesh-contingency -f` |
+| Stop it | [`meshdown`](#start-and-stop), `systemctl --user stop mesh-contingency`, or [`shutdown confirm`](Admin-Commands#shutdown) from an admin radio |
+| Start it | [`meshup`](#start-and-stop) or `systemctl --user start mesh-contingency` |
+| Watch the log | [`meshlog`](#start-and-stop) or `journalctl --user -u mesh-contingency -f` |
 | See this boot's log | `journalctl --user -u mesh-contingency -b` |
 | Send a flood advert | `advert` from an admin radio, **Advert** in the [console](Console#the-command-bar), or `systemctl --user kill --kill-whom=main -s USR1 mesh-contingency` |
 | Read and send the radio's messages, change its settings, see check-ins | `~/mesh-contingency/.venv/bin/mesh-contingency-console`, once the [Console](Console) is on |
@@ -195,6 +195,37 @@ To run the bot by hand instead (for testing), stop the service first, then
 `~/mesh-contingency/.venv/bin/mesh-contingency` from the node folder. It
 finds the radio itself; `-p /dev/ttyUSB0` and `--debug` are there if you
 need them. Two programs on one radio interfere, so never run both.
+
+### Start and stop
+
+Three short commands, since 1.8.0, on the node's computer:
+
+| Command | What it does |
+|---|---|
+| `meshup` | Starts the bot's service |
+| `meshdown` | Stops it, until `meshup` or a reboot. No alerts are posted meanwhile |
+| `meshlog` | Watches its log; Ctrl+C to quit |
+
+They're in the node folder's `.venv/bin`, next to the
+[console](Console)'s command. To run them by name from anywhere, link them
+once into a folder on your PATH:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s ~/mesh-contingency/.venv/bin/mesh{up,down,log,-contingency-console} ~/.local/bin/
+```
+
+If your shell then can't find `meshup`, log out and back in. If it still
+can't, `~/.local/bin` isn't on your PATH; run the commands by their full
+path, `~/mesh-contingency/.venv/bin/meshup`.
+
+**To use the node's radio with the MeshCore app** over USB, take turns, as
+only one program can have the port:
+1. `meshdown`, then connect the app.
+2. When you're done, disconnect the app, then `meshup`.
+3. `meshlog` shows `Listening for direct messages` when the node is ready,
+   usually in a few seconds. If it couldn't connect the first time, it
+   tries again in 30 seconds.
 
 ## Updating
 
@@ -224,6 +255,7 @@ add its line to `[commands]` and restart. Then run `install.sh --check`.
 ```sh
 systemctl --user disable --now mesh-contingency
 rm ~/.config/systemd/user/mesh-contingency.service
+rm -f ~/.local/bin/mesh{up,down,log,-contingency-console}   # if you linked them
 systemctl --user daemon-reload
 rm -rf ~/mesh-contingency     # copy config.toml somewhere first if you want it
 ```
