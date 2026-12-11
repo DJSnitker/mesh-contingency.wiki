@@ -43,8 +43,9 @@ On the node's computer, as the user the node runs as:
 ```
 
 It checks the bot answers, then opens the page in your browser.
-`--print` shows the link instead, to paste into a browser yourself. To run
-it by its name alone, see [Start and stop](Set-Up-a-Node#start-and-stop).
+`--print` shows the link instead, to paste into a browser yourself. The
+installer links it, so `mesh-contingency-console` alone usually works too
+([Start and stop](Set-Up-a-Node#start-and-stop)).
 
 The page has three tabs on the left, **Channels**, **Contacts** and
 **Map**, and shows what you pick on the right: a conversation, with who sent

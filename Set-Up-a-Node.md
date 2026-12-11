@@ -206,18 +206,14 @@ Three short commands, since 1.8.0, on the node's computer:
 | `meshdown` | Stops it, until `meshup` or a reboot. No alerts are posted meanwhile |
 | `meshlog` | Watches its log; Ctrl+C to quit |
 
-They're in the node folder's `.venv/bin`, next to the
-[console](Console)'s command. To run them by name from anywhere, link them
-once into a folder on your PATH:
+The installer links them, and the [console](Console)'s
+`mesh-contingency-console`, into `~/.local/bin`, so they run by name from
+anywhere. If you already have something else by one of those names, it's
+left alone, and the installer says so.
 
-```sh
-mkdir -p ~/.local/bin
-ln -s ~/mesh-contingency/.venv/bin/mesh{up,down,log,-contingency-console} ~/.local/bin/
-```
-
-If your shell then can't find `meshup`, log out and back in. If it still
-can't, `~/.local/bin` isn't on your PATH; run the commands by their full
-path, `~/mesh-contingency/.venv/bin/meshup`.
+If your shell can't find `meshup`, log out and back in. If it still can't,
+`~/.local/bin` isn't on your PATH: the installer prints how to add it, or
+run the commands by their full path, `~/mesh-contingency/.venv/bin/meshup`.
 
 **To use the node's radio with the MeshCore app** over USB, take turns, as
 only one program can have the port:
@@ -255,7 +251,7 @@ add its line to `[commands]` and restart. Then run `install.sh --check`.
 ```sh
 systemctl --user disable --now mesh-contingency
 rm ~/.config/systemd/user/mesh-contingency.service
-rm -f ~/.local/bin/mesh{up,down,log,-contingency-console}   # if you linked them
+rm -f ~/.local/bin/mesh{up,down,log,-contingency-console}
 systemctl --user daemon-reload
 rm -rf ~/mesh-contingency     # copy config.toml somewhere first if you want it
 ```
