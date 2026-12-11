@@ -44,9 +44,11 @@ journalctl --user -u mesh-contingency -n 50
 |---|---|
 | The node doesn't answer at all | It hasn't heard your advert, or yours hasn't heard its: [Meet the node](Set-Up-a-Node#4-meet-the-node-from-your-radio). |
 | `unrecognized user or function` | The node doesn't see you as an admin. Check your full key is in `[admins] keys`, restart, then advert from your radio. |
-| Someone gets no reply to `wx` | Their radio isn't in the node's contacts (on a manual-add radio, only admins are added), or `[commands]` has no `wx` line. |
+| Someone gets no reply to `wx`, `forecast` or `verse` | Their radio isn't in the node's contacts (on a manual-add radio, only admins are added), or `[commands]` has no line for that command. |
 | `wx` says `unknown zipcode` or `the NWS has no county` | Check the spelling; a county needs its state, e.g. `Taylor, TX`. |
 | A `wx` reply has no forecast | Normal when alerts fill the message: alerts come first and the forecast is left out first. Otherwise the NWS forecast didn't answer; ask again later. |
+| The node stopped after an admin sent `shutdown confirm` | Start it at its computer: `systemctl --user start mesh-contingency`. |
+| `shutdown` says `the bot just started` | It isn't taken in the first minute. Send it again. |
 | `alert` or `testalert` says `no Public channel on the radio` | The node's radio lost its Public channel: add it back. |
 | No alerts arrive, though weather.gov has one | Check it's for one of your counties and passes your filter; the log says when one is filtered out. An alert already posted (or seen) isn't posted again. |
 | Alerts arrive, but some radios don't see them | Those radios are out of range or have no Public channel. The node's radio and antenna placement matter most. |

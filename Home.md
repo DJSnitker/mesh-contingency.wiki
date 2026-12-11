@@ -21,8 +21,8 @@ Hilltop Node: Taylor, TX ALERT: Severe Thunderstorm Warning | until Tue 6:00PM |
 Nobody needs to join anything or install an app to get the alerts: any radio
 in range with the Public channel sees them. The node's admins can post there
 too, and test it, by direct message from their own radios. Anyone can
-message it `wx` and a zipcode or county for the weather there and the
-forecast. On its own computer, a console in a browser runs the whole node:
+message it `wx` or `forecast` and a zipcode or county for the weather there,
+or `verse` for a Bible verse. On its own computer, a console in a browser runs the whole node:
 the radio's conversations and contacts, sending as the node, the node's
 commands, the radio's settings, and check-ins on an offline map.
 
@@ -32,16 +32,16 @@ commands, the radio's settings, and check-ins on an offline map.
 |---|---|---|
 | 🧰 | **[Set Up a Node](Set-Up-a-Node)** | Installing with one command, checking it, making yourself an admin, running it as a service, updating and removing it |
 | ⛈️ | **[Weather Alerts](Weather-Alerts)** | Choosing counties, the severity and event filter, the weekly test, what a post looks like, and posting to a test channel instead of Public |
-| 🛡️ | **[Admin Commands](Admin-Commands)** | `alert`, `testalert`, `advert`, `status`, `wx` and `help`, and adding admins |
+| 🛡️ | **[Admin Commands](Admin-Commands)** | `alert`, `testalert`, `advert`, `status`, `wx`, `forecast`, `verse`, `shutdown` and `help`, and adding admins |
 | 💬 | **[Console](Console)** | Messages, contacts, the node's commands, the radio's settings, and check-ins on a map, in a browser on the node's computer |
 | 🔧 | **[Troubleshooting](Troubleshooting)** | What the log says, and what to do about it |
 
 ## Earlier versions
 
 Up to 0.12.0, Mesh Contingency also had users, a mailbox, email, check-ins,
-`wx`, a full web console, and phone and desktop apps. Version 1.0 kept only
-the weather alerts; `wx` came back in 1.2.0 (with the forecast in 1.4.1)
-and a console in 1.3.0 (sending, contacts and favorites in 1.5.0; running the
+`wx`, Bible verses, a full web console, and phone and desktop apps. Version 1.0 kept only
+the weather alerts; `wx` came back in 1.2.0 (with the forecast in 1.4.1),
+`verse` in 1.7.0, and a console in 1.3.0 (sending, contacts and favorites in 1.5.0; running the
 radio, and check-ins on a map, in 1.6.0). The old system is kept on the git tag
 `archive/full-system`,
 and the phone app's APK and the desktop installers stay on the

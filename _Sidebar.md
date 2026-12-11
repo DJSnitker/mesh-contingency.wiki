@@ -23,6 +23,9 @@
 - [advert](Admin-Commands#advert)
 - [status](Admin-Commands#status)
 - [wx](Admin-Commands#wx)
+- [forecast](Admin-Commands#forecast)
+- [verse](Admin-Commands#verse)
+- [shutdown](Admin-Commands#shutdown)
 
 **[Console](Console)**
 - [Turn it on](Console#turn-it-on)

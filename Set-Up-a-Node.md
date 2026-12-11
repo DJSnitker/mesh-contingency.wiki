@@ -109,8 +109,8 @@ stops on:**
 - a mistake in `config.toml`, with the bot's own message;
 - no counties.
 
-No admins is only a note: `alert`, `testalert`, `advert` and `status` then
-answer no one (`wx` still answers anyone).
+No admins is only a note: `alert`, `testalert`, `advert`, `status` and `shutdown`
+then answer no one (`wx`, `forecast` and `verse` still answer anyone).
 
 **Then** it starts the service (or restarts it) and waits up to 90 seconds
 for the bot to say `Listening for direct messages`. It also stops if the
@@ -139,7 +139,7 @@ advert.
 3. **Send the node `help`** as a direct message:
    ```
    help
-   → commands: help, alert, testalert, advert, status, wx. Send help <command> for usage
+   → commands: help, alert, testalert, advert, status, wx, forecast, verse, shutdown. Send help <command> for usage
    ```
    `unrecognized user or function` instead means the node doesn't see your
    key as an admin's: see [Admin Commands](Admin-Commands#adding-an-admin).
@@ -168,7 +168,7 @@ or not), restarts after a crash, and keeps its output in the journal.
 |---|---|
 | See if it's running | `systemctl --user status mesh-contingency` |
 | Restart it (after changing `config.toml`) | `systemctl --user restart mesh-contingency` |
-| Stop it | `systemctl --user stop mesh-contingency` |
+| Stop it | `systemctl --user stop mesh-contingency`, or [`shutdown confirm`](Admin-Commands#shutdown) from an admin radio |
 | Start it | `systemctl --user start mesh-contingency` |
 | Watch the log | `journalctl --user -u mesh-contingency -f` |
 | See this boot's log | `journalctl --user -u mesh-contingency -b` |
@@ -207,7 +207,8 @@ curl -fsSL https://raw.githubusercontent.com/DJSnitker/mesh-contingency/main/ins
 It moves to the newest release, reinstalls, and restarts the service if it's
 running. It asks nothing and never touches `config.toml` or `alerts.json`.
 Read the [changelog](https://github.com/DJSnitker/mesh-contingency/blob/main/CHANGELOG.md)
-first. Then run `install.sh --check`.
+first: since `config.toml` is left alone, a new command stays off until you
+add its line to `[commands]` and restart. Then run `install.sh --check`.
 
 **From 0.12.0 or earlier:** the node keeps running on your old config. What
 1.0 no longer has is ignored, with one `Warning:` naming it. To tidy up:

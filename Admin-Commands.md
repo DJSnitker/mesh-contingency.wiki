@@ -1,7 +1,7 @@
 # Admin Commands
 
-The node answers **direct messages** from its admins, and [`wx`](#wx)
-from anyone. Anything else from anyone else gets
+The node answers **direct messages** from its admins, and [`wx`](#wx),
+[`forecast`](#forecast) and [`verse`](#verse) from anyone. Anything else from anyone else gets
 `unrecognized user or function`. Admins send commands
 from the MeshCore app on their own radio, like any direct message. On the
 node's own computer, the [console's command bar](Console#the-command-bar)
@@ -13,6 +13,9 @@ runs `advert`, `status`, `testalert` and `wx` with a click.
 - [advert](#advert)
 - [status](#status)
 - [wx](#wx)
+- [forecast](#forecast)
+- [verse](#verse)
+- [shutdown](#shutdown)
 - [help](#help)
 - [Who may run what](#who-may-run-what)
 
@@ -147,11 +150,84 @@ With many alerts, their end times are left out so every alert's name fits.
 - On a node from before 1.2, turn it on by adding
   `wx = { permission = "public" }` to `[commands]` and restarting.
 
+## forecast
+
+```
+forecast 79601
+→ 79601 Fri 72/48 Sunny | Sat 75/50 Mostly Sunny | Sun 68/45 Showers & T-storms 60% | Mon 70/47 Partly Cloudy | Tue 73/52 Sunny
+```
+
+The next 5 days from the NWS forecast, for **anyone** (in the example
+config). It takes the same places as [`wx`](#wx). Each day is its high and
+the low that night, the sky, and the chance of rain that day or night when
+it's 20% or more. In the evening it starts with tonight's low
+(`Tonight --/48 Clear`).
+
+Most days it's one message; a wordy forecast goes on in a second or third.
+Like `wx`, it needs the node's internet, and only the node's contacts get a
+reply.
+
+On a node from before 1.7, turn it on by adding
+`forecast = { permission = "public" }` to `[commands]` and restarting.
+
+## verse
+
+```
+verse john 3:16
+→ (1/2) John 3:16 For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but
+→ (2/2) have eternal life.
+```
+
+A Bible verse, for **anyone** (in the example config):
+
+| Send | To get |
+|---|---|
+| `verse` | The verse of the day, the same for everyone that day |
+| `verse john 3:16` | That verse. Abbreviations work too: `jn 3:16`, `1 jn 4:8`, `jude 24` |
+| `verse ps 23:1-3` | Several verses from one chapter, each after the first numbered |
+
+Long passages come as numbered messages, at most 8; ask for fewer verses if
+it says it needs more.
+
+It works **without the internet**: the whole
+[Berean Standard Bible](https://berean.bible/), which is in the public
+domain, comes with the bot. A few verses that it leaves out of its main
+text, such as Matthew 17:21, are reported as not there.
+
+On a node from before 1.7, turn it on by adding
+`verse = { permission = "public" }` to `[commands]` and restarting.
+
+## shutdown
+
+```
+shutdown confirm
+→ shutdown: stopping. No alerts until the bot is started at its computer
+```
+
+Stops the bot: **no alerts, replies or console** until it's started again.
+Nothing sent over the mesh can start it. The computer and the radio stay on.
+
+To start it again, at the node's computer:
+
+```sh
+systemctl --user start mesh-contingency
+```
+
+Rebooting the computer starts it too, if it's set to start at boot.
+
+- `shutdown` alone only says what it would do.
+- Only admins can use it, even if `[commands]` says `"public"`.
+- It isn't taken in the bot's first minute. The radio keeps messages that
+  arrive while the bot is down, so an old one could otherwise stop it again.
+
+On a node from before 1.7, turn it on by adding
+`shutdown = { permission = "admin" }` to `[commands]` and restarting.
+
 ## help
 
 ```
 help
-→ commands: help, alert, testalert, advert, status, wx. Send help <command> for usage
+→ commands: help, alert, testalert, advert, status, wx, forecast, verse, shutdown. Send help <command> for usage
 help alert
 → alert <message> - Post a message to the Public channel
 ```
@@ -170,12 +246,16 @@ testalert = { permission = "admin" }
 advert = { permission = "admin" }
 status = { permission = "admin" }
 wx = { permission = "public" }
+forecast = { permission = "public" }
+verse = { permission = "public" }
+shutdown = { permission = "admin" }
 ```
 
 A permission is `"admin"`, `"public"` (anyone who can message the node) or
 `"disabled"`. Making `help` public lets anyone see what the node has. Making
 `alert` public lets anyone post to Public through the node, so don't.
-`wx` only reads the weather, so it's public in the example.
+`wx`, `forecast` and `verse` only look things up, so they're public in the
+example.
 
 How often one radio may run commands is limited per level in `[limits]`
 (`public_rate = "10/hour"`, `admin_rate = "none"` are the defaults), or per
