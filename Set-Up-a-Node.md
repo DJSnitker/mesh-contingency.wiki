@@ -253,7 +253,7 @@ systemctl --user disable --now mesh-contingency
 rm ~/.config/systemd/user/mesh-contingency.service
 rm -f ~/.local/bin/mesh{up,down,log,-contingency-console}
 systemctl --user daemon-reload
-rm -rf ~/mesh-contingency     # copy config.toml somewhere first if you want it
+rm -rf ~/mesh-contingency     # copy config.toml and data/ (the team record) somewhere first if you want them
 ```
 
 If nothing else of yours needs to run without you logged in:
